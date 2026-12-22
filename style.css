@@ -240,6 +240,9 @@ main {
   overscroll-behavior: contain;
   scrollbar-gutter: stable both-edges;
 }
+main:focus-visible {
+  outline: none;
+}
 main .in {
   padding-block: clamp(12px, 4vh, 40px) 20px;
 }
