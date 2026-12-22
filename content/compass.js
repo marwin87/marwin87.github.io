@@ -220,15 +220,11 @@
     {
       id: "compass-project-status",
       text: [
-        "Na jakim etapie jest projekt?",
-        "How far along is it?",
+        "Co już działa?",
+        "What already works?",
       ],
       keywords: "etap status stan development rozwoj rozwój roadmap plan gotowy ready",
       answer: [
-        [
-          "Na wczesnym. README mówi to wprost: early development.",
-          "An early one. The README says so plainly: early development.",
-        ],
         [
           "Działa już czat ze źródłami, tryb nauki, import plików, kosz i eksport danych. Plan dalszych prac jest w repozytorium.",
           "Already working: chat with sources, study mode, file import, the Trash and data export. The plan for what comes next is in the repository.",
@@ -241,8 +237,8 @@
       keywords: "zrzuty zrzut ekranu ekrany screenshot screenshots galeria gallery obrazki zdjecia zdjęcia obrazy images pictures wyglada wygląda compass",
       answer: [
         [
-          "Wszystkie 17 z README. Przewijaj palcem albo strzałkami.",
-          "All 17 from the README. Swipe or use the arrows.",
+          "Wszystkie 17 z README. Przewijaj palcem, jeśli oglądasz na ekranie dotykowym, albo strzałkami.",
+          "All 17 from the README. Swipe if you are on a touch screen, or use the arrows.",
         ],
       ],
       screenshots: [
@@ -299,7 +295,7 @@
     },
     {
       id: "compass-readme",
-      text: ["Pokaż README Compass", "Show the Compass README"],
+      text: ["Pokaż README · Compass", "Show the README · Compass"],
       keywords: "readme dokumentacja documentation docs instrukcja compass",
       answer: [
         [

@@ -180,8 +180,8 @@
       keywords: "zrzuty zrzut ekranu ekrany screenshot screenshots galeria gallery obrazki zdjecia zdjęcia obrazy images pictures wyglada wygląda olibilo",
       answer: [
         [
-          "Wszystkie 6 z README. Przewijaj palcem albo strzałkami.",
-          "All 6 from the README. Swipe or use the arrows.",
+          "Wszystkie 6 z README. Przewijaj palcem, jeśli oglądasz na ekranie dotykowym, albo strzałkami.",
+          "All 6 from the README. Swipe if you are on a touch screen, or use the arrows.",
         ],
       ],
       screenshots: [
@@ -207,7 +207,7 @@
     },
     {
       id: "olibilo-readme",
-      text: ["Pokaż README Olibilo", "Show the Olibilo README"],
+      text: ["Pokaż README · Olibilo", "Show the README · Olibilo"],
       keywords: "readme dokumentacja documentation docs instrukcja olibilo",
       answer: [
         [

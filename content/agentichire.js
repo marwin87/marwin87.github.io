@@ -157,8 +157,8 @@
       keywords: "zrzuty zrzut ekranu ekrany screenshot screenshots galeria gallery obrazki zdjecia zdjęcia obrazy images pictures wyglada wygląda agentichire agentic",
       answer: [
         [
-          "Wszystkie 5 z README. Przewijaj palcem albo strzałkami.",
-          "All 5 from the README. Swipe or use the arrows.",
+          "Wszystkie 5 z README. Przewijaj palcem, jeśli oglądasz na ekranie dotykowym, albo strzałkami.",
+          "All 5 from the README. Swipe if you are on a touch screen, or use the arrows.",
         ],
       ],
       screenshots: [
@@ -175,7 +175,7 @@
     },
     {
       id: "agentichire-readme",
-      text: ["Pokaż README AgenticHire", "Show the AgenticHire README"],
+      text: ["Pokaż README · AgenticHire", "Show the README · AgenticHire"],
       keywords: "readme dokumentacja documentation docs instrukcja agentichire agentic",
       answer: [
         [
