@@ -134,8 +134,7 @@ function updateGalleryCounter(gallery) {
 
 // Incremented on "start over" so answers still waiting for their typing animation are dropped.
 let restartCount = 0;
-let currentTopic = "about-me",
-  currentQuestionId = "";
+let currentTopic = "about-me";
 const topicOfQuestion = (questionId) => topicIdByQuestionId[questionId];
 // Questions the visitor has already opened in this conversation; their chips are dimmed.
 const askedQuestionIds = new Set();
@@ -158,13 +157,14 @@ function nameProjectOnDuplicateChips(chips, questionIds) {
   });
 }
 
-// Shows the chips of one topic, leaving out the question that was just opened.
-function showChipsForTopic(topic = currentTopic, openedQuestionId = currentQuestionId) {
+// Shows every question of one topic, always in the same order. Questions already asked are dimmed, never removed.
+function showChipsForTopic(topic) {
+  const scrollPosition = topic === currentTopic ? questionChips.scrollLeft : 0;
   currentTopic = topic;
-  currentQuestionId = openedQuestionId;
-  const questionIds = questionIdsByTopic[topic].filter((questionId) => questionId !== openedQuestionId);
   queryAll(".topic-tabs button").forEach((tab) => tab.setAttribute("aria-pressed", tab.dataset.topic === topic));
-  questionChips.replaceChildren(...questionIds.map(createChip));
+  questionChips.replaceChildren(...questionIdsByTopic[topic].map(createChip));
+  // On a phone the chips scroll sideways: keep the place when the same topic is redrawn after a question.
+  questionChips.scrollLeft = scrollPosition;
 }
 
 // Reveals an answer word by word. Paragraphs with links or buttons fade in whole, after the last word.
@@ -256,7 +256,7 @@ function showQuestion(questionId, typedText, suggestedQuestionIds = []) {
   }
   conversationLog.append(turn);
   if (questionId !== "no-match") askedQuestionIds.add(questionId);
-  showChipsForTopic(topicOfQuestion(questionId) || currentTopic, questionId);
+  showChipsForTopic(topicOfQuestion(questionId) || currentTopic);
   syncMainHeight();
   mainElement.scrollTo({
     top: turn.offsetTop - mainElement.offsetTop + 10,
@@ -301,7 +301,7 @@ document.addEventListener("click", (event) => {
     restartCount++;
     askedQuestionIds.clear();
     conversationLog.replaceChildren();
-    showChipsForTopic("about-me", "");
+    showChipsForTopic("about-me");
     mainElement.scrollTo({ top: 0 });
     questionInput.value = "";
   }
@@ -421,7 +421,7 @@ queryOne(".topic-tabs").innerHTML = topics
       `<button type="button" data-topic="${topic.id}">${topic.tab ? bilingual(topic.tab) : shortProjectName(topic.id)}</button>`,
   )
   .join("");
-showChipsForTopic("about-me", "");
+showChipsForTopic("about-me");
 syncMainHeight();
 // A link like /#compass-privacy opens that question straight away.
 const questionIdFromUrl = location.hash.slice(1);

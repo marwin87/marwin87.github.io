@@ -154,10 +154,6 @@
           "Przed przywróceniem kopii widzisz porównanie z aktualnymi danymi i ostrzeżenie, jeśli kopia je zmniejszy. Serwer zapisuje też migawkę sprzed przywrócenia, więc pomyłkę da się cofnąć, domyślnie przez 7 dni.",
           "Before a restore you see a comparison with your current data and a warning if the backup would shrink it. The server also saves a snapshot from just before the restore, so a mistake can be undone, by default for 7 days.",
         ],
-        [
-          "Jedna uwaga: jeśli do kopii dodasz Telegram, token bota zapisze się jawnym tekstem, więc taki plik trzymaj prywatnie.",
-          "One note: if you include Telegram in a backup, the bot token is written in plain text, so keep that file private.",
-        ],
       ],
     },
     {
