@@ -1,0 +1,1219 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mariusz Winiarz</title>
+    <meta
+      name="description"
+      content="Zbudowałem trzy aplikacje, które robią za Ciebie nudne rzeczy. Zobacz."
+    />
+    <meta property="og:title" content="Mariusz Winiarz" />
+    <meta
+      property="og:description"
+      content="Zbudowałem trzy aplikacje, które robią za Ciebie nudne rzeczy. Zobacz."
+    />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232443EB'/%3E%3Cpath d='M7 23V9l9 9 9-9v14' fill='none' stroke='white' stroke-width='3.4'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <div class="in">
+          <span class="av" aria-hidden="true">MW</span><b>Mariusz Winiarz</b
+          ><button
+            type="button"
+            class="ib again"
+            data-pl="Zacznij od nowa"
+            data-en="Start over"
+            aria-label="Zacznij od nowa"
+            title="Zacznij od nowa"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5v5h5M4.600 10a8 8 0 1 1-.6 4" />
+            </svg></button
+          ><button
+            type="button"
+            class="ib theme"
+            data-pl="Zmień jasny lub ciemny wygląd"
+            data-en="Switch light or dark look"
+            aria-label="Zmień jasny lub ciemny wygląd"
+            title="Zmień jasny lub ciemny wygląd"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z" />
+            </svg></button
+          ><button class="lang" type="button">
+            <span class="pl" lang="en" aria-label="English">EN</span
+            ><span class="en" lang="pl" aria-label="Polski">PL</span>
+          </button>
+        </div>
+      </header>
+      <main tabindex="-1">
+        <div class="in">
+          <div class="grp">
+            <span class="av" aria-hidden="true">MW</span>
+            <div class="ms">
+              <h1 class="b">
+                <span class="pl" lang="pl"
+                  >Cześć! Nie będę Cię zanudzał. Pytaj, a ja pokażę, co zbudowałem.</span
+                ><span class="en" lang="en"
+                  >Hi! I won’t bore you. Ask away and I will show you what I built.</span
+                >
+              </h1>
+              <p class="b">
+                <span class="pl" lang="pl"
+                  >Klikaj, co Cię ciekawi. Nie ma Twojego pytania? Wpisz je na dole, a odpiszę Ci sam.</span
+                ><span class="en" lang="en"
+                  >Click whatever interests you. Your question is not here? Type it below and I will reply
+                  myself.</span
+                >
+              </p>
+            </div>
+          </div>
+          <div class="cards">
+            <button type="button" class="card" data-q="compass">
+              <img src="img/karta-compass.webp" width="420" height="282" alt="" /><span
+                ><b>Compass</b><span class="pl" lang="pl">odpowiada z Twoich notatek</span
+                ><span class="en" lang="en">answers from your notes</span></span
+              ></button
+            ><button type="button" class="card" data-q="agent">
+              <img src="img/karta-agentichire.webp" width="420" height="280" alt="" /><span
+                ><b>AgenticHire AI</b><span class="pl" lang="pl">agenci od ofert pracy</span
+                ><span class="en" lang="en">agents that hunt for jobs</span></span
+              ></button
+            ><button type="button" class="card" data-q="olibilo">
+              <img src="img/karta-olibilo.webp" width="420" height="281" alt="" /><span
+                ><b>Olibilo</b><span class="pl" lang="pl">pilnuje rachunków</span
+                ><span class="en" lang="en">keeps track of bills</span></span
+              >
+            </button>
+          </div>
+          <div id="log" aria-live="polite"></div>
+          <div class="bank">
+            <div class="turn" data-id="built">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Co zbudowałeś?</span
+                  ><span class="en" lang="en">What have you built?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl"
+                        >Trzy rzeczy, każda na inny ból głowy. Wybierz, która Cię ciekawi:</span
+                      ><span class="en" lang="en"
+                        >Three things, each for a different headache. Pick the one you like:</span
+                      >
+                    </p>
+                    <div class="cards mini">
+                      <button type="button" class="card" data-q="compass">
+                        <img src="img/karta-compass.webp" width="420" height="282" alt="" /><span
+                          ><b>Compass</b><span class="pl" lang="pl">odpowiada z Twoich notatek</span
+                          ><span class="en" lang="en">answers from your notes</span></span
+                        ></button
+                      ><button type="button" class="card" data-q="agent">
+                        <img src="img/karta-agentichire.webp" width="420" height="280" alt="" /><span
+                          ><b>AgenticHire AI</b><span class="pl" lang="pl">agenci od ofert pracy</span
+                          ><span class="en" lang="en">agents that hunt for jobs</span></span
+                        ></button
+                      ><button type="button" class="card" data-q="olibilo">
+                        <img src="img/karta-olibilo.webp" width="420" height="281" alt="" /><span
+                          ><b>Olibilo</b><span class="pl" lang="pl">pilnuje rachunków</span
+                          ><span class="en" lang="en">keeps track of bills</span></span
+                        >
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="who">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Kto Ty w ogóle jesteś?</span
+                  ><span class="en" lang="en">Who are you, anyway?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl"
+                        >Mariusz. Ponad 10 lat robiłem duże systemy, głównie w Javie. Teraz buduję aplikacje z
+                        AI w Pythonie i widać, że mnie wciągnęło.</span
+                      ><span class="en" lang="en"
+                        >Mariusz. I spent over 10 years on large systems, mostly in Java. Now I build AI
+                        applications in Python, and as you can see, I am hooked.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="stack">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">W czym to piszesz?</span
+                  ><span class="en" lang="en">What do you build with?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl"
+                        >Backend: Python i FastAPI. Agenci: LangGraph. Interfejs: Next.js i TypeScript albo
+                        zwykły JavaScript, gdy wystarcza. Wszystko odpalasz Dockerem.</span
+                      ><span class="en" lang="en"
+                        >Backend: Python and FastAPI. Agents: LangGraph. Interface: Next.js and TypeScript, or
+                        plain JavaScript when that is enough. It all runs with Docker.</span
+                      >
+                    </p>
+                    <p>
+                      <a class="repo" href="https://github.com/marwin87/"
+                        ><span class="pl" lang="pl">Wszystko jest na GitHubie</span
+                        ><span class="en" lang="en">It is all on GitHub</span></a
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="tests">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Testujesz to, co piszesz?</span
+                  ><span class="en" lang="en">Do you test what you write?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl"
+                        >Tak, i to nie na słowo honoru. W każdym z trzech projektów testy muszą pokryć co
+                        najmniej 80% kodu backendu. Inaczej nie przechodzą.</span
+                      ><span class="en" lang="en"
+                        >Yes, and you don’t have to take my word for it. In all three projects the tests must
+                        cover at least 80% of the backend code. Otherwise they fail.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="aicode">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Piszesz kod z AI?</span
+                  ><span class="en" lang="en">Do you code with AI?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl"
+                        >Tak, i nie robię z tego tajemnicy. W każdym repo leży plik AGENTS.md z zasadami,
+                        których AI ma się trzymać.</span
+                      ><span class="en" lang="en"
+                        >Yes, and I make no secret of it. Every repo has an AGENTS.md file with the rules the
+                        AI has to follow.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="compass">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Co robi Compass?</span
+                  ><span class="en" lang="en">What does Compass do?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl"
+                        >Pytasz go normalnie, jak człowieka, a on odpowiada z Twoich notatek i pokazuje, z
+                        której to wziął.</span
+                      ><span class="en" lang="en"
+                        >Ask it the way you would ask a person. It answers from your notes and shows you which
+                        one it used.</span
+                      >
+                    </p>
+                    <p>
+                      <a class="repo" href="https://github.com/marwin87/compass"
+                        ><span class="pl" lang="pl">Zajrzyj do kodu</span
+                        ><span class="en" lang="en">Look at the code</span></a
+                      >
+                    </p>
+                  </div>
+                  <div
+                    class="b pic"
+                    data-caps='[["czat z notatkami", "chat with your notes"], ["lista notatek i podgląd", "note list and reader"]]'
+                  >
+                    <div class="gal">
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Compass: czat z notatkami"
+                        data-en="Enlarge. Compass: chat with your notes"
+                        aria-label="Powiększ. Compass: czat z notatkami"
+                      >
+                        <img
+                          src="img/compass-chat-with-your-notes.webp"
+                          width="1280"
+                          height="860"
+                          alt=""
+                        /></button
+                      ><button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Compass: lista notatek i podgląd"
+                        data-en="Enlarge. Compass: note list and reader"
+                        aria-label="Powiększ. Compass: lista notatek i podgląd"
+                      >
+                        <img src="img/compass-note-list-and-reader.webp" width="1280" height="860" alt="" />
+                      </button>
+                    </div>
+                    <div class="gn">
+                      <span class="cap"></span><span class="ct"></span
+                      ><button
+                        type="button"
+                        class="ib gp"
+                        data-pl="Poprzedni zrzut"
+                        data-en="Previous screenshot"
+                      >
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button
+                      ><button type="button" class="ib gx" data-pl="Następny zrzut" data-en="Next screenshot">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="trust">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Skąd wiem, że nie zmyśla?</span
+                  ><span class="en" lang="en">How do I know it is not making things up?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl">Nie wierz mu na słowo. Ja też nie wierzę.</span
+                      ><span class="en" lang="en">Do not take its word for it. I don’t.</span>
+                    </p>
+                    <p>
+                      <span class="pl" lang="pl"
+                        >Przy odpowiedzi jest numer notatki, więc klikasz i sprawdzasz. Jeśli model powoła się
+                        na źródło, którego nie ma, serwer usuwa taki cytat.</span
+                      ><span class="en" lang="en"
+                        >There is a note number next to the answer, so you can click and check. If the model
+                        cites a source that does not exist, the server removes that citation.</span
+                      >
+                    </p>
+                  </div>
+                  <div
+                    class="b pic"
+                    data-caps='[["odpowiedź z numerami źródeł", "an answer with numbered sources"]]'
+                  >
+                    <div class="gal">
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Compass: odpowiedź z numerami źródeł"
+                        data-en="Enlarge. Compass: an answer with numbered sources"
+                        aria-label="Powiększ. Compass: odpowiedź z numerami źródeł"
+                      >
+                        <img
+                          src="img/compass-an-answer-with-numbered-sources.webp"
+                          width="504"
+                          height="334"
+                          alt=""
+                        />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="how">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Jak działa pod spodem?</span
+                  ><span class="en" lang="en">How does it work under the hood?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl"
+                        >Tnie notatki na kawałki i szuka na dwa sposoby: po znaczeniu i po słowach. Potem
+                        łączy obie listy i daje modelowi tylko najlepsze fragmenty.</span
+                      ><span class="en" lang="en"
+                        >It cuts notes into chunks and searches in two ways: by meaning and by words. Then it
+                        merges both lists and gives the model only the best excerpts.</span
+                      >
+                    </p>
+                    <p>
+                      <span class="pl" lang="pl"
+                        >Bez osobnej bazy wektorowej i bez frameworka do RAG. Zwykły Python i SQLite.</span
+                      ><span class="en" lang="en"
+                        >No separate vector database and no RAG framework. Plain Python and SQLite.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="cvec">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Czemu bez bazy wektorowej?</span
+                  ><span class="en" lang="en">Why no vector database?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl"
+                        >Bo tu nie jest potrzebna. Zwykłe porównanie pytania ze wszystkimi kawałkami wystarcza
+                        do około 50 000 kawałków, a to masa notatek jak na jedną osobę.</span
+                      ><span class="en" lang="en"
+                        >Because it is not needed here. Simply comparing the question with every chunk is fine
+                        up to about 50,000 chunks, and that is a lot of notes for one person.</span
+                      >
+                    </p>
+                    <p>
+                      <span class="pl" lang="pl"
+                        >Wektory leżą w SQLite, obok notatek. Mniej klocków, mniej rzeczy do zepsucia.</span
+                      ><span class="en" lang="en"
+                        >The vectors sit in SQLite, next to the notes. Fewer parts, fewer things to
+                        break.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="cprivacy">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Kto widzi moje notatki?</span
+                  ><span class="en" lang="en">Who can see my notes?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl"
+                        >Stawiasz go u siebie. Z lokalnym modelem treść notatek nie wychodzi z Twojego
+                        komputera.</span
+                      ><span class="en" lang="en"
+                        >You host it yourself. With a local model, your note content never leaves your
+                        computer.</span
+                      >
+                    </p>
+                    <p>
+                      <span class="pl" lang="pl"
+                        >Z modelem w chmurze pasujące fragmenty trafiają do dostawcy. Compass mówi o tym
+                        wprost w ustawieniach.</span
+                      ><span class="en" lang="en"
+                        >With a cloud model, the matching excerpts go to the provider. Compass says so plainly
+                        in its settings.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="cmore">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Co jeszcze potrafi?</span
+                  ><span class="en" lang="en">What else can it do?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl"
+                        >Przepyta Cię z Twoich własnych notatek. Zamieni PDF, Worda albo zdjęcie w notatki.
+                        Streści i przetłumaczy.</span
+                      ><span class="en" lang="en"
+                        >It quizzes you on your own notes. It turns a PDF, a Word file or a photo into notes.
+                        It summarizes and translates.</span
+                      >
+                    </p>
+                    <p>
+                      <span class="pl" lang="pl"
+                        >A jeśli nie chcesz AI, wyłączasz je i zostają szybkie notatki z wyszukiwarką.</span
+                      ><span class="en" lang="en"
+                        >And if you don’t want AI, switch it off and you still have fast, searchable
+                        notes.</span
+                      >
+                    </p>
+                  </div>
+                  <div
+                    class="b pic"
+                    data-caps='[["tryb nauki z podpowiedzią AI", "study mode with an AI hint"], ["streszczenie nad notatką", "summary above a note"]]'
+                  >
+                    <div class="gal">
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Compass: tryb nauki z podpowiedzią AI"
+                        data-en="Enlarge. Compass: study mode with an AI hint"
+                        aria-label="Powiększ. Compass: tryb nauki z podpowiedzią AI"
+                      >
+                        <img
+                          src="img/compass-study-mode-with-an-ai-hint.webp"
+                          width="1280"
+                          height="860"
+                          alt=""
+                        /></button
+                      ><button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Compass: streszczenie nad notatką"
+                        data-en="Enlarge. Compass: summary above a note"
+                        aria-label="Powiększ. Compass: streszczenie nad notatką"
+                      >
+                        <img src="img/compass-summary-above-a-note.webp" width="1280" height="860" alt="" />
+                      </button>
+                    </div>
+                    <div class="gn">
+                      <span class="cap"></span><span class="ct"></span
+                      ><button
+                        type="button"
+                        class="ib gp"
+                        data-pl="Poprzedni zrzut"
+                        data-en="Previous screenshot"
+                      >
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button
+                      ><button type="button" class="ib gx" data-pl="Następny zrzut" data-en="Next screenshot">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="agent">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Co robi AgenticHire?</span
+                  ><span class="en" lang="en">What does AgenticHire do?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl">To cały zespół agentów, który szuka ofert pracy.</span
+                      ><span class="en" lang="en">It is a whole team of agents that hunts for jobs.</span>
+                    </p>
+                    <p>
+                      <span class="pl" lang="pl"
+                        >Jeden przeszukuje portale, drugi odrzuca wygasłe ogłoszenia, trzeci porównuje resztę
+                        z Twoim CV.</span
+                      ><span class="en" lang="en"
+                        >One searches job boards, one throws out expired postings, one compares the rest with
+                        your CV.</span
+                      >
+                    </p>
+                    <p>
+                      <a class="repo" href="https://github.com/marwin87/agentic-hire-ai"
+                        ><span class="pl" lang="pl">Zajrzyj do kodu</span
+                        ><span class="en" lang="en">Look at the code</span></a
+                      >
+                    </p>
+                  </div>
+                  <div
+                    class="b pic"
+                    data-caps='[["agenci przy pracy", "agents at work"], ["ekran startowy", "start screen"]]'
+                  >
+                    <div class="gal">
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. AgenticHire AI: agenci przy pracy"
+                        data-en="Enlarge. AgenticHire AI: agents at work"
+                        aria-label="Powiększ. AgenticHire AI: agenci przy pracy"
+                      >
+                        <img
+                          src="img/agentichire-ai-agents-at-work.webp"
+                          width="1270"
+                          height="853"
+                          alt=""
+                        /></button
+                      ><button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. AgenticHire AI: ekran startowy"
+                        data-en="Enlarge. AgenticHire AI: start screen"
+                        aria-label="Powiększ. AgenticHire AI: ekran startowy"
+                      >
+                        <img src="img/agentichire-ai-start-screen.webp" width="1280" height="860" alt="" />
+                      </button>
+                    </div>
+                    <div class="gn">
+                      <span class="cap"></span><span class="ct"></span
+                      ><button
+                        type="button"
+                        class="ib gp"
+                        data-pl="Poprzedni zrzut"
+                        data-en="Previous screenshot"
+                      >
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button
+                      ><button type="button" class="ib gx" data-pl="Następny zrzut" data-en="Next screenshot">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="afit">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Skąd wie, że oferta pasuje?</span
+                  ><span class="en" lang="en">How does it know a job fits?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl"
+                        >Czyta Twoje CV, wyciąga z niego fragmenty ważne dla danej oferty i wystawia ocenę od
+                        0 do 100% z uzasadnieniem.</span
+                      ><span class="en" lang="en"
+                        >It reads your CV, picks the parts that matter for a given job and gives a score from
+                        0 to 100% with a reason.</span
+                      >
+                    </p>
+                    <p>
+                      <span class="pl" lang="pl">Próg ustawiasz sam. Wszystko poniżej odpada.</span
+                      ><span class="en" lang="en">You set the threshold. Everything below it is out.</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="aloop">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">A jak nic nie znajdzie?</span
+                  ><span class="en" lang="en">What if it finds nothing?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl"
+                        >Szuka dalej i pomija oferty, które już widział. Po kilku próbach kończy, żeby nie
+                        krążyć w kółko i nie palić Twoich pieniędzy na model.</span
+                      ><span class="en" lang="en"
+                        >It keeps looking and skips the jobs it has already seen. After a few attempts it
+                        stops, so it does not run in circles and burn your money on the model.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="aerr">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">A jak się pomyli?</span
+                  ><span class="en" lang="en">What if it gets it wrong?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl"
+                        >Zdarza się, to dalej AI. Dlatego każda ocena ma uzasadnienie i link do ogłoszenia, a
+                        CV za Ciebie nie wyśle. Ostatnie słowo masz Ty.</span
+                      ><span class="en" lang="en"
+                        >It happens, it is still AI. That is why every score comes with a reason and a link to
+                        the posting, and it will not send your CV for you. You have the last word.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="olibilo">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Co robi Olibilo?</span
+                  ><span class="en" lang="en">What does Olibilo do?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl"
+                        >Pamięta o rachunkach za Ciebie. Wpisujesz rachunek raz, kolejne miesiące tworzą się
+                        same, a o terminie przypomni Ci mail albo Telegram.</span
+                      ><span class="en" lang="en"
+                        >It remembers your bills for you. Enter a bill once, the next months create
+                        themselves, and an email or Telegram message reminds you when it is due.</span
+                      >
+                    </p>
+                    <p>
+                      <a class="repo" href="https://github.com/marwin87/olibilo"
+                        ><span class="pl" lang="pl">Zajrzyj do kodu</span
+                        ><span class="en" lang="en">Look at the code</span></a
+                      >
+                    </p>
+                  </div>
+                  <div
+                    class="b pic"
+                    data-caps='[["podsumowanie miesiąca", "monthly overview"], ["kalendarz i płatności", "calendar and payments"]]'
+                  >
+                    <div class="gal">
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Olibilo: podsumowanie miesiąca"
+                        data-en="Enlarge. Olibilo: monthly overview"
+                        aria-label="Powiększ. Olibilo: podsumowanie miesiąca"
+                      >
+                        <img
+                          src="img/olibilo-monthly-overview.webp"
+                          width="1208"
+                          height="812"
+                          alt=""
+                        /></button
+                      ><button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Olibilo: kalendarz i płatności"
+                        data-en="Enlarge. Olibilo: calendar and payments"
+                        aria-label="Powiększ. Olibilo: kalendarz i płatności"
+                      >
+                        <img src="img/olibilo-calendar-and-payments.webp" width="1208" height="812" alt="" />
+                      </button>
+                    </div>
+                    <div class="gn">
+                      <span class="cap"></span><span class="ct"></span
+                      ><button
+                        type="button"
+                        class="ib gp"
+                        data-pl="Poprzedni zrzut"
+                        data-en="Previous screenshot"
+                      >
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button
+                      ><button type="button" class="ib gx" data-pl="Następny zrzut" data-en="Next screenshot">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="oexcel">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Po co, skoro jest Excel?</span
+                  ><span class="en" lang="en">Why not just use Excel?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl"
+                        >Bo Excel sam Ci nie przypomni, że jutro mija termin. I nie dopisze sobie rachunków na
+                        kolejny miesiąc.</span
+                      ><span class="en" lang="en"
+                        >Because Excel will not remind you that a bill is due tomorrow. And it will not add
+                        next month’s bills by itself.</span
+                      >
+                    </p>
+                    <p>
+                      <span class="pl" lang="pl"
+                        >A jeśli i tak go kochasz, wyeksportujesz do niego wszystko jednym kliknięciem.</span
+                      ><span class="en" lang="en"
+                        >And if you love it anyway, you can export your payments to it.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="oinstall">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Mogę to sobie zainstalować?</span
+                  ><span class="en" lang="en">Can I install it?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl"
+                        >Jasne. Potrzebujesz Dockera, dwóch plików i jednego polecenia. Do użytku prywatnego
+                        jest za darmo.</span
+                      ><span class="en" lang="en"
+                        >Sure. You need Docker, two files and one command. It is free for personal use.</span
+                      >
+                    </p>
+                    <p>
+                      <span class="pl" lang="pl"
+                        >Potem dodajesz Olibilo do ekranu telefonu i działa jak zwykła aplikacja.</span
+                      ><span class="en" lang="en"
+                        >Then you add Olibilo to your phone’s home screen and it works like a regular
+                        app.</span
+                      >
+                    </p>
+                    <p>
+                      <a class="repo" href="https://github.com/marwin87/olibilo"
+                        ><span class="pl" lang="pl">Instrukcja jest w repo</span
+                        ><span class="en" lang="en">Instructions are in the repo</span></a
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="oprivacy">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Kto widzi moje wydatki?</span
+                  ><span class="en" lang="en">Who can see my spending?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl"
+                        >Ja na pewno nie. Olibilo działa u Ciebie, a rachunki leżą w jednym pliku bazy na
+                        Twoim serwerze.</span
+                      ><span class="en" lang="en"
+                        >Not me, for sure. Olibilo runs on your side, and your bills sit in a single database
+                        file on your server.</span
+                      >
+                    </p>
+                    <p>
+                      <span class="pl" lang="pl"
+                        >Na zewnątrz wychodzi tylko to, co sam włączysz: przypomnienia i podsumowania na maila
+                        albo Telegrama.</span
+                      ><span class="en" lang="en"
+                        >Only what you switch on goes out: reminders and summaries by email or Telegram.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="mail">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Mam dla Ciebie temat</span
+                  ><span class="en" lang="en">I have something for you</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl">Lubię takie wiadomości. Pisz:</span
+                      ><span class="en" lang="en">My favourite kind of message. Write to me:</span>
+                    </p>
+                    <p>
+                      <a class="mail" href="mailto:mariusz.winiarz@gmail.com">mariusz.winiarz@gmail.com</a>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="work">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Szukasz pracy?</span
+                  ><span class="en" lang="en">Are you looking for a job?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl"
+                        >Tak. Najchętniej przy AI, które rozwiązuje czyjś prawdziwy problem. Napisz, co
+                        budujecie:</span
+                      ><span class="en" lang="en"
+                        >Yes. Ideally on AI that solves somebody’s real problem. Tell me what you are
+                        building:</span
+                      >
+                    </p>
+                    <p>
+                      <a class="mail" href="mailto:mariusz.winiarz@gmail.com">mariusz.winiarz@gmail.com</a>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="bot">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Jesteś botem?</span
+                  ><span class="en" lang="en">Are you a bot?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl"
+                        >Nie. Klikasz pytanie i dostajesz gotową odpowiedź, więc żadnych halucynacji. A gdy
+                        wpiszesz własne, odpiszę Ci mailem.</span
+                      ><span class="en" lang="en"
+                        >No. You click a question and get a ready-made answer, so no hallucinations. If you
+                        type your own, I will reply by email.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="why">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Czemu czat, a nie portfolio?</span
+                  ><span class="en" lang="en">Why a chat, not a portfolio?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl"
+                        >Bo portfolio się przewija, a z czatem się rozmawia. Tu sam wybierasz, co Cię ciekawi,
+                        a resztę pomijasz.</span
+                      ><span class="en" lang="en"
+                        >Because people scroll through portfolios but talk to a chat. Here you pick what
+                        interests you and skip the rest.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+      <div class="dock">
+        <div class="in">
+          <div class="tabs" role="group" aria-label="Temat rozmowy">
+            <button type="button" data-g="ogolne" aria-pressed="false">
+              <span class="pl" lang="pl">Ogólne</span><span class="en" lang="en">General</span></button
+            ><button type="button" data-g="compass" aria-pressed="false">Compass</button
+            ><button type="button" data-g="agent" aria-pressed="false">AgenticHire</button
+            ><button type="button" data-g="olibilo" aria-pressed="false">Olibilo</button
+            ><button type="button" data-g="inne" aria-pressed="false">
+              <span class="pl" lang="pl">Inne</span><span class="en" lang="en">Other</span>
+            </button>
+          </div>
+          <div class="chips"></div>
+          <form>
+            <input
+              type="text"
+              maxlength="200"
+              autocomplete="off"
+              enterkeyhint="send"
+              aria-label="Twoje pytanie"
+              data-pl="Masz inne pytanie? Napisz"
+              data-en="Another question? Write it"
+            /><button
+              type="submit"
+              class="ib send"
+              data-pl="Napisz maila z tym pytaniem"
+              data-en="Write an email with this question"
+              aria-label="Napisz maila z tym pytaniem"
+              title="Napisz maila z tym pytaniem"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 20V5M5.500 11.500L12 5l6.500 6.500" />
+              </svg>
+            </button>
+          </form>
+          <footer>
+            <a href="https://github.com/marwin87">github.com/marwin87</a>
+          </footer>
+        </div>
+      </div>
+    </div>
+    <template id="none"
+      ><div class="turn" data-id="none">
+        <div class="grp you">
+          <p class="b me2"></p>
+          <span class="av vis" aria-hidden="true"
+            ><svg viewBox="0 0 24 24">
+              <circle cx="12" cy="9" r="4.2" />
+              <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+          ></span>
+        </div>
+        <div class="grp ans">
+          <span class="av" aria-hidden="true">MW</span>
+          <div class="ms">
+            <div class="b">
+              <p>
+                <span class="pl" lang="pl">Na to odpiszę Ci sam.</span
+                ><span class="en" lang="en">I will answer this one myself.</span>
+              </p>
+              <p>
+                <a class="mail ask-mail" href="mailto:mariusz.winiarz@gmail.com">mariusz.winiarz@gmail.com</a>
+              </p>
+              <p>
+                <button type="button" class="copy">
+                  <span class="pl" lang="pl">Skopiuj adres</span
+                  ><span class="en" lang="en">Copy address</span>
+                </button>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div></template
+    ><template id="cb"
+      ><button type="button" data-q="built">
+        <span class="pl" lang="pl">Co zbudowałeś?</span
+        ><span class="en" lang="en">What have you built?</span></button
+      ><button type="button" data-q="who">
+        <span class="pl" lang="pl">Kto Ty w ogóle jesteś?</span
+        ><span class="en" lang="en">Who are you, anyway?</span></button
+      ><button type="button" data-q="stack">
+        <span class="pl" lang="pl">W czym to piszesz?</span
+        ><span class="en" lang="en">What do you build with?</span></button
+      ><button type="button" data-q="tests">
+        <span class="pl" lang="pl">Testujesz to, co piszesz?</span
+        ><span class="en" lang="en">Do you test what you write?</span></button
+      ><button type="button" data-q="aicode">
+        <span class="pl" lang="pl">Piszesz kod z AI?</span
+        ><span class="en" lang="en">Do you code with AI?</span></button
+      ><button type="button" data-q="compass">
+        <span class="pl" lang="pl">Co robi Compass?</span
+        ><span class="en" lang="en">What does Compass do?</span></button
+      ><button type="button" data-q="trust">
+        <span class="pl" lang="pl">Skąd wiem, że nie zmyśla?</span
+        ><span class="en" lang="en">How do I know it is not making things up?</span></button
+      ><button type="button" data-q="how">
+        <span class="pl" lang="pl">Jak działa pod spodem?</span
+        ><span class="en" lang="en">How does it work under the hood?</span></button
+      ><button type="button" data-q="cvec">
+        <span class="pl" lang="pl">Czemu bez bazy wektorowej?</span
+        ><span class="en" lang="en">Why no vector database?</span></button
+      ><button type="button" data-q="cprivacy">
+        <span class="pl" lang="pl">Kto widzi moje notatki?</span
+        ><span class="en" lang="en">Who can see my notes?</span></button
+      ><button type="button" data-q="cmore">
+        <span class="pl" lang="pl">Co jeszcze potrafi?</span
+        ><span class="en" lang="en">What else can it do?</span></button
+      ><button type="button" data-q="agent">
+        <span class="pl" lang="pl">Co robi AgenticHire?</span
+        ><span class="en" lang="en">What does AgenticHire do?</span></button
+      ><button type="button" data-q="afit">
+        <span class="pl" lang="pl">Skąd wie, że oferta pasuje?</span
+        ><span class="en" lang="en">How does it know a job fits?</span></button
+      ><button type="button" data-q="aloop">
+        <span class="pl" lang="pl">A jak nic nie znajdzie?</span
+        ><span class="en" lang="en">What if it finds nothing?</span></button
+      ><button type="button" data-q="aerr">
+        <span class="pl" lang="pl">A jak się pomyli?</span
+        ><span class="en" lang="en">What if it gets it wrong?</span></button
+      ><button type="button" data-q="olibilo">
+        <span class="pl" lang="pl">Co robi Olibilo?</span
+        ><span class="en" lang="en">What does Olibilo do?</span></button
+      ><button type="button" data-q="oexcel">
+        <span class="pl" lang="pl">Po co, skoro jest Excel?</span
+        ><span class="en" lang="en">Why not just use Excel?</span></button
+      ><button type="button" data-q="oinstall">
+        <span class="pl" lang="pl">Mogę to sobie zainstalować?</span
+        ><span class="en" lang="en">Can I install it?</span></button
+      ><button type="button" data-q="oprivacy">
+        <span class="pl" lang="pl">Kto widzi moje wydatki?</span
+        ><span class="en" lang="en">Who can see my spending?</span></button
+      ><button type="button" data-q="mail">
+        <span class="pl" lang="pl">Mam dla Ciebie temat</span
+        ><span class="en" lang="en">I have something for you</span></button
+      ><button type="button" data-q="work">
+        <span class="pl" lang="pl">Szukasz pracy?</span
+        ><span class="en" lang="en">Are you looking for a job?</span></button
+      ><button type="button" data-q="bot">
+        <span class="pl" lang="pl">Jesteś botem?</span
+        ><span class="en" lang="en">Are you a bot?</span></button
+      ><button type="button" data-q="why">
+        <span class="pl" lang="pl">Czemu czat, a nie portfolio?</span
+        ><span class="en" lang="en">Why a chat, not a portfolio?</span>
+      </button></template
+    >
+    <dialog>
+      <button type="button"><img alt="" /></button>
+    </dialog>
+    <script src="script.js"></script>
+  </body>
+</html>
