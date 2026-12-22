@@ -113,6 +113,7 @@ dialog::backdrop {
   --h: #10142b;
   --l: #2443eb;
   --ln: #cbd2e3;
+  --dock: #e3e8f3;
   --vis: #7f8db5;
   --focus: #2443eb;
   color-scheme: light;
@@ -127,6 +128,7 @@ dialog::backdrop {
   --h: #6378ff;
   --l: #b4c0ff;
   --ln: #3a4070;
+  --dock: #181b3a;
   --vis: #59629a;
   --focus: #b4c0ff;
   color-scheme: dark;
@@ -280,17 +282,53 @@ h1.b {
 .mail {
   font-size: 1.25rem;
 }
-.copy {
-  border: 2px solid var(--g);
-  color: var(--l);
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.sugg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.btn {
+  background: var(--g);
+  color: var(--on);
   border-radius: 99px;
-  padding: 5px 15px;
+  padding: 8px 16px;
   font-weight: 600;
   font-size: 1.0625rem;
+  text-decoration: none;
+  transition:
+    transform 0.15s,
+    filter 0.15s;
+}
+.btn:hover {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
+.addr {
+  flex-basis: 100%;
+  font-size: 0.9375rem;
+  color: var(--soft);
+}
+.copy {
+  background: color-mix(in srgb, var(--g) 20%, var(--bub));
+  color: var(--ink);
+  border-radius: 99px;
+  padding: 8px 16px;
+  font-weight: 600;
+  font-size: 1.0625rem;
+  transition:
+    transform 0.15s,
+    background 0.15s;
 }
 .copy:hover {
   background: var(--g);
   color: var(--on);
+  transform: translateY(-2px);
 }
 .cards {
   display: grid;
@@ -458,30 +496,63 @@ h1.b {
     transform: translateY(12px) scale(0.98);
   }
 }
+.dock {
+  background: var(--dock);
+  border-top: 1px solid var(--ln);
+  box-shadow: 0 -14px 24px -12px rgb(0 0 0/0.3);
+}
 .dock .in {
-  padding-block: 6px max(10px, env(safe-area-inset-bottom));
+  padding-block: 12px max(10px, env(safe-area-inset-bottom));
+}
+.lbl {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.lbl::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--ln);
 }
 .tabs {
   display: flex;
-  gap: 4px;
-  margin-bottom: 4px;
-  border-bottom: 2px solid var(--ln);
+  gap: 2px;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 10px;
+  padding: 3px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--bub);
+  border-radius: 99px;
+}
+.tabs::-webkit-scrollbar {
+  display: none;
 }
 .tabs button {
-  padding: 8px 13px 7px;
+  padding: 6px 14px;
+  border-radius: 99px;
   font-weight: 600;
   font-size: 1.0625rem;
   color: var(--soft);
-  border-bottom: 3px solid transparent;
-  margin-bottom: -2px;
   white-space: nowrap;
+  transition:
+    background 0.15s,
+    color 0.15s;
 }
 .tabs button:hover {
   color: var(--ink);
 }
 .tabs [aria-pressed="true"] {
-  color: var(--l);
-  border-color: var(--g);
+  background: var(--g);
+  color: var(--on);
 }
 .tabs :focus-visible {
   outline-offset: -3px;
@@ -498,21 +569,29 @@ h1.b {
   flex-wrap: wrap;
   gap: 8px;
   padding: 4px 2px 12px;
+  max-height: 34vh;
+  overflow-y: auto;
 }
-.chips button {
+.chips button,
+.sugg button {
   max-width: 100%;
   text-align: left;
   line-height: 1.3;
-  border: 2px solid var(--g);
-  color: var(--l);
+  background: color-mix(in srgb, var(--g) 20%, var(--bub));
+  color: var(--ink);
   border-radius: 99px;
   padding: 8px 16px;
   font-weight: 600;
   font-size: 1.0625rem;
+  transition:
+    transform 0.15s,
+    background 0.15s;
 }
-.chips button:hover {
+.chips button:hover,
+.sugg button:hover {
   background: var(--g);
   color: var(--on);
+  transform: translateY(-2px);
 }
 .chips :focus-visible {
   outline-offset: -5px;
@@ -618,6 +697,25 @@ html:not(.js) .bank {
     font-size: 0.9375rem;
     line-height: 1.2;
   }
+  .in > .cards {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin: 8px -12px 0;
+    padding: 4px 12px;
+    scroll-padding-inline: 12px;
+  }
+  .in > .cards::-webkit-scrollbar {
+    display: none;
+  }
+  .in > .cards .card {
+    flex: 0 0 66%;
+    scroll-snap-align: start;
+  }
+  .in > .cards .card > span {
+    font-size: 0.875rem;
+  }
   footer {
     font-size: 0.9375rem;
   }
@@ -628,11 +726,12 @@ html:not(.js) .bank {
 }
 @media (max-width: 640px) {
   .tabs {
+    width: 100%;
     justify-content: space-between;
     gap: 0;
   }
   .tabs button {
-    padding: 7px 5px 6px;
+    padding: 7px 8px;
     font-size: 1rem;
   }
   .chips {
@@ -640,8 +739,36 @@ html:not(.js) .bank {
     padding-bottom: 10px;
   }
   .chips button {
-    font-size: 1rem;
-    padding: 7px 13px;
+    font-size: 0.9375rem;
+    padding: 6px 11px;
+  }
+  .chips {
+    flex-wrap: nowrap;
+    max-height: none;
+    overflow: auto hidden;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    margin-inline: -12px;
+    padding-inline: 12px;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent);
+  }
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+  .chips button {
+    flex: none;
+    white-space: nowrap;
+    scroll-snap-align: start;
+  }
+  .lbl {
+    display: none;
+  }
+  .dock .in {
+    padding-top: 8px;
+  }
+  .tabs {
+    margin-bottom: 8px;
   }
 }
 @media (max-height: 880px) {
@@ -733,6 +860,11 @@ html:not(.js) .bank {
     min-width: 36px;
   }
 }
+@media (max-height: 700px) {
+  .lbl {
+    display: none;
+  }
+}
 @media (max-height: 600px) {
   .in > .cards {
     display: none;
@@ -752,5 +884,28 @@ html:not(.js) .bank {
 @media (prefers-reduced-motion: reduce) {
   #log * {
     animation: none !important;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  main .in > .grp > .av,
+  main .in > .grp .b,
+  .in > .cards .card {
+    animation: in 0.55s cubic-bezier(0.2, 1.2, 0.4, 1) backwards;
+  }
+  main .in > .grp > .av,
+  main .in > .grp h1.b {
+    animation-delay: 0.1s;
+  }
+  main .in > .grp p.b {
+    animation-delay: 0.65s;
+  }
+  .in > .cards .card:nth-child(1) {
+    animation-delay: 1.15s;
+  }
+  .in > .cards .card:nth-child(2) {
+    animation-delay: 1.3s;
+  }
+  .in > .cards .card:nth-child(3) {
+    animation-delay: 1.45s;
   }
 }

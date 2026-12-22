@@ -1069,15 +1069,15 @@
       </main>
       <div class="dock">
         <div class="in">
+          <p class="lbl">
+            <span class="pl" lang="pl">Zapytaj mnie o</span><span class="en" lang="en">Ask me about</span>
+          </p>
           <div class="tabs" role="group" aria-label="Temat rozmowy">
             <button type="button" data-g="ogolne" aria-pressed="false">
-              <span class="pl" lang="pl">Ogólne</span><span class="en" lang="en">General</span></button
+              <span class="pl" lang="pl">O mnie</span><span class="en" lang="en">About me</span></button
             ><button type="button" data-g="compass" aria-pressed="false">Compass</button
             ><button type="button" data-g="agent" aria-pressed="false">AgenticHire</button
-            ><button type="button" data-g="olibilo" aria-pressed="false">Olibilo</button
-            ><button type="button" data-g="inne" aria-pressed="false">
-              <span class="pl" lang="pl">Inne</span><span class="en" lang="en">Other</span>
-            </button>
+            ><button type="button" data-g="olibilo" aria-pressed="false">Olibilo</button>
           </div>
           <div class="chips"></div>
           <form>
@@ -1087,15 +1087,15 @@
               autocomplete="off"
               enterkeyhint="send"
               aria-label="Twoje pytanie"
-              data-pl="Masz inne pytanie? Napisz"
-              data-en="Another question? Write it"
+              data-pl="Nie ma pytania? Wpisz je tutaj"
+              data-en="Not here? Type your question"
             /><button
               type="submit"
               class="ib send"
-              data-pl="Napisz maila z tym pytaniem"
-              data-en="Write an email with this question"
-              aria-label="Napisz maila z tym pytaniem"
-              title="Napisz maila z tym pytaniem"
+              data-pl="Wyślij pytanie"
+              data-en="Send question"
+              aria-label="Wyślij pytanie"
+              title="Wyślij pytanie"
             >
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 20V5M5.500 11.500L12 5l6.500 6.500" />
@@ -1123,17 +1123,18 @@
           <div class="ms">
             <div class="b">
               <p>
-                <span class="pl" lang="pl">Na to odpiszę Ci sam.</span
-                ><span class="en" lang="en">I will answer this one myself.</span>
+                <span class="pl" lang="pl">Tu odpowiem osobiście.</span
+                ><span class="en" lang="en">I’ll answer this one personally.</span>
               </p>
-              <p>
-                <a class="mail ask-mail" href="mailto:mariusz.winiarz@gmail.com">mariusz.winiarz@gmail.com</a>
-              </p>
-              <p>
-                <button type="button" class="copy">
+              <p class="acts">
+                <a class="btn ask-mail" href="mailto:mariusz.winiarz@gmail.com"
+                  ><span class="pl" lang="pl">Napisz maila z tym pytaniem</span
+                  ><span class="en" lang="en">Email me this question</span></a
+                ><button type="button" class="copy">
                   <span class="pl" lang="pl">Skopiuj adres</span
                   ><span class="en" lang="en">Copy address</span>
                 </button>
+                <small class="addr">mariusz.winiarz@gmail.com</small>
               </p>
             </div>
           </div>

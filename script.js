@@ -3,11 +3,10 @@ const root = document.documentElement,
   $$ = (s, e = document) => [...e.querySelectorAll(s)];
 root.classList.add("js");
 const M = {
-    ogolne: ["built", "who", "stack", "tests", "aicode"],
+    ogolne: ["built", "who", "stack", "tests", "aicode", "mail", "work", "bot", "why"],
     compass: ["compass", "trust", "how", "cvec", "cprivacy", "cmore"],
     agent: ["agent", "afit", "aloop", "aerr"],
     olibilo: ["olibilo", "oexcel", "oinstall", "oprivacy"],
-    inne: ["mail", "work", "bot", "why"],
   },
   log = $("#log"),
   main = $("main"),
@@ -60,48 +59,43 @@ function gal(p) {
   $(".gp", p).disabled = i === 0;
   $(".gx", p).disabled = i === n - 1;
 }
-let seen = new Set(),
-  run = 0;
+let run = 0;
 let ctx = "ogolne",
-  cur = "",
-  lastRoom = 0;
+  cur = "";
 const of = (i) => Object.keys(M).find((g) => M[g].includes(i));
-const room = () =>
-  innerHeight < 660 || (innerHeight < 740 && innerWidth < 640)
-    ? 2
-    : innerWidth < 640 || innerHeight < 800
-      ? 3
-      : 4;
 function setChips(g = ctx, now = cur) {
   ctx = g;
   cur = now;
-  lastRoom = room();
-  const all = M[g].filter((i) => i !== now),
-    l = [...all.filter((i) => !seen.has(i)), ...all.filter((i) => seen.has(i))].slice(0, lastRoom);
+  const l = M[g].filter((i) => i !== now);
   $$(".tabs button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.g === g));
   chips.replaceChildren(...l.map((i) => $("#cb").content.querySelector(`[data-q=${i}]`).cloneNode(true)));
 }
 function stream(t) {
-  $$(".ms .b > p", t).forEach((p) => {
-    const s = p.querySelector("a,button") ? null : $(`:scope > [lang=${root.lang}]`, p);
+  const ps = $$(".ms .b > p", t),
+    live = ps.map((p) => (p.querySelector("a,button") ? null : $(`:scope > [lang=${root.lang}]`, p))),
+    words = live.map((s) => (s ? s.textContent.split(/(\s+)/) : [])),
+    step = Math.min(30, 1800 / (words.flat().length || 1));
+  let n = 0;
+  live.forEach((s, k) => {
     if (!s) return;
-    const w = s.textContent.split(/(\s+)/),
-      step = Math.min(30, 1400 / w.length);
     s.replaceChildren(
-      ...w.map((x, i) => {
+      ...words[k].map((x) => {
         const e = document.createElement("span");
         e.className = "w";
         e.textContent = x;
-        e.style.animationDelay = i * step + "ms";
+        e.style.animationDelay = n++ * step + "ms";
         return e;
       }),
     );
   });
+  const end = n * step + "ms";
+  ps.forEach((p, k) => live[k] || (p.classList.add("w"), (p.style.animationDelay = end)));
+  $$(".ms .pic", t).forEach((e) => (e.style.animationDelay = end));
 }
 function fit() {
   root.style.setProperty("--mh", main.clientHeight + "px");
 }
-function show(id, text) {
+function show(id, text, sugg = []) {
   const my = run,
     src = id === "none" ? $("#none").content.firstElementChild : $(`[data-id=${id}]`, bank),
     t = src.cloneNode(true),
@@ -118,15 +112,16 @@ function show(id, text) {
       ) +
       "&body=" +
       encodeURIComponent(text);
-    if (!window.noMail)
-      setTimeout(
-        () => {
-          location.href = am.href;
-        },
-        still ? 0 : 900,
-      );
+    if (sugg.length) {
+      const lead = $(".ms .b > p", t),
+        p = document.createElement("p");
+      lead.innerHTML =
+        '<span class="pl" lang="pl">Nie mam na to gotowej odpowiedzi. Może jedno z tych?</span><span class="en" lang="en">I don’t have a ready answer to that. Maybe one of these?</span>';
+      p.className = "sugg";
+      p.append(...sugg.map((q) => $("#cb").content.querySelector(`[data-q=${q}]`).cloneNode(true)));
+      lead.after(p);
+    }
   }
-  seen.add(id);
   const done = () => {
     if (my !== run) return;
     ms.replaceChildren(...real);
@@ -180,13 +175,72 @@ document.addEventListener("click", (e) => {
     mem.set("theme", t);
   } else if (b.matches(".again")) {
     run++;
-    seen.clear();
     log.replaceChildren();
     setChips("ogolne", "");
     main.scrollTo({ top: 0 });
     inp.value = "";
   }
 });
+const EXTRA = {
+  built: "projekt aplikacja stworzyl zrobil portfolio project app made created",
+  who: "ty kim czlowiek developer programista inzynier engineer mariusz doswiadczenie experience",
+  stack: "technologia technologie jezyk framework typescript python react narzedzia tech tools language",
+  tests: "testy testowanie jakosc quality tdd e2e playwright",
+  aicode: "ai sztuczna inteligencja copilot cursor claude llm chatgpt model",
+  compass: "notatki notatnik notes",
+  trust: "halucynacje zmysla klamie hallucination accuracy zrodla sources",
+  how: "architektura dziala rag embeddingi architecture",
+  cvec: "wektor wektorowa baza sqlite embeddings vector",
+  cprivacy: "prywatnosc dane privacy private bezpieczenstwo security",
+  cmore: "funkcje features nauka study",
+  agent: "agent agenci oferty praca job jobs scout",
+  afit: "oferta dopasowanie cv match",
+  aloop: "nic petla",
+  aerr: "blad mylic pomyli error wrong",
+  olibilo: "rachunki platnosci wydatki budzet calendar bills payments",
+  oexcel: "arkusz spreadsheet",
+  oinstall: "instalacja pobranie download ios android",
+  oprivacy: "prywatnosc dane privacy",
+  mail: "kontakt mail email wspolpraca zlecenie contact collaboration offer",
+  work: "praca etat zatrudnienie hire hiring freelance rekrutacja job available dostepny",
+  bot: "bot czlowiek human real prawdziwy",
+  why: "czat chat portfolio strona website",
+};
+const STOP = new Set(
+  "co to do na z i a o u czy jak po za ma je sie nie ale bo ze od przez dla jest kto czemu the and for you are with what how does can why who have use this that from about your is it of in on at be my me or so if as by an we".split(
+    " ",
+  ),
+);
+const tok = (s) =>
+  new Set(
+    s
+      .toLowerCase()
+      .replace(/ł/g, "l")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .split(/[^a-z0-9]+/)
+      .filter((w) => w.length > 1 && !STOP.has(w))
+      .map((w) => w.slice(0, 5)),
+  );
+const BIG = { compa: 3, olibi: 3, agent: 3 };
+let QX;
+function match(text) {
+  QX ||= $$("button[data-q]", $("#cb").content).map((b) => ({
+    id: b.dataset.q,
+    k: tok(b.textContent + " " + EXTRA[b.dataset.q]),
+  }));
+  const tk = tok(text),
+    df = {};
+  QX.forEach((q) => q.k.forEach((w) => (df[w] = (df[w] || 0) + 1)));
+  const r = QX.map((q) => {
+    const m = [...tk].filter((w) => q.k.has(w));
+    return { id: q.id, c: m.reduce((a, w) => a + (BIG[w] || 1), 0), w: m.reduce((a, w) => a + 1 / df[w], 0) };
+  })
+    .filter((x) => x.c)
+    .sort((a, b) => b.c - a.c || b.w - a.w);
+  const direct = r[0] && r[0].c > (r[1] ? r[1].c : 0) && (r[0].c >= 2 || tk.size === 1);
+  return { direct: direct ? r[0].id : null, sugg: r.slice(0, 3).map((x) => x.id) };
+}
 $("form").addEventListener("submit", (e) => {
   e.preventDefault();
   const v = inp.value.trim();
@@ -195,7 +249,8 @@ $("form").addEventListener("submit", (e) => {
     return;
   }
   inp.value = "";
-  show("none", v);
+  const m = match(v);
+  m.direct ? show(m.direct, v) : show("none", v, m.sugg);
 });
 const d = $("dialog"),
   di = $("img", d);
@@ -225,7 +280,6 @@ d.addEventListener("cancel", (e) => {
   shut();
 });
 addEventListener("resize", () => {
-  if (room() !== lastRoom) setChips();
   fit();
 });
 const L = mem.get("lang");
