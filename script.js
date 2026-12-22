@@ -81,6 +81,23 @@ function setChips(g = ctx, now = cur) {
   $$(".tabs button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.g === g));
   chips.replaceChildren(...l.map((i) => $("#cb").content.querySelector(`[data-q=${i}]`).cloneNode(true)));
 }
+function stream(t) {
+  $$(".ms .b > p", t).forEach((p) => {
+    const s = p.querySelector("a,button") ? null : $(`:scope > [lang=${root.lang}]`, p);
+    if (!s) return;
+    const w = s.textContent.split(/(\s+)/),
+      step = Math.min(30, 1400 / w.length);
+    s.replaceChildren(
+      ...w.map((x, i) => {
+        const e = document.createElement("span");
+        e.className = "w";
+        e.textContent = x;
+        e.style.animationDelay = i * step + "ms";
+        return e;
+      }),
+    );
+  });
+}
 function fit() {
   root.style.setProperty("--mh", main.clientHeight + "px");
 }
@@ -114,6 +131,7 @@ function show(id, text) {
     if (my !== run) return;
     ms.replaceChildren(...real);
     lab(t);
+    if (!still) stream(t);
     $$(".gal", t).forEach((g) => g.addEventListener("scroll", () => gal(g.parentElement), { passive: true }));
   };
   if (!still) {
@@ -129,6 +147,13 @@ function show(id, text) {
   main.scrollTo({ top: t.offsetTop - main.offsetTop + 10, behavior: still ? "auto" : "smooth" });
   still ? done() : setTimeout(done, 650);
 }
+document.addEventListener("pointermove", (e) => {
+  const c = e.target.closest(".card");
+  if (!c) return;
+  const r = c.getBoundingClientRect();
+  c.style.setProperty("--x", e.clientX - r.left + "px");
+  c.style.setProperty("--y", e.clientY - r.top + "px");
+});
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
