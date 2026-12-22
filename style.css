@@ -111,6 +111,7 @@ dialog::backdrop {
   --muted-text-color: #515a7a;
   --bubble-background: #fff;
   --accent-color: #2443eb;
+  --accent-violet-color: #7c5cff;
   --text-on-accent: #fff;
   --accent-hover-color: #10142b;
   --link-color: #2443eb;
@@ -207,7 +208,21 @@ header b small {
   font-size: 1rem;
 }
 .visitor-avatar {
-  background: var(--visitor-avatar-background);
+  background: linear-gradient(135deg, #14b8a6, var(--accent-violet-color));
+}
+/* Mariusz's avatar: gradient and a ring. */
+.avatar:not(.visitor-avatar) {
+  position: relative;
+  overflow: visible;
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-violet-color));
+  box-shadow:
+    0 0 0 2px var(--page-background),
+    0 0 0 4px color-mix(in srgb, var(--accent-color) 50%, transparent);
+}
+header .avatar:not(.visitor-avatar) {
+  box-shadow:
+    0 0 0 2px var(--dock-background),
+    0 0 0 4px color-mix(in srgb, var(--accent-color) 50%, transparent);
 }
 .visitor-avatar svg {
   width: 100%;
@@ -301,8 +316,34 @@ h1.bubble {
   justify-content: flex-end;
   margin: 0 0 14px;
 }
+.bubble {
+  position: relative;
+  box-shadow: 0 6px 18px -12px rgb(16 20 43/0.45);
+}
+/* A small tail on the last bubble of a group, pointing at the avatar. */
+.from-author .bubble:last-child::before,
+.greeting .bubble-stack .bubble:last-child::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  bottom: 0;
+  width: 14px;
+  height: 14px;
+  background: var(--bubble-background);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+.from-visitor .bubble::before {
+  content: "";
+  position: absolute;
+  right: -7px;
+  bottom: 0;
+  width: 14px;
+  height: 14px;
+  background: var(--accent-violet-color);
+  clip-path: polygon(0 0, 0 100%, 100% 100%);
+}
 .from-visitor .bubble {
-  background: var(--accent-color);
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-violet-color));
   color: var(--text-on-accent);
   border-radius: 22px 22px 6px 22px;
   overflow-wrap: anywhere;
@@ -712,13 +753,31 @@ h1.bubble {
 }
 form {
   display: flex;
-  background: var(--bubble-background);
+  align-items: center;
+  border: 2px solid transparent;
   border-radius: 30px;
   padding: 6px;
-  box-shadow: 0 0 0 2px var(--line-color);
+  background:
+    linear-gradient(var(--bubble-background), var(--bubble-background)) padding-box,
+    linear-gradient(120deg, var(--accent-color), var(--accent-violet-color), #22d3ee) border-box;
+  box-shadow: 0 12px 30px -16px rgb(36 67 235/0.5);
+  transition: box-shadow 0.2s;
 }
 form:focus-within {
-  box-shadow: 0 0 0 2.5px var(--accent-color);
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, var(--accent-color) 20%, transparent),
+    0 16px 34px -12px var(--accent-color);
+}
+/* A sparkle icon in front of the text, drawn as a mask so it takes the gradient colour. */
+form::before {
+  content: "";
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-left: 14px;
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-violet-color));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.2 6.3L21 10l-6.8 1.7L12 18l-2.2-6.3L3 10l6.8-1.7z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.2 6.3L21 10l-6.8 1.7L12 18l-2.2-6.3L3 10l6.8-1.7z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 input {
   flex: 1;
@@ -727,7 +786,7 @@ input {
   background: none;
   color: inherit;
   font: inherit;
-  padding: 0 12px 0 18px;
+  padding: 0 12px 0 10px;
   outline: 0;
 }
 input:focus-visible {
@@ -738,7 +797,7 @@ input::placeholder {
   opacity: 1;
 }
 .send-button {
-  background: var(--accent-color);
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-violet-color));
   color: var(--text-on-accent);
 }
 @media (hover: hover) {
