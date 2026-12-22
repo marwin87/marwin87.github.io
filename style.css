@@ -90,7 +90,7 @@ dialog::backdrop {
   }
 }
 @font-face {
-  font-family: "Gab";
+  font-family: "Gabarito";
   font-weight: 400 900;
   font-style: normal;
   font-display: swap;
@@ -98,7 +98,7 @@ dialog::backdrop {
   unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0;
 }
 @font-face {
-  font-family: "Gab";
+  font-family: "Gabarito";
   font-weight: 400 900;
   font-style: normal;
   font-display: swap;
@@ -144,7 +144,7 @@ body {
   background-attachment: fixed;
   color: var(--text-color);
   font:
-    400 1.1875rem/1.5 Gab,
+    400 1.1875rem/1.5 Gabarito,
     sans-serif;
   transition: background 0.25s;
 }
@@ -784,11 +784,9 @@ footer span[aria-hidden] {
 .question-bank {
   display: none;
 }
-html:not(.js-enabled) :is(.bottom-dock form, .question-chips, .icon-button) {
+/* Without JavaScript nothing can be asked: the <noscript> note and the project links replace the chat. */
+html:not(.js-enabled) :is(.bottom-dock form, .topic-tabs, .dock-label, .question-chips, .icon-button, .language-toggle, .greeting) {
   display: none;
-}
-html:not(.js-enabled) .question-bank {
-  display: block;
 }
 ::view-transition-group(zoom) {
   animation-duration: 0.3s;

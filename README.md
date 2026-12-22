@@ -17,9 +17,10 @@ Browsers cache `style.css` and `script.js` for a few minutes, so do a hard reloa
 ## Structure
 
 ```
-index.html           page shell, the answer bank (.question-bank) and the chip template (#question-chip-template)
+index.html           page shell and the small templates (a conversation turn, the "I will answer personally" bubble)
 style.css            styling, light and dark theme
-script.js            conversation, topics, typed-question matching, gallery, language switching
+script.js            builds the page from content/, conversation, typed-question matching, gallery, language switching
+content/             one file per topic: its project card, questions and answers (see below)
 img/
   cards/             the three project cards on the start screen
   compass/           screenshots for Compass (gallery and answers)
@@ -29,18 +30,35 @@ img/
 fonts/               Gabarito, SIL OFL 1.1 license (fonts/OFL.txt)
 scripts/
   make-images.py     originals -> cropped .webp gallery images
+  check-content.js   checks the files in content/ (ids, text pairs, links, image paths)
   make-preview.sh    scripts/og.html -> img/preview.png
   og.html            source of the link preview
 ```
 
-## Adding a question
+## Adding a question or a project
 
-One question touches four places, and the `id` must be identical in all of them:
+The conversation is data: one file per topic in `content/` (`about-me.js`, `compass.js`, `agentichire.js`, `olibilo.js`). `script.js` builds the tabs, the start-screen cards, the chips and the answers from them.
 
-1. `index.html`: a `<div class="turn" data-question-id="...">` in `.question-bank` (the question bubble and the answer).
-2. `index.html`: a `<button type="button" data-question-id="...">` chip in `<template id="question-chip-template">`.
-3. `script.js`: the id in the list for its project in `questionIdsByTopic` (this decides which tab shows the chip).
-4. `script.js`: keywords for it in `extraKeywordsByQuestion`, so a typed question can find it.
+A question is one entry in a topic's `questions` list:
+
+```js
+{
+  id: "compass-privacy",                                   // unique, lowercase words with hyphens
+  text: ["Co z moimi danymi?", "What about my data?"],     // the chip and the visitor's bubble
+  keywords: "prywatnosc dane privacy",                     // extra words for typed questions
+  answer: [
+    ["Akapit po polsku.", "The same paragraph in English."],
+    { link: ["https://github.com/marwin87/compass", "Zajrzyj do kodu", "Look at the code"] },
+  ],
+  screenshots: [["trash.webp", "kosz", "trash"]],          // optional, files from the project's folder
+}
+```
+
+A new project is a new `content/<name>.js` with a `project` object (name, tagline, fact, tags, card image, screenshots folder) and its questions, plus one `<script src="content/<name>.js">` line in `index.html` before `script.js`. Its first question must have the same `id` as the topic. Then check everything:
+
+```bash
+node scripts/check-content.js
+```
 
 Every visible text needs both a `<span class="pl">` and a `<span class="en">`. Write Polish without gendered forms addressed to the reader (use "Próg ustawiasz po swojemu", not "ustawiasz sam").
 

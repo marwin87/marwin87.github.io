@@ -3,52 +3,29 @@ const rootElement = document.documentElement,
   queryAll = (selector, parent = document) => [...parent.querySelectorAll(selector)];
 rootElement.classList.add("js-enabled");
 
-// Which questions belong to which topic tab, in the order their chips appear.
-const questionIdsByTopic = {
-  "about-me": ["built", "who", "stack", "tests", "aicode", "mail", "work", "bot", "why"],
-  compass: [
-    "compass",
-    "compass-trust",
-    "compass-how-it-works",
-    "compass-no-vector-database",
-    "compass-privacy",
-    "compass-more-features",
-    "compass-self-hosting",
-    "compass-models",
-    "compass-testing",
-    "compass-project-status",
-    "compass-screenshots",
-    "compass-readme",
-  ],
-  agentichire: [
-    "agentichire",
-    "agentichire-job-matching",
-    "agentichire-no-results",
-    "agentichire-mistakes",
-    "agentichire-cv-reading",
-    "agentichire-requirements",
-    "agentichire-privacy",
-    "agentichire-screenshots",
-    "agentichire-readme",
-  ],
-  olibilo: [
-    "olibilo",
-    "olibilo-vs-spreadsheet",
-    "olibilo-installation",
-    "olibilo-privacy",
-    "olibilo-reminders",
-    "olibilo-ending-and-pausing",
-    "olibilo-export-and-undo",
-    "olibilo-languages",
-    "olibilo-screenshots",
-    "olibilo-readme",
-  ],
-};
+// The content lives in content/*.js: one file per topic, each pushing its topic onto window.portfolioTopics.
+// Tabs, start-screen cards, chips and answers are all built from it.
+const topics = window.portfolioTopics,
+  ownerEmail = "mariusz.winiarz@gmail.com",
+  topicsById = {},
+  questionsById = {},
+  questionIdsByTopic = {},
+  topicIdByQuestionId = {};
+topics.forEach((topic) => {
+  topicsById[topic.id] = topic;
+  questionIdsByTopic[topic.id] = topic.questions.map((question) => question.id);
+  topic.questions.forEach((question) => {
+    questionsById[question.id] = question;
+    topicIdByQuestionId[question.id] = topic.id;
+  });
+});
+const topicsWithProject = topics.filter((topic) => topic.project),
+  shortProjectName = (topicId) => topicsById[topicId].project.shortName || topicsById[topicId].project.name;
+
 const conversationLog = queryOne("#conversation-log"),
   mainElement = queryOne("main"),
   questionChips = queryOne(".question-chips"),
   questionInput = queryOne("input"),
-  questionBank = queryOne(".question-bank"),
   prefersReducedMotion = matchMedia("(prefers-reduced-motion:reduce)").matches;
 
 // localStorage can throw (private mode, blocked storage), so every access is guarded.
@@ -66,6 +43,60 @@ const storage = {
     } catch (error) {}
   },
 };
+
+// Markup for the content. Texts are [Polish, English] pairs and may contain inline HTML such as <code>.
+const bilingual = ([polish, english]) =>
+  `<span class="pl" lang="pl">${polish}</span><span class="en" lang="en">${english}</span>`;
+const escapeAttribute = (text) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+
+function projectCardMarkup(topic, { compact = false } = {}) {
+  const { name, tagline, fact, tags, card } = topic.project,
+    details = compact
+      ? ""
+      : `<span class="card-fact">${bilingual(fact)}</span><span class="card-tags">${tags
+          .map((tag) => `<span class="card-tag">${tag}</span>`)
+          .join("")}</span>`;
+  return `<button type="button" class="project-card" data-question-id="${topic.id}"><img src="${card.image}" width="${card.width}" height="${card.height}" alt=""><span><b>${name}</b>${bilingual(tagline)}${details}</span></button>`;
+}
+
+function galleryMarkup(project, screenshots) {
+  const { folder, width, height } = project.screenshots,
+    captions = screenshots.map(([, polishCaption, englishCaption]) => [polishCaption, englishCaption]),
+    screenshotButtons = screenshots.map(([fileName, polishCaption, englishCaption, ownSize], index) => {
+      const polishLabel = escapeAttribute(`Powiększ. ${project.name}: ${polishCaption}`),
+        englishLabel = escapeAttribute(`Enlarge. ${project.name}: ${englishCaption}`),
+        lazyLoading = index >= 2 ? ' loading="lazy"' : "";
+      return `<button type="button" class="screenshot-button" data-pl="${polishLabel}" data-en="${englishLabel}" aria-label="${polishLabel}"><img src="${folder}/${fileName}" width="${ownSize?.width ?? width}" height="${ownSize?.height ?? height}" alt=""${lazyLoading}></button>`;
+    }),
+    controls =
+      screenshots.length > 1
+        ? '<div class="gallery-controls"><span class="gallery-caption"></span><span class="gallery-counter"></span>' +
+          '<button type="button" class="icon-button gallery-previous-button" data-pl="Poprzedni zrzut" data-en="Previous screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+          '<button type="button" class="icon-button gallery-next-button" data-pl="Następny zrzut" data-en="Next screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>'
+        : "";
+  return `<div class="bubble gallery" data-captions="${escapeAttribute(JSON.stringify(captions))}"><div class="gallery-strip">${screenshotButtons.join("")}</div>${controls}</div>`;
+}
+
+// One answer block is a [Polish, English] paragraph, { link: [href, Polish, English] }, { email: true } or { projectCards: true }.
+function answerBlockMarkup(block) {
+  if (Array.isArray(block)) return `<p>${bilingual(block)}</p>`;
+  if (block.email) return `<p><a class="email-link" href="mailto:${ownerEmail}">${ownerEmail}</a></p>`;
+  if (block.link) {
+    const [href, polishText, englishText] = block.link;
+    return `<p><a class="repository-link" href="${href}" target="_blank" rel="noopener noreferrer">${bilingual([polishText, englishText])}</a></p>`;
+  }
+  if (block.projectCards)
+    return `<div class="project-cards compact">${topicsWithProject.map((topic) => projectCardMarkup(topic, { compact: true })).join("")}</div>`;
+  throw new Error("Unknown answer block: " + JSON.stringify(block));
+}
+function createAnswerBubbles(question) {
+  const project = topicsById[topicIdByQuestionId[question.id]].project,
+    container = document.createElement("template");
+  container.innerHTML =
+    `<div class="bubble">${question.answer.map(answerBlockMarkup).join("")}</div>` +
+    (question.screenshots ? galleryMarkup(project, question.screenshots) : "");
+  return [...container.content.children];
+}
 
 // Elements with data-pl / data-en carry a translated aria-label (or placeholder for the input).
 function applyTranslatedAttributes(container) {
@@ -105,23 +136,24 @@ function updateGalleryCounter(gallery) {
 let restartCount = 0;
 let currentTopic = "about-me",
   currentQuestionId = "";
-const topicOfQuestion = (questionId) =>
-  Object.keys(questionIdsByTopic).find((topic) => questionIdsByTopic[topic].includes(questionId));
+const topicOfQuestion = (questionId) => topicIdByQuestionId[questionId];
 // Questions the visitor has already opened in this conversation; their chips are dimmed.
 const askedQuestionIds = new Set();
-const cloneChip = (questionId) => {
-  const chip = queryOne("#question-chip-template").content.querySelector(`[data-question-id="${questionId}"]`).cloneNode(true);
+const createChip = (questionId) => {
+  const chip = document.createElement("button");
+  chip.type = "button";
+  chip.dataset.questionId = questionId;
+  chip.innerHTML = bilingual(questionsById[questionId].text);
   chip.classList.toggle("already-asked", askedQuestionIds.has(questionId));
   return chip;
 };
 
-const projectNames = { compass: "Compass", agentichire: "AgenticHire", olibilo: "Olibilo" };
 // Questions from different projects can read the same ("Where is the README?"), so those chips get the project name.
 function nameProjectOnDuplicateChips(chips, questionIds) {
   const labels = chips.map((chip) => chip.textContent.replace(/\s+/g, " ").trim());
   chips.forEach((chip, index) => {
     if (labels.indexOf(labels[index]) !== labels.lastIndexOf(labels[index])) {
-      chip.append(" · " + projectNames[topicOfQuestion(questionIds[index])]);
+      chip.append(" · " + shortProjectName(topicOfQuestion(questionIds[index])));
     }
   });
 }
@@ -132,7 +164,7 @@ function showChipsForTopic(topic = currentTopic, openedQuestionId = currentQuest
   currentQuestionId = openedQuestionId;
   const questionIds = questionIdsByTopic[topic].filter((questionId) => questionId !== openedQuestionId);
   queryAll(".topic-tabs button").forEach((tab) => tab.setAttribute("aria-pressed", tab.dataset.topic === topic));
-  questionChips.replaceChildren(...questionIds.map(cloneChip));
+  questionChips.replaceChildren(...questionIds.map(createChip));
 }
 
 // Reveals an answer word by word. Paragraphs with links or buttons fade in whole, after the last word.
@@ -172,21 +204,25 @@ function syncMainHeight() {
 // questionId "no-match" is the fallback answer for a typed question nothing matched.
 function showQuestion(questionId, typedText, suggestedQuestionIds = []) {
   const restartCountAtStart = restartCount,
-    sourceTurn =
-      questionId === "no-match"
-        ? queryOne("#no-match-turn-template").content.firstElementChild
-        : queryOne(`.turn[data-question-id="${questionId}"]`, questionBank),
-    turn = sourceTurn.cloneNode(true),
+    turn = queryOne("#turn-template").content.firstElementChild.cloneNode(true),
     bubbleStack = queryOne(".bubble-stack", turn),
-    answerBubbles = [...bubbleStack.childNodes];
-  if (typedText) queryOne(".visitor-question", turn).textContent = typedText;
+    visitorQuestion = queryOne(".visitor-question", turn),
+    answerBubbles =
+      questionId === "no-match"
+        ? [queryOne("#no-match-answer-template").content.firstElementChild.cloneNode(true)]
+        : createAnswerBubbles(questionsById[questionId]);
+  turn.dataset.questionId = questionId;
+  bubbleStack.replaceChildren(...answerBubbles);
+  if (typedText) visitorQuestion.textContent = typedText;
+  else visitorQuestion.innerHTML = bilingual(questionsById[questionId].text);
   if (questionId === "no-match") {
     const askByEmailLink = queryOne(".ask-by-email", turn);
+    const currentProject = topicsById[currentTopic].project;
     askByEmailLink.href +=
       "?subject=" +
       encodeURIComponent(
         (rootElement.lang === "pl" ? "Pytanie ze strony" : "A question from your site") +
-          ({ compass: ": Compass", agentichire: ": AgenticHire AI", olibilo: ": Olibilo" }[currentTopic] || ""),
+          (currentProject ? ": " + currentProject.name : ""),
       ) +
       "&body=" +
       encodeURIComponent(typedText);
@@ -196,7 +232,7 @@ function showQuestion(questionId, typedText, suggestedQuestionIds = []) {
       leadParagraph.innerHTML =
         '<span class="pl" lang="pl">Nie mam na to gotowej odpowiedzi. Może jedno z tych?</span><span class="en" lang="en">I don’t have a ready answer to that. Maybe one of these?</span>';
       suggestionsParagraph.className = "suggested-questions";
-      const suggestionChips = suggestedQuestionIds.map(cloneChip);
+      const suggestionChips = suggestedQuestionIds.map(createChip);
       nameProjectOnDuplicateChips(suggestionChips, suggestedQuestionIds);
       suggestionsParagraph.append(...suggestionChips);
       leadParagraph.after(suggestionsParagraph);
@@ -254,7 +290,7 @@ document.addEventListener("click", (event) => {
     const showCopiedLabel = () => {
       button.textContent = rootElement.lang === "pl" ? "Skopiowane" : "Copied";
     };
-    navigator.clipboard ? navigator.clipboard.writeText("mariusz.winiarz@gmail.com").then(showCopiedLabel, () => {}) : 0;
+    navigator.clipboard ? navigator.clipboard.writeText(ownerEmail).then(showCopiedLabel, () => {}) : 0;
   } else if (button.matches(".screenshot-button")) openZoom(queryOne("img", button));
   else if (button.matches(".language-toggle")) setLanguage(rootElement.lang === "pl" ? "en" : "pl");
   else if (button.matches(".theme-toggle")) {
@@ -271,58 +307,6 @@ document.addEventListener("click", (event) => {
   }
 });
 
-// Extra words (Polish and English, no diacritics) that should lead to a question, on top of its chip text.
-const extraKeywordsByQuestion = {
-  built: "projekt aplikacja stworzyl zrobil portfolio project app made created",
-  who: "ty kim czlowiek developer programista inzynier engineer mariusz doswiadczenie experience",
-  stack: "technologia technologie jezyk framework typescript python react narzedzia tech tools language",
-  tests: "testy testowanie jakosc quality tdd e2e playwright",
-  aicode: "ai sztuczna inteligencja copilot cursor claude llm chatgpt model",
-  compass: "notatki notatnik notes",
-  "compass-trust": "halucynacje zmysla klamie hallucination accuracy zrodla sources",
-  "compass-how-it-works": "architektura dziala rag embeddingi architecture",
-  "compass-no-vector-database": "wektor wektorowa baza sqlite embeddings vector",
-  "compass-privacy": "prywatnosc dane privacy private bezpieczenstwo security",
-  "compass-more-features": "funkcje features nauka study",
-  agentichire: "agent agenci oferty praca job jobs scout",
-  "agentichire-job-matching": "oferta dopasowanie cv match",
-  "agentichire-no-results": "nic petla",
-  "agentichire-mistakes": "blad mylic pomyli error wrong",
-  olibilo: "rachunki platnosci wydatki budzet calendar bills payments",
-  "olibilo-vs-spreadsheet": "arkusz spreadsheet",
-  "olibilo-installation": "instalacja pobranie download ios android",
-  "olibilo-privacy": "prywatnosc dane privacy",
-  mail: "kontakt mail email wspolpraca zlecenie contact collaboration offer",
-  work: "praca etat zatrudnienie hire hiring freelance rekrutacja job available dostepny",
-  bot: "bot czlowiek human real prawdziwy",
-  why: "czat chat portfolio strona website",
-  "compass-self-hosting": "uruchomic uruchomić instalacja zainstalować docker install run self-host lokalnie uv demo",
-  "compass-models": "model modele llm openrouter ollama lm studio klucz key api lokalny local embedding",
-  "compass-testing": "testy testowanie test tests coverage pokrycie ruff mypy playwright ci",
-  "compass-project-status": "etap status stan development rozwoj rozwój roadmap plan gotowy ready",
-  "compass-screenshots":
-    "zrzuty zrzut ekranu ekrany screenshot screenshots galeria gallery obrazki zdjecia zdjęcia obrazy images pictures wyglada wygląda compass",
-  "agentichire-cv-reading":
-    "cv resume zyciorys życiorys pdf docx word plik czyta czytanie wizja vision ocr wektory pgvector",
-  "agentichire-requirements":
-    "uruchomic uruchomić instalacja zainstalowac docker wymagania openrouter oriosearch klucz jwt install run requirements",
-  "agentichire-privacy": "prywatnosc prywatność dane cv trafia openrouter model wysyla wysyła privacy data",
-  "agentichire-screenshots":
-    "zrzuty zrzut ekranu ekrany screenshot screenshots galeria gallery obrazki zdjecia zdjęcia obrazy images pictures wyglada wygląda agentichire agentic",
-  "olibilo-reminders":
-    "przypomnienia przypomnienie powiadomienia mail email telegram smtp reminders notifications",
-  "olibilo-ending-and-pausing":
-    "koniec konczy kończy przerwa pauza zakonczyc zakończyć wstrzymac wstrzymać rata end pause break",
-  "olibilo-export-and-undo":
-    "eksport import kopia zapasowa backup przywrocic przywrócić cofnac cofnąć excel xlsx pdf bak export restore undo",
-  "olibilo-languages":
-    "jezyk język jezyki języki motyw motywy wersja angielski niemiecki language languages theme themes",
-  "olibilo-screenshots":
-    "zrzuty zrzut ekranu ekrany screenshot screenshots galeria gallery obrazki zdjecia zdjęcia obrazy images pictures wyglada wygląda olibilo",
-  "compass-readme": "readme dokumentacja documentation docs instrukcja compass",
-  "agentichire-readme": "readme dokumentacja documentation docs instrukcja agentichire agentic",
-  "olibilo-readme": "readme dokumentacja documentation docs instrukcja olibilo",
-};
 const stopWords = new Set(
   "co to do na z i a o u czy jak po za ma je sie nie ale bo ze od przez dla jest kto czemu the and for you are with what how does can why who have use this that from about your is it of in on at be my me or so if as by an we".split(
     " ",
@@ -341,16 +325,17 @@ const toKeywordSet = (text) =>
       .map((word) => word.slice(0, 5)),
   );
 // A project name in a typed question counts triple (keys are the first 5 letters, like the keywords).
-const projectNameWeights = { compa: 3, olibi: 3, agent: 3 };
+const projectNameWeights = Object.fromEntries(
+  topicsWithProject.map((topic) => [topic.project.name.split(" ")[0].toLowerCase().slice(0, 5), 3]),
+);
 let questionKeywordIndex;
 // Ranks questions by shared keywords. directMatchId is set only when one question clearly wins.
 function findMatchingQuestions(typedText) {
-  questionKeywordIndex ||= queryAll("button[data-question-id]", queryOne("#question-chip-template").content).map(
-    (chip) => ({
-      questionId: chip.dataset.questionId,
-      keywords: toKeywordSet(chip.textContent + " " + extraKeywordsByQuestion[chip.dataset.questionId]),
-    }),
-  );
+  // A question is found by its own text (Polish and English, joined as the chip text was) plus its extra keywords.
+  questionKeywordIndex ||= Object.values(questionsById).map((question) => ({
+    questionId: question.id,
+    keywords: toKeywordSet(question.text.join("") + " " + question.keywords),
+  }));
   const typedKeywords = toKeywordSet(typedText),
     questionsPerKeyword = {};
   questionKeywordIndex.forEach((question) =>
@@ -429,6 +414,13 @@ setLanguage(
       : "en",
 );
 setTheme(storage.get("theme") || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light"));
+queryOne(".project-cards").innerHTML = topicsWithProject.map((topic) => projectCardMarkup(topic)).join("");
+queryOne(".topic-tabs").innerHTML = topics
+  .map(
+    (topic) =>
+      `<button type="button" data-topic="${topic.id}">${topic.tab ? bilingual(topic.tab) : shortProjectName(topic.id)}</button>`,
+  )
+  .join("");
 showChipsForTopic("about-me", "");
 syncMainHeight();
 // A link like /#compass-privacy opens that question straight away.
