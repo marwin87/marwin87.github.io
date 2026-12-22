@@ -159,12 +159,34 @@ function nameProjectOnDuplicateChips(chips, questionIds) {
 
 // Shows every question of one topic, always in the same order. Questions already asked are dimmed, never removed.
 function showChipsForTopic(topic) {
-  const scrollPosition = topic === currentTopic ? questionChips.scrollLeft : 0;
   currentTopic = topic;
   queryAll(".topic-tabs button").forEach((tab) => tab.setAttribute("aria-pressed", tab.dataset.topic === topic));
-  questionChips.replaceChildren(...questionIdsByTopic[topic].map(createChip));
-  // On a phone the chips scroll sideways: keep the place when the same topic is redrawn after a question.
-  questionChips.scrollLeft = scrollPosition;
+  const questionIds = questionIdsByTopic[topic];
+  questionChips.replaceChildren(...questionIds.map(createChip), createAllQuestionsButton(questionIds.length));
+  if (isQuestionsPanelOpen()) fillQuestionsPanel();
+}
+// Shown only on narrow or short screens, where the chips are cut down to two questions; it opens the panel with every question.
+function createAllQuestionsButton(questionCount) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "all-questions-button";
+  button.setAttribute("aria-controls", "questions-panel");
+  button.innerHTML = bilingual([`Wszystkie (${questionCount})`, `All (${questionCount})`]);
+  return button;
+}
+// The panel is part of the bottom dock (never on top of the conversation), at most half the screen high, and scrolls.
+const bottomDock = queryOne(".bottom-dock"),
+  questionsPanelList = queryOne(".questions-panel-list");
+const isQuestionsPanelOpen = () => bottomDock.classList.contains("questions-open");
+function fillQuestionsPanel() {
+  questionsPanelList.replaceChildren(...questionIdsByTopic[currentTopic].map(createChip));
+}
+function setQuestionsPanelOpen(isOpen) {
+  if (isOpen === isQuestionsPanelOpen()) return;
+  bottomDock.classList.toggle("questions-open", isOpen);
+  if (isOpen) fillQuestionsPanel();
+  syncMainHeight();
+  (isOpen ? questionsPanelList.firstElementChild : queryOne(".all-questions-button"))?.focus({ preventScroll: true });
 }
 
 // Reveals an answer word by word. Paragraphs with links or buttons fade in whole, after the last word.
@@ -277,9 +299,12 @@ document.addEventListener("click", (event) => {
   const button = event.target.closest("button");
   if (!button) return;
   if (button.dataset.questionId) {
+    setQuestionsPanelOpen(false);
     showQuestion(button.dataset.questionId);
     mainElement.focus({ preventScroll: true });
   } else if (button.dataset.topic) showChipsForTopic(button.dataset.topic);
+  else if (button.matches(".all-questions-button")) setQuestionsPanelOpen(true);
+  else if (button.matches(".questions-panel-close")) setQuestionsPanelOpen(false);
   else if (button.matches(".gallery-previous-button,.gallery-next-button")) {
     const strip = queryOne(".gallery-strip", button.closest(".gallery"));
     strip.scrollBy({
@@ -299,6 +324,7 @@ document.addEventListener("click", (event) => {
     storage.set("theme", nextTheme);
   } else if (button.matches(".restart-conversation")) {
     restartCount++;
+    setQuestionsPanelOpen(false);
     askedQuestionIds.clear();
     conversationLog.replaceChildren();
     showChipsForTopic("about-me");
@@ -376,7 +402,7 @@ queryOne("form").addEventListener("submit", (event) => {
 });
 
 // Full-size screenshot dialog, animated from the thumbnail with a view transition where supported.
-const zoomDialog = queryOne("dialog"),
+const zoomDialog = queryOne("#zoom-dialog"),
   zoomedImage = queryOne("img", zoomDialog);
 let zoomSourceImage = null;
 function withViewTransition(fromElement, toElement, applyChange) {
@@ -404,6 +430,7 @@ zoomDialog.addEventListener("cancel", (event) => {
   closeZoom();
 });
 addEventListener("resize", syncMainHeight);
+addEventListener("keydown", (event) => event.key === "Escape" && setQuestionsPanelOpen(false));
 
 const savedLanguage = storage.get("lang");
 setLanguage(

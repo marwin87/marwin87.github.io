@@ -888,25 +888,89 @@ html:not(.js-enabled) :is(.bottom-dock form, .topic-tabs, .dock-label, .question
     margin-bottom: 8px;
   }
 }
-/* Chips scroll sideways in one row on narrow screens and on short ones (a phone held sideways),
-   so the question panel leaves room for the conversation. */
+/* On narrow screens and on short ones (a phone held sideways) the panel is one fixed row: the first question and an
+   "All" button that opens the full list in a sheet. The row never wraps, so its height does not change from topic to topic. */
+.question-chips .all-questions-button {
+  display: none;
+  background: var(--accent-color);
+  color: var(--text-on-accent);
+  font-weight: 700;
+}
 @media (max-width: 640px), (max-height: 500px) {
   .question-chips {
     flex-wrap: nowrap;
     max-height: none;
-    overflow: auto hidden;
-    scrollbar-width: none;
-    margin-inline: -12px;
-    padding-inline: 12px;
-    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent);
-    mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent);
+    overflow: hidden;
   }
-  .question-chips::-webkit-scrollbar {
+  .question-chips button[data-question-id]:nth-child(n + 2) {
     display: none;
   }
-  .question-chips button {
+  .question-chips button[data-question-id] {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .question-chips .all-questions-button {
+    display: block;
     flex: none;
     white-space: nowrap;
+  }
+}
+/* The full list of questions. It is part of the bottom dock, so it never covers the conversation: it makes the dock taller
+   (half the screen at most) and the conversation above it shorter. The list scrolls inside the panel. */
+.questions-panel {
+  display: none;
+}
+.questions-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 4px;
+  font-weight: 700;
+}
+.questions-panel-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: 4px;
+}
+.questions-panel-list button {
+  text-align: left;
+  border-radius: 12px;
+  padding: 13px 14px;
+  font-size: 1.0625rem;
+  line-height: 1.3;
+  background: var(--bubble-background);
+  color: var(--text-color);
+}
+.questions-panel-list button.already-asked {
+  opacity: 0.55;
+}
+@media (max-width: 640px), (max-height: 500px) {
+  .bottom-dock.questions-open {
+    display: flex;
+    flex-direction: column;
+    max-height: 50dvh;
+  }
+  .bottom-dock.questions-open .content-column {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .bottom-dock.questions-open :is(.dock-label, .question-chips, form, footer) {
+    display: none;
+  }
+  .bottom-dock.questions-open .questions-panel {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
   }
 }
 @media (max-height: 500px) {
@@ -923,6 +987,13 @@ html:not(.js-enabled) :is(.bottom-dock form, .topic-tabs, .dock-label, .question
   }
   .bottom-dock footer {
     display: none;
+  }
+  .bottom-dock.questions-open .topic-tabs {
+    display: none;
+  }
+  .questions-panel-list button {
+    padding: 9px 14px;
+    font-size: 1rem;
   }
 }
 @media (max-height: 880px) {
