@@ -18,6 +18,7 @@ Portfolio of Mariusz Winiarz, built as a chat: https://marwin87.github.io. Plain
 - The blue/indigo palette stays.
 - No photo of the author.
 - No public CV link: recruiters ask for the CV personally.
+- The site must not be indexed by search engines: keep `<meta name="robots" content="noindex, noarchive, noimageindex">` in `index.html`. Do not add a `robots.txt` that disallows crawling: it hides the `noindex` tag from crawlers and stops LinkedIn from fetching the link preview.
 
 ## Working with the author
 
@@ -28,12 +29,12 @@ Portfolio of Mariusz Winiarz, built as a chat: https://marwin87.github.io. Plain
 
 One question touches four places, and the `id` must be identical in all of them:
 
-1. `index.html`: a `<div class="turn" data-id="...">` in `.bank` (question bubble and answer).
-2. `index.html`: a `<button type="button" data-q="...">` chip in `<template id="cb">`.
-3. `script.js`: the id in the list for its project in `M`. This decides which tab shows the chip.
-4. `script.js`: keywords for it in `EXTRA`, so a typed question can find it.
+1. `index.html`: a `<div class="turn" data-question-id="...">` in `.question-bank` (question bubble and answer).
+2. `index.html`: a `<button type="button" data-question-id="...">` chip in `<template id="question-chip-template">`.
+3. `script.js`: the id in the list for its project in `questionIdsByTopic`. This decides which tab shows the chip.
+4. `script.js`: keywords for it in `extraKeywordsByQuestion`, so a typed question can find it.
 
-Screenshots in an answer go in a `<div class="b pic" data-caps='[[pl, en], ...]'>` gallery. The number of captions must equal the number of `.shot` buttons. A gallery with one image has no `.gn` bar.
+Screenshots in an answer go in a `<div class="bubble gallery" data-captions='[[pl, en], ...]'>` gallery. The number of captions must equal the number of `.screenshot-button` buttons. A gallery with one image has no `.gallery-controls` bar.
 
 ## Images
 

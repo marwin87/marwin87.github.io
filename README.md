@@ -17,7 +17,7 @@ Browsers cache `style.css` and `script.js` for a few minutes, so do a hard reloa
 ## Structure
 
 ```
-index.html           page shell, the answer bank (.bank) and the chip template (#cb)
+index.html           page shell, the answer bank (.question-bank) and the chip template (#question-chip-template)
 style.css            styling, light and dark theme
 script.js            conversation, topics, typed-question matching, gallery, language switching
 img/
@@ -37,10 +37,10 @@ scripts/
 
 One question touches four places, and the `id` must be identical in all of them:
 
-1. `index.html`: a `<div class="turn" data-id="...">` in `.bank` (the question bubble and the answer).
-2. `index.html`: a `<button type="button" data-q="...">` chip in `<template id="cb">`.
-3. `script.js`: the id in the list for its project in `M` (this decides which tab shows the chip).
-4. `script.js`: keywords for it in `EXTRA`, so a typed question can find it.
+1. `index.html`: a `<div class="turn" data-question-id="...">` in `.question-bank` (the question bubble and the answer).
+2. `index.html`: a `<button type="button" data-question-id="...">` chip in `<template id="question-chip-template">`.
+3. `script.js`: the id in the list for its project in `questionIdsByTopic` (this decides which tab shows the chip).
+4. `script.js`: keywords for it in `extraKeywordsByQuestion`, so a typed question can find it.
 
 Every visible text needs both a `<span class="pl">` and a `<span class="en">`. Write Polish without gendered forms addressed to the reader (use "Próg ustawiasz po swojemu", not "ustawiasz sam").
 

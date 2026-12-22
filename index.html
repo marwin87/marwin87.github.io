@@ -3,10 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>I’m Mariusz, an AI Engineer.</title>
-    <meta name="description" content="I’m Mariusz, an AI Engineer." />
+    <meta name="robots" content="noindex, noarchive, noimageindex" />
+    <title>I’m Mariusz, a Software Engineer and AI Engineer.</title>
+    <meta name="description" content="I’m Mariusz, a Software Engineer and AI Engineer." />
     <meta property="og:title" content="Go ahead, ask me what I built" />
-    <meta property="og:description" content="I’m Mariusz, an AI Engineer." />
+    <meta property="og:description" content="I’m Mariusz, a Software Engineer and AI Engineer." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://marwin87.github.io/" />
     <meta property="og:image" content="https://marwin87.github.io/img/preview.png" />
@@ -16,18 +17,18 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232443EB'/%3E%3Cpath d='M7 23V9l9 9 9-9v14' fill='none' stroke='white' stroke-width='3.4'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%232443EB'/%3E%3Cpath d='M6 21V11l4 5.5 4-5.5v10M17 11l2 10 2.5-6.5 2.5 6.5 2-10' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
     />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="app">
+    <div class="app-shell">
       <header>
-        <div class="in">
-          <span class="av" aria-hidden="true">MW</span><b>Mariusz Winiarz<small>AI Engineer</small></b
+        <div class="content-column">
+          <span class="avatar" aria-hidden="true">MW</span><b>Mariusz Winiarz<small><span class="role-title">Software Engineer</span><span class="role-separator"> | </span><span class="role-title">AI Engineer</span></small></b
           ><button
             type="button"
-            class="ib again"
+            class="icon-button restart-conversation"
             data-pl="Zacznij od nowa"
             data-en="Start over"
             aria-label="Zacznij od nowa"
@@ -38,34 +39,38 @@
             </svg></button
           ><button
             type="button"
-            class="ib theme"
+            class="icon-button theme-toggle"
             data-pl="Zmień jasny lub ciemny wygląd"
             data-en="Switch light or dark look"
             aria-label="Zmień jasny lub ciemny wygląd"
             title="Zmień jasny lub ciemny wygląd"
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
+            <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z" />
+            </svg>
+            <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2.500v2M12 19.500v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2.500 12h2M19.500 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400" />
             </svg></button
-          ><button class="lang" type="button">
+          ><button class="language-toggle" type="button">
             <span class="pl" lang="en" aria-label="English">EN</span
             ><span class="en" lang="pl" aria-label="Polski">PL</span>
           </button>
         </div>
       </header>
       <main tabindex="-1">
-        <div class="in">
-          <div class="grp">
-            <span class="av" aria-hidden="true">MW</span>
-            <div class="ms">
-              <h1 class="b">
+        <div class="content-column">
+          <div class="message-group">
+            <span class="avatar" aria-hidden="true">MW</span>
+            <div class="bubble-stack">
+              <h1 class="bubble">
                 <span class="pl" lang="pl"
-                  >Cześć! Nie będę Cię zanudzał. Pytaj, a ja pokażę, co zbudowałem.</span
+                  >Cześć! To portfolio jest czatem. Pytaj, a ja pokażę, co zbudowałem.</span
                 ><span class="en" lang="en"
-                  >Hi! I won’t bore you. Ask away and I will show you what I built.</span
+                  >Hi! This portfolio is a chat. Ask away and I will show you what I built.</span
                 >
               </h1>
-              <p class="b">
+              <p class="bubble">
                 <span class="pl" lang="pl"
                   >Klikaj, co Cię ciekawi. Nie ma Twojego pytania? Wpisz je na dole, a odpiszę Ci sam.</span
                 ><span class="en" lang="en"
@@ -75,54 +80,54 @@
               </p>
             </div>
           </div>
-          <div class="cards">
-            <button type="button" class="card" data-q="compass">
+          <div class="project-cards">
+            <button type="button" class="project-card" data-question-id="compass">
               <img src="img/cards/compass.webp" width="420" height="282" alt="" /><span
                 ><b>Compass</b><span class="pl" lang="pl">odpowiada z Twoich notatek</span
                 ><span class="en" lang="en">answers from your notes</span
-                ><span class="fact"
+                ><span class="card-fact"
                   ><span class="pl" lang="pl">Osobista baza wiedzy z AI, która trzyma wszystkie Twoje notatki w jednym miejscu</span
                   ><span class="en" lang="en">An AI-powered personal knowledge base that keeps all your notes in one place</span></span
-                ><span class="tags"><u>Python</u><u>FastAPI</u><u>SQLite</u></span></span
+                ><span class="card-tags"><span class="card-tag">Python</span><span class="card-tag">FastAPI</span><span class="card-tag">SQLite</span></span></span
               ></button
-            ><button type="button" class="card" data-q="agent">
+            ><button type="button" class="project-card" data-question-id="agentichire">
               <img src="img/cards/agentichire.webp" width="420" height="280" alt="" /><span
                 ><b>AgenticHire AI</b><span class="pl" lang="pl">agenci od ofert pracy</span
                 ><span class="en" lang="en">agents that hunt for jobs</span
-                ><span class="fact"
-                  ><span class="pl" lang="pl">Agenci szukają ofert i oceniają dopasowanie do CV w skali <b class="nw">0–100%</b>, a walidacja odrzuca wygasłe</span
-                  ><span class="en" lang="en">Agents search for jobs and score the match to your CV from <b class="nw">0–100%</b>, while a validation step drops expired ones</span></span
-                ><span class="tags"><u>LangGraph</u><u>FastAPI</u><u>PostgreSQL</u></span></span
+                ><span class="card-fact"
+                  ><span class="pl" lang="pl">Agenci szukają ofert i oceniają dopasowanie do CV w skali <b class="no-wrap">0–100%</b>, a walidacja odrzuca wygasłe</span
+                  ><span class="en" lang="en">Agents search for jobs and score the match to your CV from <b class="no-wrap">0–100%</b>, while a validation step drops expired ones</span></span
+                ><span class="card-tags"><span class="card-tag">LangGraph</span><span class="card-tag">FastAPI</span><span class="card-tag">PostgreSQL</span></span></span
               ></button
-            ><button type="button" class="card" data-q="olibilo">
+            ><button type="button" class="project-card" data-question-id="olibilo">
               <img src="img/cards/olibilo.webp" width="420" height="281" alt="" /><span
                 ><b>Olibilo</b><span class="pl" lang="pl">pilnuje rachunków</span
                 ><span class="en" lang="en">keeps track of bills</span
-                ><span class="fact"
+                ><span class="card-fact"
                   ><span class="pl" lang="pl">Wpisujesz rachunek raz, kolejne miesiące tworzą się same</span
                   ><span class="en" lang="en">Enter a bill once, later months create themselves</span></span
-                ><span class="tags"><u>Next.js</u><u>FastAPI</u><u>SQLite</u></span></span
+                ><span class="card-tags"><span class="card-tag">Next.js</span><span class="card-tag">FastAPI</span><span class="card-tag">SQLite</span></span></span
               >
             </button>
           </div>
-          <div id="log" aria-live="polite"></div>
-          <div class="bank">
-            <div class="turn" data-id="built">
-              <div class="grp you">
-                <p class="b me2">
+          <div id="conversation-log" aria-live="polite"></div>
+          <div class="question-bank">
+            <div class="turn" data-question-id="built">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">Co zbudowałeś?</span
                   ><span class="en" lang="en">What have you built?</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl"
                         >Trzy rzeczy, każda na inny ból głowy. Wybierz, która Cię ciekawi:</span
@@ -130,18 +135,18 @@
                         >Three things, each for a different headache. Pick the one you like:</span
                       >
                     </p>
-                    <div class="cards mini">
-                      <button type="button" class="card" data-q="compass">
+                    <div class="project-cards compact">
+                      <button type="button" class="project-card" data-question-id="compass">
                         <img src="img/cards/compass.webp" width="420" height="282" alt="" /><span
                           ><b>Compass</b><span class="pl" lang="pl">odpowiada z Twoich notatek</span
                           ><span class="en" lang="en">answers from your notes</span></span
                         ></button
-                      ><button type="button" class="card" data-q="agent">
+                      ><button type="button" class="project-card" data-question-id="agentichire">
                         <img src="img/cards/agentichire.webp" width="420" height="280" alt="" /><span
                           ><b>AgenticHire AI</b><span class="pl" lang="pl">agenci od ofert pracy</span
                           ><span class="en" lang="en">agents that hunt for jobs</span></span
                         ></button
-                      ><button type="button" class="card" data-q="olibilo">
+                      ><button type="button" class="project-card" data-question-id="olibilo">
                         <img src="img/cards/olibilo.webp" width="420" height="281" alt="" /><span
                           ><b>Olibilo</b><span class="pl" lang="pl">pilnuje rachunków</span
                           ><span class="en" lang="en">keeps track of bills</span></span
@@ -152,22 +157,22 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="who">
-              <div class="grp you">
-                <p class="b me2">
-                  <span class="pl" lang="pl">Kto Ty w ogóle jesteś?</span
-                  ><span class="en" lang="en">Who are you, anyway?</span>
+            <div class="turn" data-question-id="who">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
+                  <span class="pl" lang="pl">Kim jesteś?</span
+                  ><span class="en" lang="en">Who are you?</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl"
                         >Mariusz. Ponad 10 lat robiłem duże systemy, głównie w Javie. Teraz buduję aplikacje z
@@ -181,22 +186,22 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="stack">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="stack">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">W czym to piszesz?</span
                   ><span class="en" lang="en">What do you build with?</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl"
                         >Backend: Python i FastAPI. Agenci (AgenticHire): LangGraph. Interfejs: Next.js i TypeScript w AgenticHire i Olibilo, zwykły JavaScript w Compass. Baza: SQLite w Compass i Olibilo, PostgreSQL z pgvector w AgenticHire. Wszystko odpalasz Dockerem.</span
@@ -205,7 +210,7 @@
                       >
                     </p>
                     <p>
-                      <a class="repo" href="https://github.com/marwin87/"
+                      <a class="repository-link" href="https://github.com/marwin87/"
                          target="_blank" rel="noopener noreferrer"><span class="pl" lang="pl">Wszystko jest na GitHubie</span
                         ><span class="en" lang="en">It is all on GitHub</span></a
                       >
@@ -214,22 +219,22 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="tests">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="tests">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">Testujesz to, co piszesz?</span
                   ><span class="en" lang="en">Do you test what you write?</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl"
                         >Tak, i to nie na słowo honoru. W każdym z trzech projektów testy muszą pokryć co
@@ -243,22 +248,22 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="aicode">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="aicode">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">Piszesz kod z AI?</span
                   ><span class="en" lang="en">Do you code with AI?</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl"
                         >Tak, i nie robię z tego tajemnicy. W każdym repo leży plik AGENTS.md z zasadami,
@@ -272,22 +277,22 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="compass">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="compass">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">Co robi Compass?</span
                   ><span class="en" lang="en">What does Compass do?</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl"
                         >Pytasz go normalnie, jak człowieka, a on odpowiada z Twoich notatek i pokazuje, z
@@ -298,20 +303,20 @@
                       >
                     </p>
                     <p>
-                      <a class="repo" href="https://github.com/marwin87/compass"
+                      <a class="repository-link" href="https://github.com/marwin87/compass"
                          target="_blank" rel="noopener noreferrer"><span class="pl" lang="pl">Zajrzyj do kodu</span
                         ><span class="en" lang="en">Look at the code</span></a
                       >
                     </p>
                   </div>
                   <div
-                    class="b pic"
-                    data-caps='[["czat z notatkami", "chat with your notes"], ["lista notatek i podgląd", "note list and reader"]]'
+                    class="bubble gallery"
+                    data-captions='[["czat z notatkami", "chat with your notes"], ["lista notatek i podgląd", "note list and reader"]]'
                   >
-                    <div class="gal">
+                    <div class="gallery-strip">
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Compass: czat z notatkami"
                         data-en="Enlarge. Compass: chat with your notes"
                         aria-label="Powiększ. Compass: czat z notatkami"
@@ -324,7 +329,7 @@
                         /></button
                       ><button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Compass: lista notatek i podgląd"
                         data-en="Enlarge. Compass: note list and reader"
                         aria-label="Powiększ. Compass: lista notatek i podgląd"
@@ -332,16 +337,16 @@
                         <img src="img/compass/note-list-and-reader.webp" width="1280" height="860" alt="" />
                       </button>
                     </div>
-                    <div class="gn">
-                      <span class="cap"></span><span class="ct"></span
+                    <div class="gallery-controls">
+                      <span class="gallery-caption"></span><span class="gallery-counter"></span
                       ><button
                         type="button"
-                        class="ib gp"
+                        class="icon-button gallery-previous-button"
                         data-pl="Poprzedni zrzut"
                         data-en="Previous screenshot"
                       >
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button
-                      ><button type="button" class="ib gx" data-pl="Następny zrzut" data-en="Next screenshot">
+                      ><button type="button" class="icon-button gallery-next-button" data-pl="Następny zrzut" data-en="Next screenshot">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
                       </button>
                     </div>
@@ -349,22 +354,22 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="trust">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="compass-trust">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">Skąd wiem, że nie zmyśla?</span
                   ><span class="en" lang="en">How do I know it is not making things up?</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl">Nie wierz mu na słowo. Ja też nie wierzę.</span
                       ><span class="en" lang="en">Do not take its word for it. I don’t.</span>
@@ -389,13 +394,13 @@
                     </p>
                   </div>
                   <div
-                    class="b pic"
-                    data-caps='[["odpowiedź z numerami źródeł", "an answer with numbered sources"]]'
+                    class="bubble gallery"
+                    data-captions='[["odpowiedź z numerami źródeł", "an answer with numbered sources"]]'
                   >
-                    <div class="gal">
+                    <div class="gallery-strip">
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Compass: odpowiedź z numerami źródeł"
                         data-en="Enlarge. Compass: an answer with numbered sources"
                         aria-label="Powiększ. Compass: odpowiedź z numerami źródeł"
@@ -412,22 +417,22 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="how">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="compass-how-it-works">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">Jak działa pod spodem?</span
                   ><span class="en" lang="en">How does it work under the hood?</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl"
                         >Tnie notatki na kawałki i szuka na dwa sposoby: po znaczeniu i po słowach. Potem
@@ -448,22 +453,22 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="cvec">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="compass-no-vector-database">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">Czemu bez bazy wektorowej?</span
                   ><span class="en" lang="en">Why no vector database?</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl"
                         >Bo tu nie jest potrzebna. Zwykłe porównanie pytania ze wszystkimi kawałkami wystarcza
@@ -485,22 +490,22 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="cprivacy">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="compass-privacy">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">Kto widzi moje notatki?</span
                   ><span class="en" lang="en">Who can see my notes?</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl"
                         >Tylko Ty. Compass jest dla jednej osoby, a dostęp do notatek wymaga logowania.</span
@@ -528,13 +533,13 @@
                     </p>
                   </div>
                   <div
-                    class="b pic"
-                    data-caps='[["kosz: AI go nie widzi", "the Trash, which AI never sees"]]'
+                    class="bubble gallery"
+                    data-captions='[["kosz: AI go nie widzi", "the Trash, which AI never sees"]]'
                   >
-                    <div class="gal">
+                    <div class="gallery-strip">
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Compass: kosz: AI go nie widzi"
                         data-en="Enlarge. Compass: the Trash, which AI never sees"
                         aria-label="Powiększ. Compass: kosz: AI go nie widzi"
@@ -546,22 +551,22 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="cmore">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="compass-more-features">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">Co jeszcze potrafi?</span
                   ><span class="en" lang="en">What else can it do?</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl"
                         >Przepyta Cię z Twoich własnych notatek. Zamieni PDF, Worda albo zdjęcie w notatki.
@@ -580,13 +585,13 @@
                     </p>
                   </div>
                   <div
-                    class="b pic"
-                    data-caps='[["tryb nauki z podpowiedzią AI", "study mode with an AI hint"], ["streszczenie nad notatką", "summary above a note"], ["powiązane notatki", "related notes"], ["pytanie w trybie nauki z wyjaśnieniem", "a study-mode question with the explanation"], ["tłumaczenie PL↔EN", "translation PL↔EN"], ["wyszukiwarka wybacza literówki", "search forgives typos"]]'
+                    class="bubble gallery"
+                    data-captions='[["tryb nauki z podpowiedzią AI", "study mode with an AI hint"], ["streszczenie nad notatką", "summary above a note"], ["powiązane notatki", "related notes"], ["pytanie w trybie nauki z wyjaśnieniem", "a study-mode question with the explanation"], ["tłumaczenie PL↔EN", "translation PL↔EN"], ["wyszukiwarka wybacza literówki", "search forgives typos"]]'
                   >
-                    <div class="gal">
+                    <div class="gallery-strip">
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Compass: tryb nauki z podpowiedzią AI"
                         data-en="Enlarge. Compass: study mode with an AI hint"
                         aria-label="Powiększ. Compass: tryb nauki z podpowiedzią AI"
@@ -599,7 +604,7 @@
                         /></button
                       ><button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Compass: streszczenie nad notatką"
                         data-en="Enlarge. Compass: summary above a note"
                         aria-label="Powiększ. Compass: streszczenie nad notatką"
@@ -608,7 +613,7 @@
                       </button>
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Compass: powiązane notatki"
                         data-en="Enlarge. Compass: related notes"
                         aria-label="Powiększ. Compass: powiązane notatki"
@@ -617,7 +622,7 @@
                       </button>
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Compass: pytanie w trybie nauki z wyjaśnieniem"
                         data-en="Enlarge. Compass: a study-mode question with the explanation"
                         aria-label="Powiększ. Compass: pytanie w trybie nauki z wyjaśnieniem"
@@ -626,7 +631,7 @@
                       </button>
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Compass: tłumaczenie PL↔EN"
                         data-en="Enlarge. Compass: translation PL↔EN"
                         aria-label="Powiększ. Compass: tłumaczenie PL↔EN"
@@ -635,7 +640,7 @@
                       </button>
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Compass: wyszukiwarka wybacza literówki"
                         data-en="Enlarge. Compass: search forgives typos"
                         aria-label="Powiększ. Compass: wyszukiwarka wybacza literówki"
@@ -643,16 +648,16 @@
                         <img src="img/compass/search-forgives-typos.webp" width="1280" height="860" alt="" />
                       </button>
                     </div>
-                    <div class="gn">
-                      <span class="cap"></span><span class="ct"></span
+                    <div class="gallery-controls">
+                      <span class="gallery-caption"></span><span class="gallery-counter"></span
                       ><button
                         type="button"
-                        class="ib gp"
+                        class="icon-button gallery-previous-button"
                         data-pl="Poprzedni zrzut"
                         data-en="Previous screenshot"
                       >
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button
-                      ><button type="button" class="ib gx" data-pl="Następny zrzut" data-en="Next screenshot">
+                      ><button type="button" class="icon-button gallery-next-button" data-pl="Następny zrzut" data-en="Next screenshot">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
                       </button>
                     </div>
@@ -660,22 +665,22 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="crun">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="compass-self-hosting">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">Mogę to uruchomić u siebie?</span
                   ><span class="en" lang="en">Can I run it myself?</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl">Tak. Jedno polecenie w Dockerze (<code>docker compose up --build</code>) i działa u Ciebie na komputerze. Możesz też uruchomić go lokalnie przez <code>uv</code>.</span
                       ><span class="en" lang="en">Yes. One Docker command (<code>docker compose up --build</code>) and it runs on your machine. You can also run it locally with <code>uv</code>.</span>
@@ -688,22 +693,22 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="cmodel">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="compass-models">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">Jakiego modelu używa?</span
                   ><span class="en" lang="en">Which model does it use?</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl">Dowolnego, który mówi językiem API OpenAI: przez OpenRouter albo z własnego serwera, jak Ollama czy LM Studio. Osobno wybierasz model do tekstu, do szukania po znaczeniu i do obrazów.</span
                       ><span class="en" lang="en">Any model that speaks the OpenAI API: through OpenRouter or from your own server, like Ollama or LM Studio. You pick one model for text, one for search by meaning and one for images.</span>
@@ -714,13 +719,13 @@
                     </p>
                   </div>
                   <div
-                    class="b pic"
-                    data-caps='[["ustawienia funkcji AI", "AI feature settings"]]'
+                    class="bubble gallery"
+                    data-captions='[["ustawienia funkcji AI", "AI feature settings"]]'
                   >
-                    <div class="gal">
+                    <div class="gallery-strip">
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Compass: ustawienia funkcji AI"
                         data-en="Enlarge. Compass: AI feature settings"
                         aria-label="Powiększ. Compass: ustawienia funkcji AI"
@@ -732,22 +737,22 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="ctests">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="compass-testing">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">Jak go testujesz?</span
                   ><span class="en" lang="en">How do you test it?</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl">Testy mają próg 80% pokrycia kodu: poniżej niego CI nie przechodzi. Do tego <code>ruff</code> pilnuje stylu, a <code>mypy</code> typów.</span
                       ><span class="en" lang="en">The tests have an 80% coverage threshold: below it, CI fails. On top of that, <code>ruff</code> checks the style and <code>mypy</code> the types.</span>
@@ -760,22 +765,22 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="cstatus">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="compass-project-status">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">Na jakim etapie jest projekt?</span
                   ><span class="en" lang="en">How far along is it?</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl">Na wczesnym. README mówi to wprost: early development.</span
                       ><span class="en" lang="en">An early one. The README says so plainly: early development.</span>
@@ -788,35 +793,35 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="cshots">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="compass-screenshots">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">Pokaż mi zrzuty ekranu</span
                   ><span class="en" lang="en">Show me the screenshots</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl">Wszystkie 17 z README. Przewijaj palcem albo strzałkami.</span
                       ><span class="en" lang="en">All 17 from the README. Swipe or use the arrows.</span>
                     </p>
                   </div>
                   <div
-                    class="b pic"
-                    data-caps='[["czat z notatkami", "chat with your notes"], ["lista notatek i podgląd", "note list and reader"], ["zarządzanie rozmowami", "managing conversations"], ["powiązane notatki", "related notes"], ["kosz, którego AI nie widzi", "the Trash, which AI never sees"], ["streszczenie nad notatką", "summary above a note"], ["tryb nauki: przegląd kategorii", "study mode: categories overview"], ["pytanie w trybie nauki z wyjaśnieniem", "a study-mode question with the explanation"], ["tryb nauki z podpowiedzią AI", "study mode with an AI hint"], ["notatka źródłowa obok pytania", "the source note beside the question"], ["pytanie do AI o odpowiedź", "asking the AI about an answer"], ["tłumaczenie PL↔EN", "translation PL↔EN"], ["wyszukiwarka wybacza literówki", "search forgives typos"], ["edytor Markdown z podglądem", "Markdown editor with preview"], ["ustawienia", "settings"], ["ustawienia funkcji AI", "AI feature settings"], ["skróty klawiaturowe", "keyboard shortcuts"]]'
+                    class="bubble gallery"
+                    data-captions='[["czat z notatkami", "chat with your notes"], ["lista notatek i podgląd", "note list and reader"], ["zarządzanie rozmowami", "managing conversations"], ["powiązane notatki", "related notes"], ["kosz, którego AI nie widzi", "the Trash, which AI never sees"], ["streszczenie nad notatką", "summary above a note"], ["tryb nauki: przegląd kategorii", "study mode: categories overview"], ["pytanie w trybie nauki z wyjaśnieniem", "a study-mode question with the explanation"], ["tryb nauki z podpowiedzią AI", "study mode with an AI hint"], ["notatka źródłowa obok pytania", "the source note beside the question"], ["pytanie do AI o odpowiedź", "asking the AI about an answer"], ["tłumaczenie PL↔EN", "translation PL↔EN"], ["wyszukiwarka wybacza literówki", "search forgives typos"], ["edytor Markdown z podglądem", "Markdown editor with preview"], ["ustawienia", "settings"], ["ustawienia funkcji AI", "AI feature settings"], ["skróty klawiaturowe", "keyboard shortcuts"]]'
                   >
-                    <div class="gal">
+                    <div class="gallery-strip">
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Compass: czat z notatkami"
                         data-en="Enlarge. Compass: chat with your notes"
                         aria-label="Powiększ. Compass: czat z notatkami"
@@ -825,7 +830,7 @@
                       </button>
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Compass: lista notatek i podgląd"
                         data-en="Enlarge. Compass: note list and reader"
                         aria-label="Powiększ. Compass: lista notatek i podgląd"
@@ -834,7 +839,7 @@
                       </button>
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Compass: zarządzanie rozmowami"
                         data-en="Enlarge. Compass: managing conversations"
                         aria-label="Powiększ. Compass: zarządzanie rozmowami"
@@ -843,7 +848,7 @@
                       </button>
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Compass: powiązane notatki"
                         data-en="Enlarge. Compass: related notes"
                         aria-label="Powiększ. Compass: powiązane notatki"
@@ -852,7 +857,7 @@
                       </button>
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Compass: kosz, którego AI nie widzi"
                         data-en="Enlarge. Compass: the Trash, which AI never sees"
                         aria-label="Powiększ. Compass: kosz, którego AI nie widzi"
@@ -861,7 +866,7 @@
                       </button>
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Compass: streszczenie nad notatką"
                         data-en="Enlarge. Compass: summary above a note"
                         aria-label="Powiększ. Compass: streszczenie nad notatką"
@@ -870,7 +875,7 @@
                       </button>
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Compass: tryb nauki: przegląd kategorii"
                         data-en="Enlarge. Compass: study mode: categories overview"
                         aria-label="Powiększ. Compass: tryb nauki: przegląd kategorii"
@@ -879,7 +884,7 @@
                       </button>
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Compass: pytanie w trybie nauki z wyjaśnieniem"
                         data-en="Enlarge. Compass: a study-mode question with the explanation"
                         aria-label="Powiększ. Compass: pytanie w trybie nauki z wyjaśnieniem"
@@ -888,7 +893,7 @@
                       </button>
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Compass: tryb nauki z podpowiedzią AI"
                         data-en="Enlarge. Compass: study mode with an AI hint"
                         aria-label="Powiększ. Compass: tryb nauki z podpowiedzią AI"
@@ -897,7 +902,7 @@
                       </button>
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Compass: notatka źródłowa obok pytania"
                         data-en="Enlarge. Compass: the source note beside the question"
                         aria-label="Powiększ. Compass: notatka źródłowa obok pytania"
@@ -906,7 +911,7 @@
                       </button>
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Compass: pytanie do AI o odpowiedź"
                         data-en="Enlarge. Compass: asking the AI about an answer"
                         aria-label="Powiększ. Compass: pytanie do AI o odpowiedź"
@@ -915,7 +920,7 @@
                       </button>
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Compass: tłumaczenie PL↔EN"
                         data-en="Enlarge. Compass: translation PL↔EN"
                         aria-label="Powiększ. Compass: tłumaczenie PL↔EN"
@@ -924,7 +929,7 @@
                       </button>
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Compass: wyszukiwarka wybacza literówki"
                         data-en="Enlarge. Compass: search forgives typos"
                         aria-label="Powiększ. Compass: wyszukiwarka wybacza literówki"
@@ -933,7 +938,7 @@
                       </button>
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Compass: edytor Markdown z podglądem"
                         data-en="Enlarge. Compass: Markdown editor with preview"
                         aria-label="Powiększ. Compass: edytor Markdown z podglądem"
@@ -942,7 +947,7 @@
                       </button>
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Compass: ustawienia"
                         data-en="Enlarge. Compass: settings"
                         aria-label="Powiększ. Compass: ustawienia"
@@ -951,7 +956,7 @@
                       </button>
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Compass: ustawienia funkcji AI"
                         data-en="Enlarge. Compass: AI feature settings"
                         aria-label="Powiększ. Compass: ustawienia funkcji AI"
@@ -960,7 +965,7 @@
                       </button>
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Compass: skróty klawiaturowe"
                         data-en="Enlarge. Compass: keyboard shortcuts"
                         aria-label="Powiększ. Compass: skróty klawiaturowe"
@@ -968,16 +973,16 @@
                         <img src="img/compass/keyboard-shortcuts.webp" width="1280" height="860" alt="" loading="lazy" />
                       </button>
                     </div>
-                    <div class="gn">
-                      <span class="cap"></span><span class="ct"></span
+                    <div class="gallery-controls">
+                      <span class="gallery-caption"></span><span class="gallery-counter"></span
                       ><button
                         type="button"
-                        class="ib gp"
+                        class="icon-button gallery-previous-button"
                         data-pl="Poprzedni zrzut"
                         data-en="Previous screenshot"
                       >
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button
-                      ><button type="button" class="ib gx" data-pl="Następny zrzut" data-en="Next screenshot">
+                      ><button type="button" class="icon-button gallery-next-button" data-pl="Następny zrzut" data-en="Next screenshot">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
                       </button>
                     </div>
@@ -985,28 +990,28 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="creadme">
-              <div class="grp you">
-                <p class="b me2">
-                  <span class="pl" lang="pl">Gdzie jest README?</span
-                  ><span class="en" lang="en">Where is the README?</span>
+            <div class="turn" data-question-id="compass-readme">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
+                  <span class="pl" lang="pl">Pokaż README Compass</span
+                  ><span class="en" lang="en">Show the Compass README</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl">W repozytorium. Znajdziesz tam, jak działa AI (z diagramem), konfigurację, uruchomienie w Dockerze i testy.</span
                       ><span class="en" lang="en">In the repository. It covers how the AI works (with a diagram), configuration, running it in Docker and the tests.</span>
                     </p>
                     <p>
-                      <a class="repo" href="https://github.com/marwin87/compass/blob/main/README.md" target="_blank" rel="noopener noreferrer"
+                      <a class="repository-link" href="https://github.com/marwin87/compass/blob/main/README.md" target="_blank" rel="noopener noreferrer"
                         ><span class="pl" lang="pl">Otwórz README</span
                         ><span class="en" lang="en">Open the README</span></a
                       >
@@ -1015,22 +1020,22 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="agent">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="agentichire">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">Co robi AgenticHire?</span
                   ><span class="en" lang="en">What does AgenticHire do?</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl">To cały zespół agentów, który szuka ofert pracy.</span
                       ><span class="en" lang="en">It is a whole team of agents that hunts for jobs.</span>
@@ -1043,20 +1048,20 @@
                       >
                     </p>
                     <p>
-                      <a class="repo" href="https://github.com/marwin87/agentic-hire-ai"
+                      <a class="repository-link" href="https://github.com/marwin87/agentic-hire-ai"
                          target="_blank" rel="noopener noreferrer"><span class="pl" lang="pl">Zajrzyj do kodu</span
                         ><span class="en" lang="en">Look at the code</span></a
                       >
                     </p>
                   </div>
                   <div
-                    class="b pic"
-                    data-caps='[["agenci przy pracy", "agents at work"], ["ekran startowy", "start screen"]]'
+                    class="bubble gallery"
+                    data-captions='[["agenci przy pracy", "agents at work"], ["ekran startowy", "start screen"]]'
                   >
-                    <div class="gal">
+                    <div class="gallery-strip">
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. AgenticHire AI: agenci przy pracy"
                         data-en="Enlarge. AgenticHire AI: agents at work"
                         aria-label="Powiększ. AgenticHire AI: agenci przy pracy"
@@ -1069,7 +1074,7 @@
                         /></button
                       ><button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. AgenticHire AI: ekran startowy"
                         data-en="Enlarge. AgenticHire AI: start screen"
                         aria-label="Powiększ. AgenticHire AI: ekran startowy"
@@ -1077,16 +1082,16 @@
                         <img src="img/agentichire/start-screen.webp" width="1280" height="860" alt="" />
                       </button>
                     </div>
-                    <div class="gn">
-                      <span class="cap"></span><span class="ct"></span
+                    <div class="gallery-controls">
+                      <span class="gallery-caption"></span><span class="gallery-counter"></span
                       ><button
                         type="button"
-                        class="ib gp"
+                        class="icon-button gallery-previous-button"
                         data-pl="Poprzedni zrzut"
                         data-en="Previous screenshot"
                       >
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button
-                      ><button type="button" class="ib gx" data-pl="Następny zrzut" data-en="Next screenshot">
+                      ><button type="button" class="icon-button gallery-next-button" data-pl="Następny zrzut" data-en="Next screenshot">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
                       </button>
                     </div>
@@ -1094,22 +1099,22 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="afit">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="agentichire-job-matching">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">Skąd wie, że oferta pasuje?</span
                   ><span class="en" lang="en">How does it know a job fits?</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl"
                         >Czyta Twoje CV, wyciąga z niego fragmenty ważne dla danej oferty i wystawia ocenę od
@@ -1127,22 +1132,22 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="aloop">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="agentichire-no-results">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">A jak nic nie znajdzie?</span
                   ><span class="en" lang="en">What if it finds nothing?</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl"
                         >Szuka dalej i pomija oferty, które już widział. Po kilku próbach kończy, żeby nie
@@ -1156,22 +1161,22 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="aerr">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="agentichire-mistakes">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">A jak się pomyli?</span
                   ><span class="en" lang="en">What if it gets it wrong?</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl"
                         >Zdarza się, to dalej AI. Dlatego każda ocena ma uzasadnienie i link do ogłoszenia, a to, czy aplikować, i tak decydujesz Ty.</span
@@ -1184,22 +1189,22 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="acv">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="agentichire-cv-reading">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">Jak czyta moje CV?</span
                   ><span class="en" lang="en">How does it read my CV?</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl">Nie wyciąga tekstu z PDF-a na siłę, bo to kruche. Zamienia strony na obrazy, a model wizyjny czyta je i oddaje czysty tekst. Potem tekst jest dzielony na fragmenty i zapisywany jako wektory w PostgreSQL (pgvector).</span
                       ><span class="en" lang="en">It does not pull text out of the PDF by force, because that is fragile. It turns the pages into images, and a vision model reads them and returns clean text. The text is then split into chunks and stored as vectors in PostgreSQL (pgvector).</span>
@@ -1212,22 +1217,22 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="arun">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="agentichire-requirements">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">Co muszę mieć, żeby to uruchomić?</span
                   ><span class="en" lang="en">What do I need to run it?</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl">Trzy rzeczy: klucz do OpenRouter (dostęp do modeli), działający lokalnie OrioSearch na porcie 8000 (wyszukiwanie ofert) i sekret JWT do logowania.</span
                       ><span class="en" lang="en">Three things: an OpenRouter key (access to the models), OrioSearch running locally on port 8000 (job search) and a JWT secret for sign-in.</span>
@@ -1240,22 +1245,22 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="apriv">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="agentichire-privacy">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">Dokąd trafia moje CV?</span
                   ><span class="en" lang="en">Where does my CV go?</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl">Do modeli przez OpenRouter. Strona CV w PDF-ie jest czytana modelem wizyjnym, więc trafia tam jako obraz, a przy ocenie ofert do modelu idą pasujące fragmenty CV.</span
                       ><span class="en" lang="en">To models through OpenRouter. A PDF CV is read by a vision model, so each page goes there as an image, and when jobs are scored the matching parts of the CV are sent to the model.</span>
@@ -1268,35 +1273,35 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="ashots">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="agentichire-screenshots">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">Pokaż mi zrzuty ekranu</span
                   ><span class="en" lang="en">Show me the screenshots</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl">Wszystkie 5 z README. Przewijaj palcem albo strzałkami.</span
                       ><span class="en" lang="en">All 5 from the README. Swipe or use the arrows.</span>
                     </p>
                   </div>
                   <div
-                    class="b pic"
-                    data-caps='[["ekran startowy: CV i opis roli", "start screen: CV and role description"], ["znalezione oferty", "discovered jobs"], ["wyniki w motywie cyber", "results in the cyber theme"], ["wyniki w ciemnym motywie", "results in the dark theme"], ["wyniki w jasnym motywie", "results in the light theme"]]'
+                    class="bubble gallery"
+                    data-captions='[["ekran startowy: CV i opis roli", "start screen: CV and role description"], ["znalezione oferty", "discovered jobs"], ["wyniki w motywie cyber", "results in the cyber theme"], ["wyniki w ciemnym motywie", "results in the dark theme"], ["wyniki w jasnym motywie", "results in the light theme"]]'
                   >
-                    <div class="gal">
+                    <div class="gallery-strip">
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. AgenticHire AI: ekran startowy: CV i opis roli"
                         data-en="Enlarge. AgenticHire AI: start screen: CV and role description"
                         aria-label="Powiększ. AgenticHire AI: ekran startowy: CV i opis roli"
@@ -1305,7 +1310,7 @@
                       </button>
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. AgenticHire AI: znalezione oferty"
                         data-en="Enlarge. AgenticHire AI: discovered jobs"
                         aria-label="Powiększ. AgenticHire AI: znalezione oferty"
@@ -1314,7 +1319,7 @@
                       </button>
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. AgenticHire AI: wyniki w motywie cyber"
                         data-en="Enlarge. AgenticHire AI: results in the cyber theme"
                         aria-label="Powiększ. AgenticHire AI: wyniki w motywie cyber"
@@ -1323,7 +1328,7 @@
                       </button>
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. AgenticHire AI: wyniki w ciemnym motywie"
                         data-en="Enlarge. AgenticHire AI: results in the dark theme"
                         aria-label="Powiększ. AgenticHire AI: wyniki w ciemnym motywie"
@@ -1332,7 +1337,7 @@
                       </button>
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. AgenticHire AI: wyniki w jasnym motywie"
                         data-en="Enlarge. AgenticHire AI: results in the light theme"
                         aria-label="Powiększ. AgenticHire AI: wyniki w jasnym motywie"
@@ -1340,16 +1345,16 @@
                         <img src="img/agentichire/preview-results-light.webp" width="1280" height="853" alt="" loading="lazy" />
                       </button>
                     </div>
-                    <div class="gn">
-                      <span class="cap"></span><span class="ct"></span
+                    <div class="gallery-controls">
+                      <span class="gallery-caption"></span><span class="gallery-counter"></span
                       ><button
                         type="button"
-                        class="ib gp"
+                        class="icon-button gallery-previous-button"
                         data-pl="Poprzedni zrzut"
                         data-en="Previous screenshot"
                       >
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button
-                      ><button type="button" class="ib gx" data-pl="Następny zrzut" data-en="Next screenshot">
+                      ><button type="button" class="icon-button gallery-next-button" data-pl="Następny zrzut" data-en="Next screenshot">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
                       </button>
                     </div>
@@ -1357,28 +1362,28 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="areadme">
-              <div class="grp you">
-                <p class="b me2">
-                  <span class="pl" lang="pl">Gdzie jest README?</span
-                  ><span class="en" lang="en">Where is the README?</span>
+            <div class="turn" data-question-id="agentichire-readme">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
+                  <span class="pl" lang="pl">Pokaż README AgenticHire</span
+                  ><span class="en" lang="en">Show the AgenticHire README</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl">W repozytorium. Znajdziesz tam stack, architekturę, strukturę projektu i uruchomienie w Dockerze.</span
                       ><span class="en" lang="en">In the repository. It covers the stack, the architecture, the project structure and running it in Docker.</span>
                     </p>
                     <p>
-                      <a class="repo" href="https://github.com/marwin87/agentic-hire-ai/blob/master/README.md" target="_blank" rel="noopener noreferrer"
+                      <a class="repository-link" href="https://github.com/marwin87/agentic-hire-ai/blob/master/README.md" target="_blank" rel="noopener noreferrer"
                         ><span class="pl" lang="pl">Otwórz README</span
                         ><span class="en" lang="en">Open the README</span></a
                       >
@@ -1387,22 +1392,22 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="olibilo">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="olibilo">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">Co robi Olibilo?</span
                   ><span class="en" lang="en">What does Olibilo do?</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl"
                         >Pamięta o rachunkach za Ciebie. Wpisujesz rachunek raz, kolejne miesiące tworzą się
@@ -1413,20 +1418,20 @@
                       >
                     </p>
                     <p>
-                      <a class="repo" href="https://github.com/marwin87/olibilo"
+                      <a class="repository-link" href="https://github.com/marwin87/olibilo"
                          target="_blank" rel="noopener noreferrer"><span class="pl" lang="pl">Zajrzyj do kodu</span
                         ><span class="en" lang="en">Look at the code</span></a
                       >
                     </p>
                   </div>
                   <div
-                    class="b pic"
-                    data-caps='[["podsumowanie miesiąca", "monthly overview"], ["kalendarz i płatności", "calendar and payments"]]'
+                    class="bubble gallery"
+                    data-captions='[["podsumowanie miesiąca", "monthly overview"], ["kalendarz i płatności", "calendar and payments"]]'
                   >
-                    <div class="gal">
+                    <div class="gallery-strip">
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Olibilo: podsumowanie miesiąca"
                         data-en="Enlarge. Olibilo: monthly overview"
                         aria-label="Powiększ. Olibilo: podsumowanie miesiąca"
@@ -1439,7 +1444,7 @@
                         /></button
                       ><button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Olibilo: kalendarz i płatności"
                         data-en="Enlarge. Olibilo: calendar and payments"
                         aria-label="Powiększ. Olibilo: kalendarz i płatności"
@@ -1447,16 +1452,16 @@
                         <img src="img/olibilo/calendar-and-payments.webp" width="1208" height="812" alt="" />
                       </button>
                     </div>
-                    <div class="gn">
-                      <span class="cap"></span><span class="ct"></span
+                    <div class="gallery-controls">
+                      <span class="gallery-caption"></span><span class="gallery-counter"></span
                       ><button
                         type="button"
-                        class="ib gp"
+                        class="icon-button gallery-previous-button"
                         data-pl="Poprzedni zrzut"
                         data-en="Previous screenshot"
                       >
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button
-                      ><button type="button" class="ib gx" data-pl="Następny zrzut" data-en="Next screenshot">
+                      ><button type="button" class="icon-button gallery-next-button" data-pl="Następny zrzut" data-en="Next screenshot">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
                       </button>
                     </div>
@@ -1464,22 +1469,22 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="oexcel">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="olibilo-vs-spreadsheet">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">Po co, skoro jest Excel?</span
                   ><span class="en" lang="en">Why not just use Excel?</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl"
                         >Bo Excel sam Ci nie przypomni, że jutro mija termin. I nie dopisze sobie rachunków na
@@ -1500,22 +1505,22 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="oinstall">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="olibilo-installation">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">Mogę to sobie zainstalować?</span
                   ><span class="en" lang="en">Can I install it?</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl"
                         >Jasne. Potrzebujesz Dockera, dwóch plików, własnego tajnego klucza w <code>.env</code> i jednego polecenia. Do użytku prywatnego jest za darmo, a do komercyjnego potrzebna jest moja zgoda.</span
@@ -1531,7 +1536,7 @@
                       >
                     </p>
                     <p>
-                      <a class="repo" href="https://github.com/marwin87/olibilo"
+                      <a class="repository-link" href="https://github.com/marwin87/olibilo"
                          target="_blank" rel="noopener noreferrer"><span class="pl" lang="pl">Instrukcja jest w repo</span
                         ><span class="en" lang="en">Instructions are in the repo</span></a
                       >
@@ -1540,22 +1545,22 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="oprivacy">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="olibilo-privacy">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">Kto widzi moje wydatki?</span
                   ><span class="en" lang="en">Who can see my spending?</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl"
                         >Ja na pewno nie. Olibilo działa u Ciebie, a rachunki leżą w jednym pliku bazy na
@@ -1581,22 +1586,22 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="orem">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="olibilo-reminders">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">Jak przypomina o rachunkach?</span
                   ><span class="en" lang="en">How does it remind me about bills?</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl">Trzema drogami: mailem, Telegramem albo powiadomieniem w przeglądarce. Wszystkie są opcjonalne, a mail jest domyślnie wyłączony.</span
                       ><span class="en" lang="en">In three ways: by email, by Telegram or with a browser notification. All of them are optional, and email is off by default.</span>
@@ -1613,22 +1618,22 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="opause">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="olibilo-ending-and-pausing">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">A jak rachunek się kończy albo robię przerwę?</span
                   ><span class="en" lang="en">What if a bill ends or I take a break?</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl">W formularzu rachunku ustawiasz ostatni miesiąc płatności, więc rachunek kończy się sam po ostatniej racie.</span
                       ><span class="en" lang="en">In the bill form you set the last payment month, so the bill ends by itself after its last installment.</span>
@@ -1641,22 +1646,22 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="obackup">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="olibilo-export-and-undo">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">Mogę wyeksportować dane i cofnąć pomyłkę?</span
                   ><span class="en" lang="en">Can I export my data and undo a mistake?</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl">Tak. Historię płatności pobierzesz jako Excel albo PDF (miesiąc lub cały rok), a całość jako plik kopii zapasowej, w którym wybierasz, co zapisać.</span
                       ><span class="en" lang="en">Yes. You can download the payment history as Excel or PDF (a month or a whole year), and everything as a backup file where you choose what to include.</span>
@@ -1673,22 +1678,22 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="olang">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="olibilo-languages">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">W jakich językach działa?</span
                   ><span class="en" lang="en">Which languages does it support?</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl">W dziewięciu: angielskim, polskim, niemieckim, hiszpańskim, włoskim, francuskim, chińskim, niderlandzkim i portugalskim. Język zapisuje się przy koncie, a za nim idą eksport do Excela, maile i wiadomości z Telegrama.</span
                       ><span class="en" lang="en">In nine: English, Polish, German, Spanish, Italian, French, Chinese, Dutch and Portuguese. The language is saved per account, and the Excel export, emails and Telegram messages follow it.</span>
@@ -1701,35 +1706,35 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="oshots">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="olibilo-screenshots">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">Pokaż mi zrzuty ekranu</span
                   ><span class="en" lang="en">Show me the screenshots</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl">Wszystkie 6 z README. Przewijaj palcem albo strzałkami.</span
                       ><span class="en" lang="en">All 6 from the README. Swipe or use the arrows.</span>
                     </p>
                   </div>
                   <div
-                    class="b pic"
-                    data-caps='[["przegląd miesiąca z wykresami", "monthly overview with charts"], ["rachunki: lista i edycja", "bills: list and editing"], ["ustawienia", "settings"], ["do zapłaty: kalendarz i płatności, jasny motyw", "to pay: calendar and payments, light theme"], ["do zapłaty, ciemny motyw", "to pay, dark theme"], ["do zapłaty, motyw Vesperfall", "to pay, the Vesperfall theme"]]'
+                    class="bubble gallery"
+                    data-captions='[["przegląd miesiąca z wykresami", "monthly overview with charts"], ["rachunki: lista i edycja", "bills: list and editing"], ["ustawienia", "settings"], ["do zapłaty: kalendarz i płatności, jasny motyw", "to pay: calendar and payments, light theme"], ["do zapłaty, ciemny motyw", "to pay, dark theme"], ["do zapłaty, motyw Vesperfall", "to pay, the Vesperfall theme"]]'
                   >
-                    <div class="gal">
+                    <div class="gallery-strip">
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Olibilo: przegląd miesiąca z wykresami"
                         data-en="Enlarge. Olibilo: monthly overview with charts"
                         aria-label="Powiększ. Olibilo: przegląd miesiąca z wykresami"
@@ -1738,7 +1743,7 @@
                       </button>
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Olibilo: rachunki: lista i edycja"
                         data-en="Enlarge. Olibilo: bills: list and editing"
                         aria-label="Powiększ. Olibilo: rachunki: lista i edycja"
@@ -1747,7 +1752,7 @@
                       </button>
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Olibilo: ustawienia"
                         data-en="Enlarge. Olibilo: settings"
                         aria-label="Powiększ. Olibilo: ustawienia"
@@ -1756,7 +1761,7 @@
                       </button>
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Olibilo: do zapłaty: kalendarz i płatności, jasny motyw"
                         data-en="Enlarge. Olibilo: to pay: calendar and payments, light theme"
                         aria-label="Powiększ. Olibilo: do zapłaty: kalendarz i płatności, jasny motyw"
@@ -1765,7 +1770,7 @@
                       </button>
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Olibilo: do zapłaty, ciemny motyw"
                         data-en="Enlarge. Olibilo: to pay, dark theme"
                         aria-label="Powiększ. Olibilo: do zapłaty, ciemny motyw"
@@ -1774,7 +1779,7 @@
                       </button>
                       <button
                         type="button"
-                        class="shot"
+                        class="screenshot-button"
                         data-pl="Powiększ. Olibilo: do zapłaty, motyw Vesperfall"
                         data-en="Enlarge. Olibilo: to pay, the Vesperfall theme"
                         aria-label="Powiększ. Olibilo: do zapłaty, motyw Vesperfall"
@@ -1782,16 +1787,16 @@
                         <img src="img/olibilo/payments-vesperfall.webp" width="1208" height="812" alt="" loading="lazy" />
                       </button>
                     </div>
-                    <div class="gn">
-                      <span class="cap"></span><span class="ct"></span
+                    <div class="gallery-controls">
+                      <span class="gallery-caption"></span><span class="gallery-counter"></span
                       ><button
                         type="button"
-                        class="ib gp"
+                        class="icon-button gallery-previous-button"
                         data-pl="Poprzedni zrzut"
                         data-en="Previous screenshot"
                       >
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button
-                      ><button type="button" class="ib gx" data-pl="Następny zrzut" data-en="Next screenshot">
+                      ><button type="button" class="icon-button gallery-next-button" data-pl="Następny zrzut" data-en="Next screenshot">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
                       </button>
                     </div>
@@ -1799,28 +1804,28 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="oreadme">
-              <div class="grp you">
-                <p class="b me2">
-                  <span class="pl" lang="pl">Gdzie jest README?</span
-                  ><span class="en" lang="en">Where is the README?</span>
+            <div class="turn" data-question-id="olibilo-readme">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
+                  <span class="pl" lang="pl">Pokaż README Olibilo</span
+                  ><span class="en" lang="en">Show the Olibilo README</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl">W repozytorium. Znajdziesz tam, co robi aplikacja, szybki start bez klonowania, zmienne środowiskowe, instalację jako PWA i kopię zapasową.</span
                       ><span class="en" lang="en">In the repository. It covers what the app does, a quick start without cloning, environment variables, installing as a PWA and backup.</span>
                     </p>
                     <p>
-                      <a class="repo" href="https://github.com/marwin87/olibilo/blob/main/README.md" target="_blank" rel="noopener noreferrer"
+                      <a class="repository-link" href="https://github.com/marwin87/olibilo/blob/main/README.md" target="_blank" rel="noopener noreferrer"
                         ><span class="pl" lang="pl">Otwórz README</span
                         ><span class="en" lang="en">Open the README</span></a
                       >
@@ -1829,49 +1834,49 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="mail">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="mail">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">Mam dla Ciebie temat</span
                   ><span class="en" lang="en">I have something for you</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl">Lubię takie wiadomości. Pisz:</span
                       ><span class="en" lang="en">My favourite kind of message. Write to me:</span>
                     </p>
                     <p>
-                      <a class="mail" href="mailto:mariusz.winiarz@gmail.com">mariusz.winiarz@gmail.com</a>
+                      <a class="email-link" href="mailto:mariusz.winiarz@gmail.com">mariusz.winiarz@gmail.com</a>
                     </p>
                   </div>
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="work">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="work">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">Szukasz pracy?</span
                   ><span class="en" lang="en">Are you looking for a job?</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl"
                         >Tak. Najchętniej przy AI, które rozwiązuje czyjś prawdziwy problem. Napisz, co
@@ -1882,28 +1887,28 @@
                       >
                     </p>
                     <p>
-                      <a class="mail" href="mailto:mariusz.winiarz@gmail.com">mariusz.winiarz@gmail.com</a>
+                      <a class="email-link" href="mailto:mariusz.winiarz@gmail.com">mariusz.winiarz@gmail.com</a>
                     </p>
                   </div>
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="bot">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="bot">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">Jesteś botem?</span
                   ><span class="en" lang="en">Are you a bot?</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl"
                         >Nie. Klikasz pytanie i dostajesz gotową odpowiedź, więc żadnych halucynacji. A gdy
@@ -1917,22 +1922,22 @@
                 </div>
               </div>
             </div>
-            <div class="turn" data-id="why">
-              <div class="grp you">
-                <p class="b me2">
+            <div class="turn" data-question-id="why">
+              <div class="message-group from-visitor">
+                <p class="bubble visitor-question">
                   <span class="pl" lang="pl">Czemu czat, a nie portfolio?</span
                   ><span class="en" lang="en">Why a chat, not a portfolio?</span>
                 </p>
-                <span class="av vis" aria-hidden="true"
+                <span class="avatar visitor-avatar" aria-hidden="true"
                   ><svg viewBox="0 0 24 24">
                     <circle cx="12" cy="9" r="4.2" />
                     <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
                 ></span>
               </div>
-              <div class="grp ans">
-                <span class="av" aria-hidden="true">MW</span>
-                <div class="ms">
-                  <div class="b">
+              <div class="message-group from-author">
+                <span class="avatar" aria-hidden="true">MW</span>
+                <div class="bubble-stack">
+                  <div class="bubble">
                     <p>
                       <span class="pl" lang="pl"
                         >Bo portfolio się przewija, a z czatem się rozmawia. Tu wybierasz to, co Cię ciekawi, a resztę pomijasz.</span
@@ -1948,19 +1953,19 @@
           </div>
         </div>
       </main>
-      <div class="dock">
-        <div class="in">
-          <p class="lbl">
+      <div class="bottom-dock">
+        <div class="content-column">
+          <p class="dock-label">
             <span class="pl" lang="pl">Zapytaj mnie o</span><span class="en" lang="en">Ask me about</span>
           </p>
-          <div class="tabs" role="group" aria-label="Temat rozmowy">
-            <button type="button" data-g="ogolne" aria-pressed="false">
+          <div class="topic-tabs" role="group" aria-label="Temat rozmowy">
+            <button type="button" data-topic="about-me" aria-pressed="false">
               <span class="pl" lang="pl">O mnie</span><span class="en" lang="en">About me</span></button
-            ><button type="button" data-g="compass" aria-pressed="false">Compass</button
-            ><button type="button" data-g="agent" aria-pressed="false">AgenticHire</button
-            ><button type="button" data-g="olibilo" aria-pressed="false">Olibilo</button>
+            ><button type="button" data-topic="compass" aria-pressed="false">Compass</button
+            ><button type="button" data-topic="agentichire" aria-pressed="false">AgenticHire</button
+            ><button type="button" data-topic="olibilo" aria-pressed="false">Olibilo</button>
           </div>
-          <div class="chips"></div>
+          <div class="question-chips"></div>
           <form>
             <input
               type="text"
@@ -1972,7 +1977,7 @@
               data-en="Not here? Type your question"
             /><button
               type="submit"
-              class="ib send"
+              class="icon-button send-button"
               data-pl="Wyślij pytanie"
               data-en="Send question"
               aria-label="Wyślij pytanie"
@@ -1993,157 +1998,157 @@
         </div>
       </div>
     </div>
-    <template id="none"
-      ><div class="turn" data-id="none">
-        <div class="grp you">
-          <p class="b me2"></p>
-          <span class="av vis" aria-hidden="true"
+    <template id="no-match-turn-template"
+      ><div class="turn" data-question-id="no-match">
+        <div class="message-group from-visitor">
+          <p class="bubble visitor-question"></p>
+          <span class="avatar visitor-avatar" aria-hidden="true"
             ><svg viewBox="0 0 24 24">
               <circle cx="12" cy="9" r="4.2" />
               <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
           ></span>
         </div>
-        <div class="grp ans">
-          <span class="av" aria-hidden="true">MW</span>
-          <div class="ms">
-            <div class="b">
+        <div class="message-group from-author">
+          <span class="avatar" aria-hidden="true">MW</span>
+          <div class="bubble-stack">
+            <div class="bubble">
               <p>
                 <span class="pl" lang="pl">Tu odpowiem osobiście.</span
                 ><span class="en" lang="en">I’ll answer this one personally.</span>
               </p>
-              <p class="acts">
-                <a class="btn ask-mail" href="mailto:mariusz.winiarz@gmail.com"
+              <p class="contact-actions">
+                <a class="primary-button ask-by-email" href="mailto:mariusz.winiarz@gmail.com"
                   ><span class="pl" lang="pl">Napisz maila z tym pytaniem</span
                   ><span class="en" lang="en">Email me this question</span></a
-                ><button type="button" class="copy">
+                ><button type="button" class="copy-email-button">
                   <span class="pl" lang="pl">Skopiuj adres</span
                   ><span class="en" lang="en">Copy address</span>
                 </button>
-                <small class="addr">mariusz.winiarz@gmail.com</small>
+                <small class="email-address">mariusz.winiarz@gmail.com</small>
               </p>
             </div>
           </div>
         </div>
       </div></template
-    ><template id="cb"
-      ><button type="button" data-q="built">
+    ><template id="question-chip-template"
+      ><button type="button" data-question-id="built">
         <span class="pl" lang="pl">Co zbudowałeś?</span
         ><span class="en" lang="en">What have you built?</span></button
-      ><button type="button" data-q="who">
-        <span class="pl" lang="pl">Kto Ty w ogóle jesteś?</span
-        ><span class="en" lang="en">Who are you, anyway?</span></button
-      ><button type="button" data-q="stack">
+      ><button type="button" data-question-id="who">
+        <span class="pl" lang="pl">Kim jesteś?</span
+        ><span class="en" lang="en">Who are you?</span></button
+      ><button type="button" data-question-id="stack">
         <span class="pl" lang="pl">W czym to piszesz?</span
         ><span class="en" lang="en">What do you build with?</span></button
-      ><button type="button" data-q="tests">
+      ><button type="button" data-question-id="tests">
         <span class="pl" lang="pl">Testujesz to, co piszesz?</span
         ><span class="en" lang="en">Do you test what you write?</span></button
-      ><button type="button" data-q="aicode">
+      ><button type="button" data-question-id="aicode">
         <span class="pl" lang="pl">Piszesz kod z AI?</span
         ><span class="en" lang="en">Do you code with AI?</span></button
-      ><button type="button" data-q="compass">
+      ><button type="button" data-question-id="compass">
         <span class="pl" lang="pl">Co robi Compass?</span
         ><span class="en" lang="en">What does Compass do?</span></button
-      ><button type="button" data-q="trust">
+      ><button type="button" data-question-id="compass-trust">
         <span class="pl" lang="pl">Skąd wiem, że nie zmyśla?</span
         ><span class="en" lang="en">How do I know it is not making things up?</span></button
-      ><button type="button" data-q="how">
+      ><button type="button" data-question-id="compass-how-it-works">
         <span class="pl" lang="pl">Jak działa pod spodem?</span
         ><span class="en" lang="en">How does it work under the hood?</span></button
-      ><button type="button" data-q="cvec">
+      ><button type="button" data-question-id="compass-no-vector-database">
         <span class="pl" lang="pl">Czemu bez bazy wektorowej?</span
         ><span class="en" lang="en">Why no vector database?</span></button
-      ><button type="button" data-q="cprivacy">
+      ><button type="button" data-question-id="compass-privacy">
         <span class="pl" lang="pl">Kto widzi moje notatki?</span
         ><span class="en" lang="en">Who can see my notes?</span></button
-      ><button type="button" data-q="cmore">
+      ><button type="button" data-question-id="compass-more-features">
         <span class="pl" lang="pl">Co jeszcze potrafi?</span
         ><span class="en" lang="en">What else can it do?</span></button
-      ><button type="button" data-q="crun">
+      ><button type="button" data-question-id="compass-self-hosting">
         <span class="pl" lang="pl">Mogę to uruchomić u siebie?</span
         ><span class="en" lang="en">Can I run it myself?</span></button
-      ><button type="button" data-q="cmodel">
+      ><button type="button" data-question-id="compass-models">
         <span class="pl" lang="pl">Jakiego modelu używa?</span
         ><span class="en" lang="en">Which model does it use?</span></button
-      ><button type="button" data-q="ctests">
+      ><button type="button" data-question-id="compass-testing">
         <span class="pl" lang="pl">Jak go testujesz?</span
         ><span class="en" lang="en">How do you test it?</span></button
-      ><button type="button" data-q="cstatus">
+      ><button type="button" data-question-id="compass-project-status">
         <span class="pl" lang="pl">Na jakim etapie jest projekt?</span
         ><span class="en" lang="en">How far along is it?</span></button
-      ><button type="button" data-q="cshots">
+      ><button type="button" data-question-id="compass-screenshots">
         <span class="pl" lang="pl">Pokaż zrzuty ekranu</span
         ><span class="en" lang="en">Show screenshots</span></button
-      ><button type="button" data-q="creadme">
-        <span class="pl" lang="pl">Gdzie jest README?</span
-        ><span class="en" lang="en">Where is the README?</span></button
-      ><button type="button" data-q="agent">
+      ><button type="button" data-question-id="compass-readme">
+        <span class="pl" lang="pl">Pokaż README Compass</span
+        ><span class="en" lang="en">Show the Compass README</span></button
+      ><button type="button" data-question-id="agentichire">
         <span class="pl" lang="pl">Co robi AgenticHire?</span
         ><span class="en" lang="en">What does AgenticHire do?</span></button
-      ><button type="button" data-q="afit">
+      ><button type="button" data-question-id="agentichire-job-matching">
         <span class="pl" lang="pl">Skąd wie, że oferta pasuje?</span
         ><span class="en" lang="en">How does it know a job fits?</span></button
-      ><button type="button" data-q="aloop">
+      ><button type="button" data-question-id="agentichire-no-results">
         <span class="pl" lang="pl">A jak nic nie znajdzie?</span
         ><span class="en" lang="en">What if it finds nothing?</span></button
-      ><button type="button" data-q="aerr">
+      ><button type="button" data-question-id="agentichire-mistakes">
         <span class="pl" lang="pl">A jak się pomyli?</span
         ><span class="en" lang="en">What if it gets it wrong?</span></button
-      ><button type="button" data-q="acv">
+      ><button type="button" data-question-id="agentichire-cv-reading">
         <span class="pl" lang="pl">Jak czyta moje CV?</span
         ><span class="en" lang="en">How does it read my CV?</span></button
-      ><button type="button" data-q="arun">
+      ><button type="button" data-question-id="agentichire-requirements">
         <span class="pl" lang="pl">Co muszę mieć, żeby to uruchomić?</span
         ><span class="en" lang="en">What do I need to run it?</span></button
-      ><button type="button" data-q="apriv">
+      ><button type="button" data-question-id="agentichire-privacy">
         <span class="pl" lang="pl">Dokąd trafia moje CV?</span
         ><span class="en" lang="en">Where does my CV go?</span></button
-      ><button type="button" data-q="ashots">
+      ><button type="button" data-question-id="agentichire-screenshots">
         <span class="pl" lang="pl">Pokaż zrzuty ekranu</span
         ><span class="en" lang="en">Show screenshots</span></button
-      ><button type="button" data-q="areadme">
-        <span class="pl" lang="pl">Gdzie jest README?</span
-        ><span class="en" lang="en">Where is the README?</span></button
-      ><button type="button" data-q="olibilo">
+      ><button type="button" data-question-id="agentichire-readme">
+        <span class="pl" lang="pl">Pokaż README AgenticHire</span
+        ><span class="en" lang="en">Show the AgenticHire README</span></button
+      ><button type="button" data-question-id="olibilo">
         <span class="pl" lang="pl">Co robi Olibilo?</span
         ><span class="en" lang="en">What does Olibilo do?</span></button
-      ><button type="button" data-q="oexcel">
+      ><button type="button" data-question-id="olibilo-vs-spreadsheet">
         <span class="pl" lang="pl">Po co, skoro jest Excel?</span
         ><span class="en" lang="en">Why not just use Excel?</span></button
-      ><button type="button" data-q="oinstall">
+      ><button type="button" data-question-id="olibilo-installation">
         <span class="pl" lang="pl">Mogę to sobie zainstalować?</span
         ><span class="en" lang="en">Can I install it?</span></button
-      ><button type="button" data-q="oprivacy">
+      ><button type="button" data-question-id="olibilo-privacy">
         <span class="pl" lang="pl">Kto widzi moje wydatki?</span
         ><span class="en" lang="en">Who can see my spending?</span></button
-      ><button type="button" data-q="orem">
+      ><button type="button" data-question-id="olibilo-reminders">
         <span class="pl" lang="pl">Jak przypomina o rachunkach?</span
         ><span class="en" lang="en">How does it remind me about bills?</span></button
-      ><button type="button" data-q="opause">
+      ><button type="button" data-question-id="olibilo-ending-and-pausing">
         <span class="pl" lang="pl">A jak rachunek się kończy albo robię przerwę?</span
         ><span class="en" lang="en">What if a bill ends or I take a break?</span></button
-      ><button type="button" data-q="obackup">
+      ><button type="button" data-question-id="olibilo-export-and-undo">
         <span class="pl" lang="pl">Mogę wyeksportować dane i cofnąć pomyłkę?</span
         ><span class="en" lang="en">Can I export my data and undo a mistake?</span></button
-      ><button type="button" data-q="olang">
+      ><button type="button" data-question-id="olibilo-languages">
         <span class="pl" lang="pl">W jakich językach działa?</span
         ><span class="en" lang="en">Which languages does it support?</span></button
-      ><button type="button" data-q="oshots">
+      ><button type="button" data-question-id="olibilo-screenshots">
         <span class="pl" lang="pl">Pokaż zrzuty ekranu</span
         ><span class="en" lang="en">Show screenshots</span></button
-      ><button type="button" data-q="oreadme">
-        <span class="pl" lang="pl">Gdzie jest README?</span
-        ><span class="en" lang="en">Where is the README?</span></button
-      ><button type="button" data-q="mail">
+      ><button type="button" data-question-id="olibilo-readme">
+        <span class="pl" lang="pl">Pokaż README Olibilo</span
+        ><span class="en" lang="en">Show the Olibilo README</span></button
+      ><button type="button" data-question-id="mail">
         <span class="pl" lang="pl">Mam dla Ciebie temat</span
         ><span class="en" lang="en">I have something for you</span></button
-      ><button type="button" data-q="work">
+      ><button type="button" data-question-id="work">
         <span class="pl" lang="pl">Szukasz pracy?</span
         ><span class="en" lang="en">Are you looking for a job?</span></button
-      ><button type="button" data-q="bot">
+      ><button type="button" data-question-id="bot">
         <span class="pl" lang="pl">Jesteś botem?</span
         ><span class="en" lang="en">Are you a bot?</span></button
-      ><button type="button" data-q="why">
+      ><button type="button" data-question-id="why">
         <span class="pl" lang="pl">Czemu czat, a nie portfolio?</span
         ><span class="en" lang="en">Why a chat, not a portfolio?</span>
       </button></template

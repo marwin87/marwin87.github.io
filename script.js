@@ -1,308 +1,436 @@
-const root = document.documentElement,
-  $ = (s, e = document) => e.querySelector(s),
-  $$ = (s, e = document) => [...e.querySelectorAll(s)];
-root.classList.add("js");
-const M = {
-    ogolne: ["built", "who", "stack", "tests", "aicode", "mail", "work", "bot", "why"],
-    compass: ["compass", "trust", "how", "cvec", "cprivacy", "cmore", "crun", "cmodel", "ctests", "cstatus", "cshots", "creadme"],
-    agent: ["agent", "afit", "aloop", "aerr", "acv", "arun", "apriv", "ashots", "areadme"],
-    olibilo: ["olibilo", "oexcel", "oinstall", "oprivacy", "orem", "opause", "obackup", "olang", "oshots", "oreadme"],
-  },
-  log = $("#log"),
-  main = $("main"),
-  chips = $(".chips"),
-  inp = $("input"),
-  bank = $(".bank"),
-  still = matchMedia("(prefers-reduced-motion:reduce)").matches;
-const mem = {
-  get(k) {
+const rootElement = document.documentElement,
+  queryOne = (selector, parent = document) => parent.querySelector(selector),
+  queryAll = (selector, parent = document) => [...parent.querySelectorAll(selector)];
+rootElement.classList.add("js-enabled");
+
+// Which questions belong to which topic tab, in the order their chips appear.
+const questionIdsByTopic = {
+  "about-me": ["built", "who", "stack", "tests", "aicode", "mail", "work", "bot", "why"],
+  compass: [
+    "compass",
+    "compass-trust",
+    "compass-how-it-works",
+    "compass-no-vector-database",
+    "compass-privacy",
+    "compass-more-features",
+    "compass-self-hosting",
+    "compass-models",
+    "compass-testing",
+    "compass-project-status",
+    "compass-screenshots",
+    "compass-readme",
+  ],
+  agentichire: [
+    "agentichire",
+    "agentichire-job-matching",
+    "agentichire-no-results",
+    "agentichire-mistakes",
+    "agentichire-cv-reading",
+    "agentichire-requirements",
+    "agentichire-privacy",
+    "agentichire-screenshots",
+    "agentichire-readme",
+  ],
+  olibilo: [
+    "olibilo",
+    "olibilo-vs-spreadsheet",
+    "olibilo-installation",
+    "olibilo-privacy",
+    "olibilo-reminders",
+    "olibilo-ending-and-pausing",
+    "olibilo-export-and-undo",
+    "olibilo-languages",
+    "olibilo-screenshots",
+    "olibilo-readme",
+  ],
+};
+const conversationLog = queryOne("#conversation-log"),
+  mainElement = queryOne("main"),
+  questionChips = queryOne(".question-chips"),
+  questionInput = queryOne("input"),
+  questionBank = queryOne(".question-bank"),
+  prefersReducedMotion = matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+// localStorage can throw (private mode, blocked storage), so every access is guarded.
+const storage = {
+  get(key) {
     try {
-      return localStorage.getItem(k);
-    } catch (e) {
+      return localStorage.getItem(key);
+    } catch (error) {
       return null;
     }
   },
-  set(k, v) {
+  set(key, value) {
     try {
-      localStorage.setItem(k, v);
-    } catch (e) {}
+      localStorage.setItem(key, value);
+    } catch (error) {}
   },
 };
-function lab(e) {
-  $$("[data-pl]", e).forEach((x) => {
-    const t = x.dataset[root.lang];
-    if (x === inp) x.placeholder = t;
+
+// Elements with data-pl / data-en carry a translated aria-label (or placeholder for the input).
+function applyTranslatedAttributes(container) {
+  queryAll("[data-pl]", container).forEach((element) => {
+    const translatedText = element.dataset[rootElement.lang];
+    if (element === questionInput) element.placeholder = translatedText;
     else {
-      x.setAttribute("aria-label", t);
-      if (x.title) x.title = t;
+      element.setAttribute("aria-label", translatedText);
+      if (element.title) element.title = translatedText;
     }
   });
-  $$(".pic", e).forEach(gal);
+  queryAll(".gallery", container).forEach(updateGalleryCounter);
 }
-function setLang(l) {
-  root.lang = l;
-  inp.setAttribute("aria-label", l === "pl" ? "Twoje pytanie" : "Your question");
-  lab(document);
-  mem.set("lang", l);
+function setLanguage(language) {
+  rootElement.lang = language;
+  questionInput.setAttribute("aria-label", language === "pl" ? "Twoje pytanie" : "Your question");
+  applyTranslatedAttributes(document);
+  storage.set("lang", language);
 }
-function setTheme(t) {
-  root.dataset.theme = t;
+function setTheme(theme) {
+  rootElement.dataset.theme = theme;
 }
-function gal(p) {
-  const c = JSON.parse(p.dataset.caps),
-    g = $(".gal", p),
-    n = c.length;
-  if (n < 2) return;
-  const i = Math.min(n - 1, Math.round(g.scrollLeft / (g.clientWidth || 1)));
-  $(".cap", p).textContent = c[i][root.lang === "pl" ? 0 : 1];
-  $(".ct", p).textContent = i + 1 + " / " + n;
-  $(".gp", p).disabled = i === 0;
-  $(".gx", p).disabled = i === n - 1;
+// Shows "caption + 2 / 5" for the screenshot currently scrolled into view; a single image has no counter.
+function updateGalleryCounter(gallery) {
+  const captions = JSON.parse(gallery.dataset.captions),
+    strip = queryOne(".gallery-strip", gallery),
+    imageCount = captions.length;
+  if (imageCount < 2) return;
+  const visibleIndex = Math.min(imageCount - 1, Math.round(strip.scrollLeft / (strip.clientWidth || 1)));
+  queryOne(".gallery-caption", gallery).textContent = captions[visibleIndex][rootElement.lang === "pl" ? 0 : 1];
+  queryOne(".gallery-counter", gallery).textContent = visibleIndex + 1 + " / " + imageCount;
+  queryOne(".gallery-previous-button", gallery).disabled = visibleIndex === 0;
+  queryOne(".gallery-next-button", gallery).disabled = visibleIndex === imageCount - 1;
 }
-let run = 0;
-let ctx = "ogolne",
-  cur = "";
-const of = (i) => Object.keys(M).find((g) => M[g].includes(i));
-function setChips(g = ctx, now = cur) {
-  ctx = g;
-  cur = now;
-  const l = M[g].filter((i) => i !== now);
-  $$(".tabs button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.g === g));
-  chips.replaceChildren(...l.map((i) => $("#cb").content.querySelector(`[data-q=${i}]`).cloneNode(true)));
+
+// Incremented on "start over" so answers still waiting for their typing animation are dropped.
+let restartCount = 0;
+let currentTopic = "about-me",
+  currentQuestionId = "";
+const topicOfQuestion = (questionId) =>
+  Object.keys(questionIdsByTopic).find((topic) => questionIdsByTopic[topic].includes(questionId));
+// Questions the visitor has already opened in this conversation; their chips are dimmed.
+const askedQuestionIds = new Set();
+const cloneChip = (questionId) => {
+  const chip = queryOne("#question-chip-template").content.querySelector(`[data-question-id="${questionId}"]`).cloneNode(true);
+  chip.classList.toggle("already-asked", askedQuestionIds.has(questionId));
+  return chip;
+};
+
+const projectNames = { compass: "Compass", agentichire: "AgenticHire", olibilo: "Olibilo" };
+// Questions from different projects can read the same ("Where is the README?"), so those chips get the project name.
+function nameProjectOnDuplicateChips(chips, questionIds) {
+  const labels = chips.map((chip) => chip.textContent.replace(/\s+/g, " ").trim());
+  chips.forEach((chip, index) => {
+    if (labels.indexOf(labels[index]) !== labels.lastIndexOf(labels[index])) {
+      chip.append(" · " + projectNames[topicOfQuestion(questionIds[index])]);
+    }
+  });
 }
-function stream(t) {
-  const ps = $$(".ms .b > p", t),
-    live = ps.map((p) => (p.querySelector("a,button") ? null : $(`:scope > [lang=${root.lang}]`, p))),
-    words = live.map((s) => (s ? s.textContent.split(/(\s+)/) : [])),
-    step = Math.min(30, 1800 / (words.flat().length || 1));
-  let n = 0;
-  live.forEach((s, k) => {
-    if (!s) return;
-    s.replaceChildren(
-      ...words[k].map((x) => {
-        const e = document.createElement("span");
-        e.className = "w";
-        e.textContent = x;
-        e.style.animationDelay = n++ * step + "ms";
-        return e;
+
+// Shows the chips of one topic, leaving out the question that was just opened.
+function showChipsForTopic(topic = currentTopic, openedQuestionId = currentQuestionId) {
+  currentTopic = topic;
+  currentQuestionId = openedQuestionId;
+  const questionIds = questionIdsByTopic[topic].filter((questionId) => questionId !== openedQuestionId);
+  queryAll(".topic-tabs button").forEach((tab) => tab.setAttribute("aria-pressed", tab.dataset.topic === topic));
+  questionChips.replaceChildren(...questionIds.map(cloneChip));
+}
+
+// Reveals an answer word by word. Paragraphs with links or buttons fade in whole, after the last word.
+function streamAnswerWords(turn) {
+  const paragraphs = queryAll(".bubble-stack .bubble > p", turn),
+    activeLanguageSpans = paragraphs.map((paragraph) =>
+      paragraph.querySelector("a,button") ? null : queryOne(`:scope > [lang=${rootElement.lang}]`, paragraph),
+    ),
+    wordsPerParagraph = activeLanguageSpans.map((span) => (span ? span.textContent.split(/(\s+)/) : [])),
+    delayPerWordMs = Math.min(30, 1800 / (wordsPerParagraph.flat().length || 1));
+  let wordIndex = 0;
+  activeLanguageSpans.forEach((span, paragraphIndex) => {
+    if (!span) return;
+    span.replaceChildren(
+      ...wordsPerParagraph[paragraphIndex].map((word) => {
+        const wordSpan = document.createElement("span");
+        wordSpan.className = "streamed-word";
+        wordSpan.textContent = word;
+        wordSpan.style.animationDelay = wordIndex++ * delayPerWordMs + "ms";
+        return wordSpan;
       }),
     );
   });
-  const end = n * step + "ms";
-  ps.forEach((p, k) => live[k] || (p.classList.add("w"), (p.style.animationDelay = end)));
-  $$(".ms .pic", t).forEach((e) => (e.style.animationDelay = end));
+  const endDelay = wordIndex * delayPerWordMs + "ms";
+  paragraphs.forEach(
+    (paragraph, paragraphIndex) =>
+      activeLanguageSpans[paragraphIndex] ||
+      (paragraph.classList.add("streamed-word"), (paragraph.style.animationDelay = endDelay)),
+  );
+  queryAll(".bubble-stack .gallery", turn).forEach((gallery) => (gallery.style.animationDelay = endDelay));
 }
-function fit() {
-  root.style.setProperty("--mh", main.clientHeight + "px");
+function syncMainHeight() {
+  rootElement.style.setProperty("--main-height", mainElement.clientHeight + "px");
 }
-function show(id, text, sugg = []) {
-  const my = run,
-    src = id === "none" ? $("#none").content.firstElementChild : $(`[data-id=${id}]`, bank),
-    t = src.cloneNode(true),
-    ms = $(".ms", t),
-    real = [...ms.childNodes];
-  if (text) $(".me2", t).textContent = text;
-  if (id === "none") {
-    const am = $(".ask-mail", t);
-    am.href +=
+
+// Appends a question and its answer to the conversation.
+// questionId "no-match" is the fallback answer for a typed question nothing matched.
+function showQuestion(questionId, typedText, suggestedQuestionIds = []) {
+  const restartCountAtStart = restartCount,
+    sourceTurn =
+      questionId === "no-match"
+        ? queryOne("#no-match-turn-template").content.firstElementChild
+        : queryOne(`.turn[data-question-id="${questionId}"]`, questionBank),
+    turn = sourceTurn.cloneNode(true),
+    bubbleStack = queryOne(".bubble-stack", turn),
+    answerBubbles = [...bubbleStack.childNodes];
+  if (typedText) queryOne(".visitor-question", turn).textContent = typedText;
+  if (questionId === "no-match") {
+    const askByEmailLink = queryOne(".ask-by-email", turn);
+    askByEmailLink.href +=
       "?subject=" +
       encodeURIComponent(
-        (root.lang === "pl" ? "Pytanie ze strony" : "A question from your site") +
-          ({ compass: ": Compass", agent: ": AgenticHire AI", olibilo: ": Olibilo" }[ctx] || ""),
+        (rootElement.lang === "pl" ? "Pytanie ze strony" : "A question from your site") +
+          ({ compass: ": Compass", agentichire: ": AgenticHire AI", olibilo: ": Olibilo" }[currentTopic] || ""),
       ) +
       "&body=" +
-      encodeURIComponent(text);
-    if (sugg.length) {
-      const lead = $(".ms .b > p", t),
-        p = document.createElement("p");
-      lead.innerHTML =
+      encodeURIComponent(typedText);
+    if (suggestedQuestionIds.length) {
+      const leadParagraph = queryOne(".bubble-stack .bubble > p", turn),
+        suggestionsParagraph = document.createElement("p");
+      leadParagraph.innerHTML =
         '<span class="pl" lang="pl">Nie mam na to gotowej odpowiedzi. Może jedno z tych?</span><span class="en" lang="en">I don’t have a ready answer to that. Maybe one of these?</span>';
-      p.className = "sugg";
-      p.append(...sugg.map((q) => $("#cb").content.querySelector(`[data-q=${q}]`).cloneNode(true)));
-      lead.after(p);
+      suggestionsParagraph.className = "suggested-questions";
+      const suggestionChips = suggestedQuestionIds.map(cloneChip);
+      nameProjectOnDuplicateChips(suggestionChips, suggestedQuestionIds);
+      suggestionsParagraph.append(...suggestionChips);
+      leadParagraph.after(suggestionsParagraph);
     }
   }
-  const done = () => {
-    if (my !== run) return;
-    ms.replaceChildren(...real);
-    lab(t);
-    if (!still) stream(t);
-    $$(".gal", t).forEach((g) => g.addEventListener("scroll", () => gal(g.parentElement), { passive: true }));
+  const revealAnswer = () => {
+    if (restartCountAtStart !== restartCount) return;
+    bubbleStack.replaceChildren(...answerBubbles);
+    applyTranslatedAttributes(turn);
+    if (!prefersReducedMotion) streamAnswerWords(turn);
+    queryAll(".gallery-strip", turn).forEach((strip) =>
+      strip.addEventListener("scroll", () => updateGalleryCounter(strip.parentElement), { passive: true }),
+    );
   };
-  if (!still) {
-    const d = document.createElement("div");
-    d.className = "b dots";
-    d.innerHTML = "<i></i><i></i><i></i>";
-    d.setAttribute("aria-hidden", "true");
-    ms.replaceChildren(d);
+  if (!prefersReducedMotion) {
+    const typingDots = document.createElement("div");
+    typingDots.className = "bubble typing-dots";
+    typingDots.innerHTML = '<span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>';
+    typingDots.setAttribute("aria-hidden", "true");
+    bubbleStack.replaceChildren(typingDots);
   }
-  log.append(t);
-  setChips(of(id) || ctx, id);
-  fit();
-  main.scrollTo({ top: t.offsetTop - main.offsetTop + 10, behavior: still ? "auto" : "smooth" });
-  still ? done() : setTimeout(done, 650);
+  conversationLog.append(turn);
+  if (questionId !== "no-match") askedQuestionIds.add(questionId);
+  showChipsForTopic(topicOfQuestion(questionId) || currentTopic, questionId);
+  syncMainHeight();
+  mainElement.scrollTo({
+    top: turn.offsetTop - mainElement.offsetTop + 10,
+    behavior: prefersReducedMotion ? "auto" : "smooth",
+  });
+  prefersReducedMotion ? revealAnswer() : setTimeout(revealAnswer, 650);
 }
-document.addEventListener("pointermove", (e) => {
-  const c = e.target.closest(".card");
-  if (!c) return;
-  const r = c.getBoundingClientRect();
-  c.style.setProperty("--x", e.clientX - r.left + "px");
-  c.style.setProperty("--y", e.clientY - r.top + "px");
+
+// The glow that follows the pointer over a project card.
+document.addEventListener("pointermove", (event) => {
+  const card = event.target.closest(".project-card");
+  if (!card) return;
+  const cardBounds = card.getBoundingClientRect();
+  card.style.setProperty("--pointer-x", event.clientX - cardBounds.left + "px");
+  card.style.setProperty("--pointer-y", event.clientY - cardBounds.top + "px");
 });
-document.addEventListener("click", (e) => {
-  const b = e.target.closest("button");
-  if (!b) return;
-  if (b.dataset.q) {
-    show(b.dataset.q);
-    main.focus({ preventScroll: true });
-  } else if (b.dataset.g) setChips(b.dataset.g);
-  else if (b.matches(".gp,.gx")) {
-    const g = $(".gal", b.closest(".pic"));
-    g.scrollBy({
-      left: (b.matches(".gx") ? 1 : -1) * (g.clientWidth + 8),
-      behavior: still ? "auto" : "smooth",
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  if (button.dataset.questionId) {
+    showQuestion(button.dataset.questionId);
+    mainElement.focus({ preventScroll: true });
+  } else if (button.dataset.topic) showChipsForTopic(button.dataset.topic);
+  else if (button.matches(".gallery-previous-button,.gallery-next-button")) {
+    const strip = queryOne(".gallery-strip", button.closest(".gallery"));
+    strip.scrollBy({
+      left: (button.matches(".gallery-next-button") ? 1 : -1) * (strip.clientWidth + 8),
+      behavior: prefersReducedMotion ? "auto" : "smooth",
     });
-  } else if (b.matches(".copy")) {
-    const ok = () => {
-      b.textContent = root.lang === "pl" ? "Skopiowane" : "Copied";
+  } else if (button.matches(".copy-email-button")) {
+    const showCopiedLabel = () => {
+      button.textContent = rootElement.lang === "pl" ? "Skopiowane" : "Copied";
     };
-    navigator.clipboard ? navigator.clipboard.writeText("mariusz.winiarz@gmail.com").then(ok, () => {}) : 0;
-  } else if (b.matches(".shot")) zoom($("img", b));
-  else if (b.matches(".lang")) setLang(root.lang === "pl" ? "en" : "pl");
-  else if (b.matches(".theme")) {
-    const t = root.dataset.theme === "dark" ? "light" : "dark";
-    setTheme(t);
-    mem.set("theme", t);
-  } else if (b.matches(".again")) {
-    run++;
-    log.replaceChildren();
-    setChips("ogolne", "");
-    main.scrollTo({ top: 0 });
-    inp.value = "";
+    navigator.clipboard ? navigator.clipboard.writeText("mariusz.winiarz@gmail.com").then(showCopiedLabel, () => {}) : 0;
+  } else if (button.matches(".screenshot-button")) openZoom(queryOne("img", button));
+  else if (button.matches(".language-toggle")) setLanguage(rootElement.lang === "pl" ? "en" : "pl");
+  else if (button.matches(".theme-toggle")) {
+    const nextTheme = rootElement.dataset.theme === "dark" ? "light" : "dark";
+    setTheme(nextTheme);
+    storage.set("theme", nextTheme);
+  } else if (button.matches(".restart-conversation")) {
+    restartCount++;
+    askedQuestionIds.clear();
+    conversationLog.replaceChildren();
+    showChipsForTopic("about-me", "");
+    mainElement.scrollTo({ top: 0 });
+    questionInput.value = "";
   }
 });
-const EXTRA = {
+
+// Extra words (Polish and English, no diacritics) that should lead to a question, on top of its chip text.
+const extraKeywordsByQuestion = {
   built: "projekt aplikacja stworzyl zrobil portfolio project app made created",
   who: "ty kim czlowiek developer programista inzynier engineer mariusz doswiadczenie experience",
   stack: "technologia technologie jezyk framework typescript python react narzedzia tech tools language",
   tests: "testy testowanie jakosc quality tdd e2e playwright",
   aicode: "ai sztuczna inteligencja copilot cursor claude llm chatgpt model",
   compass: "notatki notatnik notes",
-  trust: "halucynacje zmysla klamie hallucination accuracy zrodla sources",
-  how: "architektura dziala rag embeddingi architecture",
-  cvec: "wektor wektorowa baza sqlite embeddings vector",
-  cprivacy: "prywatnosc dane privacy private bezpieczenstwo security",
-  cmore: "funkcje features nauka study",
-  agent: "agent agenci oferty praca job jobs scout",
-  afit: "oferta dopasowanie cv match",
-  aloop: "nic petla",
-  aerr: "blad mylic pomyli error wrong",
+  "compass-trust": "halucynacje zmysla klamie hallucination accuracy zrodla sources",
+  "compass-how-it-works": "architektura dziala rag embeddingi architecture",
+  "compass-no-vector-database": "wektor wektorowa baza sqlite embeddings vector",
+  "compass-privacy": "prywatnosc dane privacy private bezpieczenstwo security",
+  "compass-more-features": "funkcje features nauka study",
+  agentichire: "agent agenci oferty praca job jobs scout",
+  "agentichire-job-matching": "oferta dopasowanie cv match",
+  "agentichire-no-results": "nic petla",
+  "agentichire-mistakes": "blad mylic pomyli error wrong",
   olibilo: "rachunki platnosci wydatki budzet calendar bills payments",
-  oexcel: "arkusz spreadsheet",
-  oinstall: "instalacja pobranie download ios android",
-  oprivacy: "prywatnosc dane privacy",
+  "olibilo-vs-spreadsheet": "arkusz spreadsheet",
+  "olibilo-installation": "instalacja pobranie download ios android",
+  "olibilo-privacy": "prywatnosc dane privacy",
   mail: "kontakt mail email wspolpraca zlecenie contact collaboration offer",
   work: "praca etat zatrudnienie hire hiring freelance rekrutacja job available dostepny",
   bot: "bot czlowiek human real prawdziwy",
   why: "czat chat portfolio strona website",
-  crun: "uruchomic uruchomić instalacja zainstalować docker install run self-host lokalnie uv demo",
-  cmodel: "model modele llm openrouter ollama lm studio klucz key api lokalny local embedding",
-  ctests: "testy testowanie test tests coverage pokrycie ruff mypy playwright ci",
-  cstatus: "etap status stan development rozwoj rozwój roadmap plan gotowy ready",
-  cshots: "zrzuty zrzut ekranu ekrany screenshot screenshots galeria gallery obrazki zdjecia zdjęcia obrazy images pictures wyglada wygląda compass",
-  acv: "cv resume zyciorys życiorys pdf docx word plik czyta czytanie wizja vision ocr wektory pgvector",
-  arun: "uruchomic uruchomić instalacja zainstalowac docker wymagania openrouter oriosearch klucz jwt install run requirements",
-  apriv: "prywatnosc prywatność dane cv trafia openrouter model wysyla wysyła privacy data",
-  ashots: "zrzuty zrzut ekranu ekrany screenshot screenshots galeria gallery obrazki zdjecia zdjęcia obrazy images pictures wyglada wygląda agentichire agentic",
-  orem: "przypomnienia przypomnienie powiadomienia mail email telegram smtp reminders notifications",
-  opause: "koniec konczy kończy przerwa pauza zakonczyc zakończyć wstrzymac wstrzymać rata end pause break",
-  obackup: "eksport import kopia zapasowa backup przywrocic przywrócić cofnac cofnąć excel xlsx pdf bak export restore undo",
-  olang: "jezyk język jezyki języki motyw motywy wersja angielski niemiecki language languages theme themes",
-  oshots: "zrzuty zrzut ekranu ekrany screenshot screenshots galeria gallery obrazki zdjecia zdjęcia obrazy images pictures wyglada wygląda olibilo",
-  creadme: "readme dokumentacja documentation docs instrukcja compass",
-  areadme: "readme dokumentacja documentation docs instrukcja agentichire agentic",
-  oreadme: "readme dokumentacja documentation docs instrukcja olibilo",
+  "compass-self-hosting": "uruchomic uruchomić instalacja zainstalować docker install run self-host lokalnie uv demo",
+  "compass-models": "model modele llm openrouter ollama lm studio klucz key api lokalny local embedding",
+  "compass-testing": "testy testowanie test tests coverage pokrycie ruff mypy playwright ci",
+  "compass-project-status": "etap status stan development rozwoj rozwój roadmap plan gotowy ready",
+  "compass-screenshots":
+    "zrzuty zrzut ekranu ekrany screenshot screenshots galeria gallery obrazki zdjecia zdjęcia obrazy images pictures wyglada wygląda compass",
+  "agentichire-cv-reading":
+    "cv resume zyciorys życiorys pdf docx word plik czyta czytanie wizja vision ocr wektory pgvector",
+  "agentichire-requirements":
+    "uruchomic uruchomić instalacja zainstalowac docker wymagania openrouter oriosearch klucz jwt install run requirements",
+  "agentichire-privacy": "prywatnosc prywatność dane cv trafia openrouter model wysyla wysyła privacy data",
+  "agentichire-screenshots":
+    "zrzuty zrzut ekranu ekrany screenshot screenshots galeria gallery obrazki zdjecia zdjęcia obrazy images pictures wyglada wygląda agentichire agentic",
+  "olibilo-reminders":
+    "przypomnienia przypomnienie powiadomienia mail email telegram smtp reminders notifications",
+  "olibilo-ending-and-pausing":
+    "koniec konczy kończy przerwa pauza zakonczyc zakończyć wstrzymac wstrzymać rata end pause break",
+  "olibilo-export-and-undo":
+    "eksport import kopia zapasowa backup przywrocic przywrócić cofnac cofnąć excel xlsx pdf bak export restore undo",
+  "olibilo-languages":
+    "jezyk język jezyki języki motyw motywy wersja angielski niemiecki language languages theme themes",
+  "olibilo-screenshots":
+    "zrzuty zrzut ekranu ekrany screenshot screenshots galeria gallery obrazki zdjecia zdjęcia obrazy images pictures wyglada wygląda olibilo",
+  "compass-readme": "readme dokumentacja documentation docs instrukcja compass",
+  "agentichire-readme": "readme dokumentacja documentation docs instrukcja agentichire agentic",
+  "olibilo-readme": "readme dokumentacja documentation docs instrukcja olibilo",
 };
-const STOP = new Set(
+const stopWords = new Set(
   "co to do na z i a o u czy jak po za ma je sie nie ale bo ze od przez dla jest kto czemu the and for you are with what how does can why who have use this that from about your is it of in on at be my me or so if as by an we".split(
     " ",
   ),
 );
-const tok = (s) =>
+// Lowercase, strip diacritics, drop stop words, and keep the first 5 letters of each word so inflections match.
+const toKeywordSet = (text) =>
   new Set(
-    s
+    text
       .toLowerCase()
       .replace(/ł/g, "l")
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
       .split(/[^a-z0-9]+/)
-      .filter((w) => w.length > 1 && !STOP.has(w))
-      .map((w) => w.slice(0, 5)),
+      .filter((word) => word.length > 1 && !stopWords.has(word))
+      .map((word) => word.slice(0, 5)),
   );
-const BIG = { compa: 3, olibi: 3, agent: 3 };
-let QX;
-function match(text) {
-  QX ||= $$("button[data-q]", $("#cb").content).map((b) => ({
-    id: b.dataset.q,
-    k: tok(b.textContent + " " + EXTRA[b.dataset.q]),
-  }));
-  const tk = tok(text),
-    df = {};
-  QX.forEach((q) => q.k.forEach((w) => (df[w] = (df[w] || 0) + 1)));
-  const r = QX.map((q) => {
-    const m = [...tk].filter((w) => q.k.has(w));
-    return { id: q.id, c: m.reduce((a, w) => a + (BIG[w] || 1), 0), w: m.reduce((a, w) => a + 1 / df[w], 0) };
-  })
-    .filter((x) => x.c)
-    .sort((a, b) => b.c - a.c || b.w - a.w);
-  const direct = r[0] && r[0].c > (r[1] ? r[1].c : 0) && (r[0].c >= 2 || tk.size === 1);
-  return { direct: direct ? r[0].id : null, sugg: r.slice(0, 3).map((x) => x.id) };
+// A project name in a typed question counts triple (keys are the first 5 letters, like the keywords).
+const projectNameWeights = { compa: 3, olibi: 3, agent: 3 };
+let questionKeywordIndex;
+// Ranks questions by shared keywords. directMatchId is set only when one question clearly wins.
+function findMatchingQuestions(typedText) {
+  questionKeywordIndex ||= queryAll("button[data-question-id]", queryOne("#question-chip-template").content).map(
+    (chip) => ({
+      questionId: chip.dataset.questionId,
+      keywords: toKeywordSet(chip.textContent + " " + extraKeywordsByQuestion[chip.dataset.questionId]),
+    }),
+  );
+  const typedKeywords = toKeywordSet(typedText),
+    questionsPerKeyword = {};
+  questionKeywordIndex.forEach((question) =>
+    question.keywords.forEach((word) => (questionsPerKeyword[word] = (questionsPerKeyword[word] || 0) + 1)),
+  );
+  const rankedQuestions = questionKeywordIndex
+    .map((question) => {
+      const sharedKeywords = [...typedKeywords].filter((word) => question.keywords.has(word));
+      return {
+        questionId: question.questionId,
+        matchScore: sharedKeywords.reduce((total, word) => total + (projectNameWeights[word] || 1), 0),
+        rarityScore: sharedKeywords.reduce((total, word) => total + 1 / questionsPerKeyword[word], 0),
+      };
+    })
+    .filter((question) => question.matchScore)
+    .sort((first, second) => second.matchScore - first.matchScore || second.rarityScore - first.rarityScore);
+  const hasClearWinner =
+    rankedQuestions[0] &&
+    rankedQuestions[0].matchScore > (rankedQuestions[1] ? rankedQuestions[1].matchScore : 0) &&
+    (rankedQuestions[0].matchScore >= 2 || typedKeywords.size === 1);
+  return {
+    directMatchId: hasClearWinner ? rankedQuestions[0].questionId : null,
+    suggestedQuestionIds: rankedQuestions.slice(0, 3).map((question) => question.questionId),
+  };
 }
-$("form").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const v = inp.value.trim();
-  if (!v) {
-    inp.focus();
+queryOne("form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const typedText = questionInput.value.trim();
+  if (!typedText) {
+    questionInput.focus();
     return;
   }
-  inp.value = "";
-  const m = match(v);
-  m.direct ? show(m.direct, v) : show("none", v, m.sugg);
+  questionInput.value = "";
+  const matchResult = findMatchingQuestions(typedText);
+  matchResult.directMatchId
+    ? showQuestion(matchResult.directMatchId, typedText)
+    : showQuestion("no-match", typedText, matchResult.suggestedQuestionIds);
 });
-const d = $("dialog"),
-  di = $("img", d);
-let from = null;
-function vt(a, b, f) {
-  if (!document.startViewTransition || still) return f();
-  a.style.viewTransitionName = "zoom";
-  const t = document.startViewTransition(() => {
-    a.style.viewTransitionName = "";
-    f();
-    b.style.viewTransitionName = "zoom";
+
+// Full-size screenshot dialog, animated from the thumbnail with a view transition where supported.
+const zoomDialog = queryOne("dialog"),
+  zoomedImage = queryOne("img", zoomDialog);
+let zoomSourceImage = null;
+function withViewTransition(fromElement, toElement, applyChange) {
+  if (!document.startViewTransition || prefersReducedMotion) return applyChange();
+  fromElement.style.viewTransitionName = "zoom";
+  const transition = document.startViewTransition(() => {
+    fromElement.style.viewTransitionName = "";
+    applyChange();
+    toElement.style.viewTransitionName = "zoom";
   });
-  t.finished.finally(() => (b.style.viewTransitionName = ""));
+  transition.finished.finally(() => (toElement.style.viewTransitionName = ""));
 }
-function zoom(i) {
-  from = i;
-  di.src = i.src;
-  di.alt = i.parentElement.getAttribute("aria-label").replace(/^\S+ /, "");
-  vt(i, di, () => d.showModal());
+function openZoom(thumbnailImage) {
+  zoomSourceImage = thumbnailImage;
+  zoomedImage.src = thumbnailImage.src;
+  zoomedImage.alt = thumbnailImage.parentElement.getAttribute("aria-label").replace(/^\S+ /, "");
+  withViewTransition(thumbnailImage, zoomedImage, () => zoomDialog.showModal());
 }
-function shut() {
-  vt(di, from, () => d.close());
+function closeZoom() {
+  withViewTransition(zoomedImage, zoomSourceImage, () => zoomDialog.close());
 }
-d.addEventListener("click", shut);
-d.addEventListener("cancel", (e) => {
-  e.preventDefault();
-  shut();
+zoomDialog.addEventListener("click", closeZoom);
+zoomDialog.addEventListener("cancel", (event) => {
+  event.preventDefault();
+  closeZoom();
 });
-addEventListener("resize", () => {
-  fit();
-});
-const L = mem.get("lang");
-setLang(L === "pl" || L === "en" ? L : (navigator.language || "pl").startsWith("pl") ? "pl" : "en");
-setTheme(mem.get("theme") || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light"));
-setChips("ogolne", "");
-fit();
-const h = location.hash.slice(1);
-if (of(h)) show(h);
+addEventListener("resize", syncMainHeight);
+
+const savedLanguage = storage.get("lang");
+setLanguage(
+  savedLanguage === "pl" || savedLanguage === "en"
+    ? savedLanguage
+    : (navigator.language || "en").startsWith("pl")
+      ? "pl"
+      : "en",
+);
+setTheme(storage.get("theme") || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light"));
+showChipsForTopic("about-me", "");
+syncMainHeight();
+// A link like /#compass-privacy opens that question straight away.
+const questionIdFromUrl = location.hash.slice(1);
+if (topicOfQuestion(questionIdFromUrl)) showQuestion(questionIdFromUrl);
