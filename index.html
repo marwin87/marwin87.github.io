@@ -79,17 +79,29 @@
             <button type="button" class="card" data-q="compass">
               <img src="img/karta-compass.webp" width="420" height="282" alt="" /><span
                 ><b>Compass</b><span class="pl" lang="pl">odpowiada z Twoich notatek</span
-                ><span class="en" lang="en">answers from your notes</span></span
+                ><span class="en" lang="en">answers from your notes</span
+                ><span class="fact"
+                  ><span class="pl" lang="pl">Osobista baza wiedzy z AI, która trzyma wszystkie Twoje notatki w jednym miejscu</span
+                  ><span class="en" lang="en">An AI-powered personal knowledge base that keeps all your notes in one place</span></span
+                ><span class="tags"><u>Python</u><u>FastAPI</u><u>SQLite</u></span></span
               ></button
             ><button type="button" class="card" data-q="agent">
               <img src="img/karta-agentichire.webp" width="420" height="280" alt="" /><span
                 ><b>AgenticHire AI</b><span class="pl" lang="pl">agenci od ofert pracy</span
-                ><span class="en" lang="en">agents that hunt for jobs</span></span
+                ><span class="en" lang="en">agents that hunt for jobs</span
+                ><span class="fact"
+                  ><span class="pl" lang="pl">Agenci szukają ofert i oceniają dopasowanie do CV w skali <b class="nw">0–100%</b>, a walidacja odrzuca wygasłe</span
+                  ><span class="en" lang="en">Agents search for jobs and score the match to your CV from <b class="nw">0–100%</b>, while a validation step drops expired ones</span></span
+                ><span class="tags"><u>LangGraph</u><u>FastAPI</u><u>PostgreSQL</u></span></span
               ></button
             ><button type="button" class="card" data-q="olibilo">
               <img src="img/karta-olibilo.webp" width="420" height="281" alt="" /><span
                 ><b>Olibilo</b><span class="pl" lang="pl">pilnuje rachunków</span
-                ><span class="en" lang="en">keeps track of bills</span></span
+                ><span class="en" lang="en">keeps track of bills</span
+                ><span class="fact"
+                  ><span class="pl" lang="pl">Wpisujesz rachunek raz, kolejne miesiące tworzą się same</span
+                  ><span class="en" lang="en">Enter a bill once, later months create themselves</span></span
+                ><span class="tags"><u>Next.js</u><u>FastAPI</u><u>SQLite</u></span></span
               >
             </button>
           </div>
@@ -187,11 +199,9 @@
                   <div class="b">
                     <p>
                       <span class="pl" lang="pl"
-                        >Backend: Python i FastAPI. Agenci: LangGraph. Interfejs: Next.js i TypeScript albo
-                        zwykły JavaScript, gdy wystarcza. Wszystko odpalasz Dockerem.</span
+                        >Backend: Python i FastAPI. Agenci (AgenticHire): LangGraph. Interfejs: Next.js i TypeScript w AgenticHire i Olibilo, zwykły JavaScript w Compass. Baza: SQLite w Compass i Olibilo, PostgreSQL z pgvector w AgenticHire. Wszystko odpalasz Dockerem.</span
                       ><span class="en" lang="en"
-                        >Backend: Python and FastAPI. Agents: LangGraph. Interface: Next.js and TypeScript, or
-                        plain JavaScript when that is enough. It all runs with Docker.</span
+                        >Backend: Python and FastAPI. Agents (AgenticHire): LangGraph. Interface: Next.js and TypeScript in AgenticHire and Olibilo, plain JavaScript in Compass. Database: SQLite in Compass and Olibilo, PostgreSQL with pgvector in AgenticHire. It all runs with Docker.</span
                       >
                     </p>
                     <p>
@@ -361,6 +371,15 @@
                     </p>
                     <p>
                       <span class="pl" lang="pl"
+                        >Odpowiada tylko z Twoich notatek, a gdy w nich nie ma odpowiedzi, mówi to zamiast
+                        zgadywać.</span
+                      ><span class="en" lang="en"
+                        >It answers only from your notes, and when the answer is not there, it says so instead
+                        of guessing.</span
+                      >
+                    </p>
+                    <p>
+                      <span class="pl" lang="pl"
                         >Przy odpowiedzi jest numer notatki, więc klikasz i sprawdzasz. Jeśli model powoła się
                         na źródło, którego nie ma, serwer usuwa taki cytat.</span
                       ><span class="en" lang="en"
@@ -484,6 +503,13 @@
                   <div class="b">
                     <p>
                       <span class="pl" lang="pl"
+                        >Tylko Ty. Compass jest dla jednej osoby, a dostęp do notatek wymaga logowania.</span
+                      ><span class="en" lang="en"
+                        >Only you. Compass is built for one person, and access to the notes needs a login.</span
+                      >
+                    </p>
+                    <p>
+                      <span class="pl" lang="pl"
                         >Stawiasz go u siebie. Z lokalnym modelem treść notatek nie wychodzi z Twojego
                         komputera.</span
                       ><span class="en" lang="en"
@@ -500,6 +526,22 @@
                         in its settings.</span
                       >
                     </p>
+                  </div>
+                  <div
+                    class="b pic"
+                    data-caps='[["kosz: AI go nie widzi", "the Trash, which AI never sees"]]'
+                  >
+                    <div class="gal">
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Compass: kosz: AI go nie widzi"
+                        data-en="Enlarge. Compass: the Trash, which AI never sees"
+                        aria-label="Powiększ. Compass: kosz: AI go nie widzi"
+                      >
+                        <img src="img/compass-trash.webp" width="1280" height="860" alt="" />
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -531,16 +573,15 @@
                     </p>
                     <p>
                       <span class="pl" lang="pl"
-                        >A jeśli nie chcesz AI, wyłączasz je i zostają szybkie notatki z wyszukiwarką.</span
+                        >AI jest opcjonalne i domyślnie wyłączone. Bez niego Compass działa jak zwykła aplikacja do notatek, z szybką wyszukiwarką, która wybacza literówki i brak polskich liter.</span
                       ><span class="en" lang="en"
-                        >And if you don’t want AI, switch it off and you still have fast, searchable
-                        notes.</span
+                        >AI is optional and off by default. Without it, Compass works like a plain notes app, with fast search that forgives typos and missing Polish letters.</span
                       >
                     </p>
                   </div>
                   <div
                     class="b pic"
-                    data-caps='[["tryb nauki z podpowiedzią AI", "study mode with an AI hint"], ["streszczenie nad notatką", "summary above a note"]]'
+                    data-caps='[["tryb nauki z podpowiedzią AI", "study mode with an AI hint"], ["streszczenie nad notatką", "summary above a note"], ["powiązane notatki", "related notes"], ["pytanie w trybie nauki z wyjaśnieniem", "a study-mode question with the explanation"], ["tłumaczenie PL↔EN", "translation PL↔EN"], ["wyszukiwarka wybacza literówki", "search forgives typos"]]'
                   >
                     <div class="gal">
                       <button
@@ -565,6 +606,42 @@
                       >
                         <img src="img/compass-summary-above-a-note.webp" width="1280" height="860" alt="" />
                       </button>
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Compass: powiązane notatki"
+                        data-en="Enlarge. Compass: related notes"
+                        aria-label="Powiększ. Compass: powiązane notatki"
+                      >
+                        <img src="img/compass-related-notes.webp" width="1280" height="860" alt="" />
+                      </button>
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Compass: pytanie w trybie nauki z wyjaśnieniem"
+                        data-en="Enlarge. Compass: a study-mode question with the explanation"
+                        aria-label="Powiększ. Compass: pytanie w trybie nauki z wyjaśnieniem"
+                      >
+                        <img src="img/compass-study-question.webp" width="1280" height="860" alt="" />
+                      </button>
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Compass: tłumaczenie PL↔EN"
+                        data-en="Enlarge. Compass: translation PL↔EN"
+                        aria-label="Powiększ. Compass: tłumaczenie PL↔EN"
+                      >
+                        <img src="img/compass-translate-pl-en.webp" width="1280" height="860" alt="" />
+                      </button>
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Compass: wyszukiwarka wybacza literówki"
+                        data-en="Enlarge. Compass: search forgives typos"
+                        aria-label="Powiększ. Compass: wyszukiwarka wybacza literówki"
+                      >
+                        <img src="img/compass-search-forgives-typos.webp" width="1280" height="860" alt="" />
+                      </button>
                     </div>
                     <div class="gn">
                       <span class="cap"></span><span class="ct"></span
@@ -579,6 +656,361 @@
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
                       </button>
                     </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="crun">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Mogę to uruchomić u siebie?</span
+                  ><span class="en" lang="en">Can I run it myself?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl">Tak. Jedno polecenie w Dockerze (<code>docker compose up --build</code>) i działa u Ciebie na komputerze. Możesz też uruchomić go lokalnie przez <code>uv</code>.</span
+                      ><span class="en" lang="en">Yes. One Docker command (<code>docker compose up --build</code>) and it runs on your machine. You can also run it locally with <code>uv</code>.</span>
+                    </p>
+                    <p>
+                      <span class="pl" lang="pl">Są 54 przykładowe notatki do wczytania, więc od razu masz co przeglądać. Aplikacja nie wystartuje bez hasła i klucza sesji, więc nie stoi otwarta.</span
+                      ><span class="en" lang="en">There are 54 sample notes to load, so you have something to browse right away. The app will not start without a password and a session key, so it never runs unprotected.</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="cmodel">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Jakiego modelu używa?</span
+                  ><span class="en" lang="en">Which model does it use?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl">Dowolnego, który mówi językiem API OpenAI: przez OpenRouter albo z własnego serwera, jak Ollama czy LM Studio. Osobno wybierasz model do tekstu, do szukania po znaczeniu i do obrazów.</span
+                      ><span class="en" lang="en">Any model that speaks the OpenAI API: through OpenRouter or from your own server, like Ollama or LM Studio. You pick one model for text, one for search by meaning and one for images.</span>
+                    </p>
+                    <p>
+                      <span class="pl" lang="pl">Klucz API jest tylko w środowisku serwera. Nie ma go w ustawieniach ani w odpowiedziach API.</span
+                      ><span class="en" lang="en">The API key lives only in the server’s environment. It is not in the settings or in any API response.</span>
+                    </p>
+                  </div>
+                  <div
+                    class="b pic"
+                    data-caps='[["ustawienia funkcji AI", "AI feature settings"]]'
+                  >
+                    <div class="gal">
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Compass: ustawienia funkcji AI"
+                        data-en="Enlarge. Compass: AI feature settings"
+                        aria-label="Powiększ. Compass: ustawienia funkcji AI"
+                      >
+                        <img src="img/compass-ai-settings.webp" width="1280" height="860" alt="" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="ctests">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Jak go testujesz?</span
+                  ><span class="en" lang="en">How do you test it?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl">Testy mają próg 80% pokrycia kodu: poniżej niego CI nie przechodzi. Do tego <code>ruff</code> pilnuje stylu, a <code>mypy</code> typów.</span
+                      ><span class="en" lang="en">The tests have an 80% coverage threshold: below it, CI fails. On top of that, <code>ruff</code> checks the style and <code>mypy</code> the types.</span>
+                    </p>
+                    <p>
+                      <span class="pl" lang="pl">Główne ścieżki sprawdzają też testy w przeglądarce (Playwright). Uruchamiam je lokalnie, nie w CI.</span
+                      ><span class="en" lang="en">The main flows also have browser tests (Playwright). I run them locally, not in CI.</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="cstatus">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Na jakim etapie jest projekt?</span
+                  ><span class="en" lang="en">How far along is it?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl">Na wczesnym. README mówi to wprost: early development.</span
+                      ><span class="en" lang="en">An early one. The README says so plainly: early development.</span>
+                    </p>
+                    <p>
+                      <span class="pl" lang="pl">Działa już czat ze źródłami, tryb nauki, import plików, kosz i eksport danych. Plan dalszych prac jest w repozytorium.</span
+                      ><span class="en" lang="en">Already working: chat with sources, study mode, file import, the Trash and data export. The plan for what comes next is in the repository.</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="cshots">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Pokaż mi zrzuty ekranu</span
+                  ><span class="en" lang="en">Show me the screenshots</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl">Wszystkie 17 z README. Przewijaj palcem albo strzałkami.</span
+                      ><span class="en" lang="en">All 17 from the README. Swipe or use the arrows.</span>
+                    </p>
+                  </div>
+                  <div
+                    class="b pic"
+                    data-caps='[["czat z notatkami", "chat with your notes"], ["lista notatek i podgląd", "note list and reader"], ["zarządzanie rozmowami", "managing conversations"], ["powiązane notatki", "related notes"], ["kosz, którego AI nie widzi", "the Trash, which AI never sees"], ["streszczenie nad notatką", "summary above a note"], ["tryb nauki: przegląd kategorii", "study mode: categories overview"], ["pytanie w trybie nauki z wyjaśnieniem", "a study-mode question with the explanation"], ["tryb nauki z podpowiedzią AI", "study mode with an AI hint"], ["notatka źródłowa obok pytania", "the source note beside the question"], ["pytanie do AI o odpowiedź", "asking the AI about an answer"], ["tłumaczenie PL↔EN", "translation PL↔EN"], ["wyszukiwarka wybacza literówki", "search forgives typos"], ["edytor Markdown z podglądem", "Markdown editor with preview"], ["ustawienia", "settings"], ["ustawienia funkcji AI", "AI feature settings"], ["skróty klawiaturowe", "keyboard shortcuts"]]'
+                  >
+                    <div class="gal">
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Compass: czat z notatkami"
+                        data-en="Enlarge. Compass: chat with your notes"
+                        aria-label="Powiększ. Compass: czat z notatkami"
+                      >
+                        <img src="img/compass-chat-with-your-notes.webp" width="1280" height="860" alt="" />
+                      </button>
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Compass: lista notatek i podgląd"
+                        data-en="Enlarge. Compass: note list and reader"
+                        aria-label="Powiększ. Compass: lista notatek i podgląd"
+                      >
+                        <img src="img/compass-note-list-and-reader.webp" width="1280" height="860" alt="" />
+                      </button>
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Compass: zarządzanie rozmowami"
+                        data-en="Enlarge. Compass: managing conversations"
+                        aria-label="Powiększ. Compass: zarządzanie rozmowami"
+                      >
+                        <img src="img/compass-manage-conversations.webp" width="1280" height="860" alt="" loading="lazy" />
+                      </button>
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Compass: powiązane notatki"
+                        data-en="Enlarge. Compass: related notes"
+                        aria-label="Powiększ. Compass: powiązane notatki"
+                      >
+                        <img src="img/compass-related-notes.webp" width="1280" height="860" alt="" loading="lazy" />
+                      </button>
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Compass: kosz, którego AI nie widzi"
+                        data-en="Enlarge. Compass: the Trash, which AI never sees"
+                        aria-label="Powiększ. Compass: kosz, którego AI nie widzi"
+                      >
+                        <img src="img/compass-trash.webp" width="1280" height="860" alt="" loading="lazy" />
+                      </button>
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Compass: streszczenie nad notatką"
+                        data-en="Enlarge. Compass: summary above a note"
+                        aria-label="Powiększ. Compass: streszczenie nad notatką"
+                      >
+                        <img src="img/compass-summary-above-a-note.webp" width="1280" height="860" alt="" loading="lazy" />
+                      </button>
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Compass: tryb nauki: przegląd kategorii"
+                        data-en="Enlarge. Compass: study mode: categories overview"
+                        aria-label="Powiększ. Compass: tryb nauki: przegląd kategorii"
+                      >
+                        <img src="img/compass-study-overview.webp" width="1280" height="860" alt="" loading="lazy" />
+                      </button>
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Compass: pytanie w trybie nauki z wyjaśnieniem"
+                        data-en="Enlarge. Compass: a study-mode question with the explanation"
+                        aria-label="Powiększ. Compass: pytanie w trybie nauki z wyjaśnieniem"
+                      >
+                        <img src="img/compass-study-question.webp" width="1280" height="860" alt="" loading="lazy" />
+                      </button>
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Compass: tryb nauki z podpowiedzią AI"
+                        data-en="Enlarge. Compass: study mode with an AI hint"
+                        aria-label="Powiększ. Compass: tryb nauki z podpowiedzią AI"
+                      >
+                        <img src="img/compass-study-mode-with-an-ai-hint.webp" width="1280" height="860" alt="" loading="lazy" />
+                      </button>
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Compass: notatka źródłowa obok pytania"
+                        data-en="Enlarge. Compass: the source note beside the question"
+                        aria-label="Powiększ. Compass: notatka źródłowa obok pytania"
+                      >
+                        <img src="img/compass-study-source-note.webp" width="1280" height="860" alt="" loading="lazy" />
+                      </button>
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Compass: pytanie do AI o odpowiedź"
+                        data-en="Enlarge. Compass: asking the AI about an answer"
+                        aria-label="Powiększ. Compass: pytanie do AI o odpowiedź"
+                      >
+                        <img src="img/compass-study-ask-ai.webp" width="1280" height="860" alt="" loading="lazy" />
+                      </button>
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Compass: tłumaczenie PL↔EN"
+                        data-en="Enlarge. Compass: translation PL↔EN"
+                        aria-label="Powiększ. Compass: tłumaczenie PL↔EN"
+                      >
+                        <img src="img/compass-translate-pl-en.webp" width="1280" height="860" alt="" loading="lazy" />
+                      </button>
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Compass: wyszukiwarka wybacza literówki"
+                        data-en="Enlarge. Compass: search forgives typos"
+                        aria-label="Powiększ. Compass: wyszukiwarka wybacza literówki"
+                      >
+                        <img src="img/compass-search-forgives-typos.webp" width="1280" height="860" alt="" loading="lazy" />
+                      </button>
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Compass: edytor Markdown z podglądem"
+                        data-en="Enlarge. Compass: Markdown editor with preview"
+                        aria-label="Powiększ. Compass: edytor Markdown z podglądem"
+                      >
+                        <img src="img/compass-markdown-editor.webp" width="1280" height="860" alt="" loading="lazy" />
+                      </button>
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Compass: ustawienia"
+                        data-en="Enlarge. Compass: settings"
+                        aria-label="Powiększ. Compass: ustawienia"
+                      >
+                        <img src="img/compass-settings.webp" width="1280" height="860" alt="" loading="lazy" />
+                      </button>
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Compass: ustawienia funkcji AI"
+                        data-en="Enlarge. Compass: AI feature settings"
+                        aria-label="Powiększ. Compass: ustawienia funkcji AI"
+                      >
+                        <img src="img/compass-ai-settings.webp" width="1280" height="860" alt="" loading="lazy" />
+                      </button>
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Compass: skróty klawiaturowe"
+                        data-en="Enlarge. Compass: keyboard shortcuts"
+                        aria-label="Powiększ. Compass: skróty klawiaturowe"
+                      >
+                        <img src="img/compass-keyboard-shortcuts.webp" width="1280" height="860" alt="" loading="lazy" />
+                      </button>
+                    </div>
+                    <div class="gn">
+                      <span class="cap"></span><span class="ct"></span
+                      ><button
+                        type="button"
+                        class="ib gp"
+                        data-pl="Poprzedni zrzut"
+                        data-en="Previous screenshot"
+                      >
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button
+                      ><button type="button" class="ib gx" data-pl="Następny zrzut" data-en="Next screenshot">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="creadme">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Gdzie jest README?</span
+                  ><span class="en" lang="en">Where is the README?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl">W repozytorium. Znajdziesz tam, jak działa AI (z diagramem), konfigurację, uruchomienie w Dockerze i testy.</span
+                      ><span class="en" lang="en">In the repository. It covers how the AI works (with a diagram), configuration, running it in Docker and the tests.</span>
+                    </p>
+                    <p>
+                      <a class="repo" href="https://github.com/marwin87/compass/blob/main/README.md" target="_blank" rel="noopener noreferrer"
+                        ><span class="pl" lang="pl">Otwórz README</span
+                        ><span class="en" lang="en">Open the README</span></a
+                      >
+                    </p>
                   </div>
                 </div>
               </div>
@@ -605,11 +1037,9 @@
                     </p>
                     <p>
                       <span class="pl" lang="pl"
-                        >Jeden przeszukuje portale, drugi odrzuca wygasłe ogłoszenia, trzeci porównuje resztę
-                        z Twoim CV.</span
+                        >Scout szuka ofert, walidacja odrzuca wygasłe, Orchestrator ocenia dopasowanie do CV, a Tailor pisze krótkie podsumowanie każdej oferty.</span
                       ><span class="en" lang="en"
-                        >One searches job boards, one throws out expired postings, one compares the rest with
-                        your CV.</span
+                        >Scout searches for jobs, a validation step throws out expired postings, the Orchestrator scores the match with your CV, and the Tailor writes a short summary of each job.</span
                       >
                     </p>
                     <p>
@@ -690,7 +1120,7 @@
                       >
                     </p>
                     <p>
-                      <span class="pl" lang="pl">Próg ustawiasz sam. Wszystko poniżej odpada.</span
+                      <span class="pl" lang="pl">Próg ustawiasz po swojemu. Wszystko poniżej odpada.</span
                       ><span class="en" lang="en">You set the threshold. Everything below it is out.</span>
                     </p>
                   </div>
@@ -744,11 +1174,213 @@
                   <div class="b">
                     <p>
                       <span class="pl" lang="pl"
-                        >Zdarza się, to dalej AI. Dlatego każda ocena ma uzasadnienie i link do ogłoszenia, a
-                        CV za Ciebie nie wyśle. Ostatnie słowo masz Ty.</span
+                        >Zdarza się, to dalej AI. Dlatego każda ocena ma uzasadnienie i link do ogłoszenia, a to, czy aplikować, i tak decydujesz Ty.</span
                       ><span class="en" lang="en"
                         >It happens, it is still AI. That is why every score comes with a reason and a link to
-                        the posting, and it will not send your CV for you. You have the last word.</span
+                        the posting, and whether to apply is still your decision.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="acv">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Jak czyta moje CV?</span
+                  ><span class="en" lang="en">How does it read my CV?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl">Nie wyciąga tekstu z PDF-a na siłę, bo to kruche. Zamienia strony na obrazy, a model wizyjny czyta je i oddaje czysty tekst. Potem tekst jest dzielony na fragmenty i zapisywany jako wektory w PostgreSQL (pgvector).</span
+                      ><span class="en" lang="en">It does not pull text out of the PDF by force, because that is fragile. It turns the pages into images, and a vision model reads them and returns clean text. The text is then split into chunks and stored as vectors in PostgreSQL (pgvector).</span>
+                    </p>
+                    <p>
+                      <span class="pl" lang="pl">Działa też z plikami Word (<code>.docx</code>): tam tekst i nagłówki czyta wprost z dokumentu, bez kroku z obrazami. Starego formatu <code>.doc</code> nie obsługuje.</span
+                      ><span class="en" lang="en">It also works with Word files (<code>.docx</code>): there it reads the text and headings straight from the document, with no image step. The old <code>.doc</code> format is not supported.</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="arun">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Co muszę mieć, żeby to uruchomić?</span
+                  ><span class="en" lang="en">What do I need to run it?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl">Trzy rzeczy: klucz do OpenRouter (dostęp do modeli), działający lokalnie OrioSearch na porcie 8000 (wyszukiwanie ofert) i sekret JWT do logowania.</span
+                      ><span class="en" lang="en">Three things: an OpenRouter key (access to the models), OrioSearch running locally on port 8000 (job search) and a JWT secret for sign-in.</span>
+                    </p>
+                    <p>
+                      <span class="pl" lang="pl">Resztę załatwia <code>docker compose up</code>: stawia bazę, API i interfejs, a aplikacja jest wtedy pod <code>localhost:3000</code>. Bez Dockera potrzebujesz Pythona 3.13, Node.js 20, PostgreSQL 17 z pgvector i <code>uv</code>.</span
+                      ><span class="en" lang="en">The rest is handled by <code>docker compose up</code>: it starts the database, the API and the interface, and the app is then at <code>localhost:3000</code>. Without Docker you need Python 3.13, Node.js 20, PostgreSQL 17 with pgvector and <code>uv</code>.</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="apriv">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Dokąd trafia moje CV?</span
+                  ><span class="en" lang="en">Where does my CV go?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl">Do modeli przez OpenRouter. Strona CV w PDF-ie jest czytana modelem wizyjnym, więc trafia tam jako obraz, a przy ocenie ofert do modelu idą pasujące fragmenty CV.</span
+                      ><span class="en" lang="en">To models through OpenRouter. A PDF CV is read by a vision model, so each page goes there as an image, and when jobs are scored the matching parts of the CV are sent to the model.</span>
+                    </p>
+                    <p>
+                      <span class="pl" lang="pl">Same pliki i wektory zostają w Twojej bazie PostgreSQL, bo aplikację stawiasz u siebie.</span
+                      ><span class="en" lang="en">The files and the vectors themselves stay in your PostgreSQL database, because you run the app yourself.</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="ashots">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Pokaż mi zrzuty ekranu</span
+                  ><span class="en" lang="en">Show me the screenshots</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl">Wszystkie 5 z README. Przewijaj palcem albo strzałkami.</span
+                      ><span class="en" lang="en">All 5 from the README. Swipe or use the arrows.</span>
+                    </p>
+                  </div>
+                  <div
+                    class="b pic"
+                    data-caps='[["ekran startowy: CV i opis roli", "start screen: CV and role description"], ["znalezione oferty", "discovered jobs"], ["wyniki w motywie cyber", "results in the cyber theme"], ["wyniki w ciemnym motywie", "results in the dark theme"], ["wyniki w jasnym motywie", "results in the light theme"]]'
+                  >
+                    <div class="gal">
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. AgenticHire AI: ekran startowy: CV i opis roli"
+                        data-en="Enlarge. AgenticHire AI: start screen: CV and role description"
+                        aria-label="Powiększ. AgenticHire AI: ekran startowy: CV i opis roli"
+                      >
+                        <img src="img/agentichire-preview-start.webp" width="1280" height="853" alt="" />
+                      </button>
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. AgenticHire AI: znalezione oferty"
+                        data-en="Enlarge. AgenticHire AI: discovered jobs"
+                        aria-label="Powiększ. AgenticHire AI: znalezione oferty"
+                      >
+                        <img src="img/agentichire-preview-my-jobs.webp" width="1280" height="853" alt="" />
+                      </button>
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. AgenticHire AI: wyniki w motywie cyber"
+                        data-en="Enlarge. AgenticHire AI: results in the cyber theme"
+                        aria-label="Powiększ. AgenticHire AI: wyniki w motywie cyber"
+                      >
+                        <img src="img/agentichire-preview-results-cyber.webp" width="1280" height="853" alt="" loading="lazy" />
+                      </button>
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. AgenticHire AI: wyniki w ciemnym motywie"
+                        data-en="Enlarge. AgenticHire AI: results in the dark theme"
+                        aria-label="Powiększ. AgenticHire AI: wyniki w ciemnym motywie"
+                      >
+                        <img src="img/agentichire-preview-results-dark.webp" width="1280" height="853" alt="" loading="lazy" />
+                      </button>
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. AgenticHire AI: wyniki w jasnym motywie"
+                        data-en="Enlarge. AgenticHire AI: results in the light theme"
+                        aria-label="Powiększ. AgenticHire AI: wyniki w jasnym motywie"
+                      >
+                        <img src="img/agentichire-preview-results-light.webp" width="1280" height="853" alt="" loading="lazy" />
+                      </button>
+                    </div>
+                    <div class="gn">
+                      <span class="cap"></span><span class="ct"></span
+                      ><button
+                        type="button"
+                        class="ib gp"
+                        data-pl="Poprzedni zrzut"
+                        data-en="Previous screenshot"
+                      >
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button
+                      ><button type="button" class="ib gx" data-pl="Następny zrzut" data-en="Next screenshot">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="areadme">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Gdzie jest README?</span
+                  ><span class="en" lang="en">Where is the README?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl">W repozytorium. Znajdziesz tam stack, architekturę, strukturę projektu i uruchomienie w Dockerze.</span
+                      ><span class="en" lang="en">In the repository. It covers the stack, the architecture, the project structure and running it in Docker.</span>
+                    </p>
+                    <p>
+                      <a class="repo" href="https://github.com/marwin87/agentic-hire-ai/blob/master/README.md" target="_blank" rel="noopener noreferrer"
+                        ><span class="pl" lang="pl">Otwórz README</span
+                        ><span class="en" lang="en">Open the README</span></a
                       >
                     </p>
                   </div>
@@ -774,10 +1406,10 @@
                     <p>
                       <span class="pl" lang="pl"
                         >Pamięta o rachunkach za Ciebie. Wpisujesz rachunek raz, kolejne miesiące tworzą się
-                        same, a o terminie przypomni Ci mail albo Telegram.</span
+                        same, a jeśli włączysz przypomnienia, o terminie przypomni Ci mail albo Telegram.</span
                       ><span class="en" lang="en"
                         >It remembers your bills for you. Enter a bill once, the next months create
-                        themselves, and an email or Telegram message reminds you when it is due.</span
+                        themselves, and if you switch reminders on, an email or Telegram message reminds you when it is due.</span
                       >
                     </p>
                     <p>
@@ -859,9 +1491,9 @@
                     </p>
                     <p>
                       <span class="pl" lang="pl"
-                        >A jeśli i tak go kochasz, wyeksportujesz do niego wszystko jednym kliknięciem.</span
+                        >A jeśli i tak go kochasz, historię płatności wyeksportujesz do niego jednym kliknięciem, za miesiąc albo za cały rok.</span
                       ><span class="en" lang="en"
-                        >And if you love it anyway, you can export your payments to it.</span
+                        >And if you love it anyway, you can export your payment history to it with one click, for a month or a whole year.</span
                       >
                     </p>
                   </div>
@@ -886,18 +1518,16 @@
                   <div class="b">
                     <p>
                       <span class="pl" lang="pl"
-                        >Jasne. Potrzebujesz Dockera, dwóch plików i jednego polecenia. Do użytku prywatnego
-                        jest za darmo.</span
+                        >Jasne. Potrzebujesz Dockera, dwóch plików, własnego tajnego klucza w <code>.env</code> i jednego polecenia. Do użytku prywatnego jest za darmo, a do komercyjnego potrzebna jest moja zgoda.</span
                       ><span class="en" lang="en"
-                        >Sure. You need Docker, two files and one command. It is free for personal use.</span
+                        >Sure. You need Docker, two files, your own secret key in <code>.env</code> and one command. It is free for personal use, and commercial use needs my permission.</span
                       >
                     </p>
                     <p>
                       <span class="pl" lang="pl"
-                        >Potem dodajesz Olibilo do ekranu telefonu i działa jak zwykła aplikacja.</span
+                        >Możesz też odpalić go z przykładowymi danymi, żeby zobaczyć, jak działa. Potem dodajesz Olibilo do ekranu telefonu i działa jak zwykła aplikacja (na serwerze potrzebny jest do tego HTTPS).</span
                       ><span class="en" lang="en"
-                        >Then you add Olibilo to your phone’s home screen and it works like a regular
-                        app.</span
+                        >You can also start it with sample data to see how it works. Then you add Olibilo to your phone’s home screen and it works like a regular app (on a server that needs HTTPS).</span
                       >
                     </p>
                     <p>
@@ -937,10 +1567,262 @@
                     </p>
                     <p>
                       <span class="pl" lang="pl"
-                        >Na zewnątrz wychodzi tylko to, co sam włączysz: przypomnienia i podsumowania na maila
+                        >Na zewnątrz wychodzi tylko to, co włączysz: przypomnienia i podsumowania na maila
                         albo Telegrama.</span
                       ><span class="en" lang="en"
                         >Only what you switch on goes out: reminders and summaries by email or Telegram.</span
+                      >
+                    </p>
+                    <p>
+                      <span class="pl" lang="pl">Każde konto jest odizolowane, więc każdy z rodziny rejestruje się osobno i widzi tylko swoje rachunki.</span
+                      ><span class="en" lang="en">Each account is isolated, so every family member registers separately and sees only their own bills.</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="orem">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Jak przypomina o rachunkach?</span
+                  ><span class="en" lang="en">How does it remind me about bills?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl">Trzema drogami: mailem, Telegramem albo powiadomieniem w przeglądarce. Wszystkie są opcjonalne, a mail jest domyślnie wyłączony.</span
+                      ><span class="en" lang="en">In three ways: by email, by Telegram or with a browser notification. All of them are optional, and email is off by default.</span>
+                    </p>
+                    <p>
+                      <span class="pl" lang="pl">Mail możesz ustawić na 2 dni przed terminem, dzień przed, w dniu płatności i dzień po, o wybranej godzinie. Do maila potrzebny jest serwer SMTP, a Telegram ma własnego bota i własny harmonogram.</span
+                      ><span class="en" lang="en">You can set the email for 2 days before the due date, 1 day before, on the day and 1 day after, at a time you choose. Email needs an SMTP server, and Telegram has its own bot and its own schedule.</span>
+                    </p>
+                    <p>
+                      <span class="pl" lang="pl">Na koniec miesiąca może przyjść też podsumowanie: co zapłacone, a co pominięte.</span
+                      ><span class="en" lang="en">At the end of the month you can also get a summary: what was paid and what was missed.</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="opause">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">A jak rachunek się kończy albo robię przerwę?</span
+                  ><span class="en" lang="en">What if a bill ends or I take a break?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl">W formularzu rachunku ustawiasz ostatni miesiąc płatności, więc rachunek kończy się sam po ostatniej racie.</span
+                      ><span class="en" lang="en">In the bill form you set the last payment month, so the bill ends by itself after its last installment.</span>
+                    </p>
+                    <p>
+                      <span class="pl" lang="pl">Możesz też dodać miesiąc powrotu i zrobić przerwę, na przykład stop po listopadzie i powrót w marcu. Historia płatności zostaje nietknięta, a miesiące pomiędzy są puste.</span
+                      ><span class="en" lang="en">You can also add a return month and take a break, for example stop after November and come back in March. The payment history stays intact, and the months in between stay empty.</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="obackup">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Mogę wyeksportować dane i cofnąć pomyłkę?</span
+                  ><span class="en" lang="en">Can I export my data and undo a mistake?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl">Tak. Historię płatności pobierzesz jako Excel albo PDF (miesiąc lub cały rok), a całość jako plik kopii zapasowej, w którym wybierasz, co zapisać.</span
+                      ><span class="en" lang="en">Yes. You can download the payment history as Excel or PDF (a month or a whole year), and everything as a backup file where you choose what to include.</span>
+                    </p>
+                    <p>
+                      <span class="pl" lang="pl">Przed przywróceniem kopii widzisz porównanie z aktualnymi danymi i ostrzeżenie, jeśli kopia je zmniejszy. Serwer zapisuje też migawkę sprzed przywrócenia, więc pomyłkę da się cofnąć, domyślnie przez 7 dni.</span
+                      ><span class="en" lang="en">Before a restore you see a comparison with your current data and a warning if the backup would shrink it. The server also saves a snapshot from just before the restore, so a mistake can be undone, by default for 7 days.</span>
+                    </p>
+                    <p>
+                      <span class="pl" lang="pl">Jedna uwaga: jeśli do kopii dodasz Telegram, token bota zapisze się jawnym tekstem, więc taki plik trzymaj prywatnie.</span
+                      ><span class="en" lang="en">One note: if you include Telegram in a backup, the bot token is written in plain text, so keep that file private.</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="olang">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">W jakich językach działa?</span
+                  ><span class="en" lang="en">Which languages does it support?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl">W dziewięciu: angielskim, polskim, niemieckim, hiszpańskim, włoskim, francuskim, chińskim, niderlandzkim i portugalskim. Język zapisuje się przy koncie, a za nim idą eksport do Excela, maile i wiadomości z Telegrama.</span
+                      ><span class="en" lang="en">In nine: English, Polish, German, Spanish, Italian, French, Chinese, Dutch and Portuguese. The language is saved per account, and the Excel export, emails and Telegram messages follow it.</span>
+                    </p>
+                    <p>
+                      <span class="pl" lang="pl">Są też trzy motywy: jasny, ciemny i Vesperfall, czyli ciepły, złoto-skórzany ciemny.</span
+                      ><span class="en" lang="en">There are also three themes: light, dark and Vesperfall, a warm gold-and-leather dark one.</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="oshots">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Pokaż mi zrzuty ekranu</span
+                  ><span class="en" lang="en">Show me the screenshots</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl">Wszystkie 6 z README. Przewijaj palcem albo strzałkami.</span
+                      ><span class="en" lang="en">All 6 from the README. Swipe or use the arrows.</span>
+                    </p>
+                  </div>
+                  <div
+                    class="b pic"
+                    data-caps='[["przegląd miesiąca z wykresami", "monthly overview with charts"], ["rachunki: lista i edycja", "bills: list and editing"], ["ustawienia", "settings"], ["do zapłaty: kalendarz i płatności, jasny motyw", "to pay: calendar and payments, light theme"], ["do zapłaty, ciemny motyw", "to pay, dark theme"], ["do zapłaty, motyw Vesperfall", "to pay, the Vesperfall theme"]]'
+                  >
+                    <div class="gal">
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Olibilo: przegląd miesiąca z wykresami"
+                        data-en="Enlarge. Olibilo: monthly overview with charts"
+                        aria-label="Powiększ. Olibilo: przegląd miesiąca z wykresami"
+                      >
+                        <img src="img/olibilo-dashboard.webp" width="1208" height="812" alt="" />
+                      </button>
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Olibilo: rachunki: lista i edycja"
+                        data-en="Enlarge. Olibilo: bills: list and editing"
+                        aria-label="Powiększ. Olibilo: rachunki: lista i edycja"
+                      >
+                        <img src="img/olibilo-bills.webp" width="1208" height="812" alt="" />
+                      </button>
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Olibilo: ustawienia"
+                        data-en="Enlarge. Olibilo: settings"
+                        aria-label="Powiększ. Olibilo: ustawienia"
+                      >
+                        <img src="img/olibilo-settings.webp" width="1208" height="812" alt="" loading="lazy" />
+                      </button>
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Olibilo: do zapłaty: kalendarz i płatności, jasny motyw"
+                        data-en="Enlarge. Olibilo: to pay: calendar and payments, light theme"
+                        aria-label="Powiększ. Olibilo: do zapłaty: kalendarz i płatności, jasny motyw"
+                      >
+                        <img src="img/olibilo-payments-light.webp" width="1208" height="812" alt="" loading="lazy" />
+                      </button>
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Olibilo: do zapłaty, ciemny motyw"
+                        data-en="Enlarge. Olibilo: to pay, dark theme"
+                        aria-label="Powiększ. Olibilo: do zapłaty, ciemny motyw"
+                      >
+                        <img src="img/olibilo-payments-dark.webp" width="1208" height="812" alt="" loading="lazy" />
+                      </button>
+                      <button
+                        type="button"
+                        class="shot"
+                        data-pl="Powiększ. Olibilo: do zapłaty, motyw Vesperfall"
+                        data-en="Enlarge. Olibilo: to pay, the Vesperfall theme"
+                        aria-label="Powiększ. Olibilo: do zapłaty, motyw Vesperfall"
+                      >
+                        <img src="img/olibilo-payments-vesperfall.webp" width="1208" height="812" alt="" loading="lazy" />
+                      </button>
+                    </div>
+                    <div class="gn">
+                      <span class="cap"></span><span class="ct"></span
+                      ><button
+                        type="button"
+                        class="ib gp"
+                        data-pl="Poprzedni zrzut"
+                        data-en="Previous screenshot"
+                      >
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button
+                      ><button type="button" class="ib gx" data-pl="Następny zrzut" data-en="Next screenshot">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="turn" data-id="oreadme">
+              <div class="grp you">
+                <p class="b me2">
+                  <span class="pl" lang="pl">Gdzie jest README?</span
+                  ><span class="en" lang="en">Where is the README?</span>
+                </p>
+                <span class="av vis" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="4.2" />
+                    <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+                ></span>
+              </div>
+              <div class="grp ans">
+                <span class="av" aria-hidden="true">MW</span>
+                <div class="ms">
+                  <div class="b">
+                    <p>
+                      <span class="pl" lang="pl">W repozytorium. Znajdziesz tam, co robi aplikacja, szybki start bez klonowania, zmienne środowiskowe, instalację jako PWA i kopię zapasową.</span
+                      ><span class="en" lang="en">In the repository. It covers what the app does, a quick start without cloning, environment variables, installing as a PWA and backup.</span>
+                    </p>
+                    <p>
+                      <a class="repo" href="https://github.com/marwin87/olibilo/blob/main/README.md" target="_blank" rel="noopener noreferrer"
+                        ><span class="pl" lang="pl">Otwórz README</span
+                        ><span class="en" lang="en">Open the README</span></a
                       >
                     </p>
                   </div>
@@ -1053,8 +1935,7 @@
                   <div class="b">
                     <p>
                       <span class="pl" lang="pl"
-                        >Bo portfolio się przewija, a z czatem się rozmawia. Tu sam wybierasz, co Cię ciekawi,
-                        a resztę pomijasz.</span
+                        >Bo portfolio się przewija, a z czatem się rozmawia. Tu wybierasz to, co Cię ciekawi, a resztę pomijasz.</span
                       ><span class="en" lang="en"
                         >Because people scroll through portfolios but talk to a chat. Here you pick what
                         interests you and skip the rest.</span
@@ -1103,7 +1984,11 @@
             </button>
           </form>
           <footer>
-            <a href="https://github.com/marwin87">github.com/marwin87</a>
+            <a href="https://github.com/marwin87"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" /></svg>GitHub</a>
+            <span aria-hidden="true">|</span>
+            <a href="mailto:mariusz.winiarz@gmail.com?subject=Wiadomo%C5%9B%C4%87%20ze%20strony"
+              ><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg><span class="pl" lang="pl">Kontakt</span><span class="en" lang="en">Contact</span></a
+            >
           </footer>
         </div>
       </div>
@@ -1174,6 +2059,24 @@
       ><button type="button" data-q="cmore">
         <span class="pl" lang="pl">Co jeszcze potrafi?</span
         ><span class="en" lang="en">What else can it do?</span></button
+      ><button type="button" data-q="crun">
+        <span class="pl" lang="pl">Mogę to uruchomić u siebie?</span
+        ><span class="en" lang="en">Can I run it myself?</span></button
+      ><button type="button" data-q="cmodel">
+        <span class="pl" lang="pl">Jakiego modelu używa?</span
+        ><span class="en" lang="en">Which model does it use?</span></button
+      ><button type="button" data-q="ctests">
+        <span class="pl" lang="pl">Jak go testujesz?</span
+        ><span class="en" lang="en">How do you test it?</span></button
+      ><button type="button" data-q="cstatus">
+        <span class="pl" lang="pl">Na jakim etapie jest projekt?</span
+        ><span class="en" lang="en">How far along is it?</span></button
+      ><button type="button" data-q="cshots">
+        <span class="pl" lang="pl">Pokaż zrzuty ekranu</span
+        ><span class="en" lang="en">Show screenshots</span></button
+      ><button type="button" data-q="creadme">
+        <span class="pl" lang="pl">Gdzie jest README?</span
+        ><span class="en" lang="en">Where is the README?</span></button
       ><button type="button" data-q="agent">
         <span class="pl" lang="pl">Co robi AgenticHire?</span
         ><span class="en" lang="en">What does AgenticHire do?</span></button
@@ -1186,6 +2089,21 @@
       ><button type="button" data-q="aerr">
         <span class="pl" lang="pl">A jak się pomyli?</span
         ><span class="en" lang="en">What if it gets it wrong?</span></button
+      ><button type="button" data-q="acv">
+        <span class="pl" lang="pl">Jak czyta moje CV?</span
+        ><span class="en" lang="en">How does it read my CV?</span></button
+      ><button type="button" data-q="arun">
+        <span class="pl" lang="pl">Co muszę mieć, żeby to uruchomić?</span
+        ><span class="en" lang="en">What do I need to run it?</span></button
+      ><button type="button" data-q="apriv">
+        <span class="pl" lang="pl">Dokąd trafia moje CV?</span
+        ><span class="en" lang="en">Where does my CV go?</span></button
+      ><button type="button" data-q="ashots">
+        <span class="pl" lang="pl">Pokaż zrzuty ekranu</span
+        ><span class="en" lang="en">Show screenshots</span></button
+      ><button type="button" data-q="areadme">
+        <span class="pl" lang="pl">Gdzie jest README?</span
+        ><span class="en" lang="en">Where is the README?</span></button
       ><button type="button" data-q="olibilo">
         <span class="pl" lang="pl">Co robi Olibilo?</span
         ><span class="en" lang="en">What does Olibilo do?</span></button
@@ -1198,6 +2116,24 @@
       ><button type="button" data-q="oprivacy">
         <span class="pl" lang="pl">Kto widzi moje wydatki?</span
         ><span class="en" lang="en">Who can see my spending?</span></button
+      ><button type="button" data-q="orem">
+        <span class="pl" lang="pl">Jak przypomina o rachunkach?</span
+        ><span class="en" lang="en">How does it remind me about bills?</span></button
+      ><button type="button" data-q="opause">
+        <span class="pl" lang="pl">A jak rachunek się kończy albo robię przerwę?</span
+        ><span class="en" lang="en">What if a bill ends or I take a break?</span></button
+      ><button type="button" data-q="obackup">
+        <span class="pl" lang="pl">Mogę wyeksportować dane i cofnąć pomyłkę?</span
+        ><span class="en" lang="en">Can I export my data and undo a mistake?</span></button
+      ><button type="button" data-q="olang">
+        <span class="pl" lang="pl">W jakich językach działa?</span
+        ><span class="en" lang="en">Which languages does it support?</span></button
+      ><button type="button" data-q="oshots">
+        <span class="pl" lang="pl">Pokaż zrzuty ekranu</span
+        ><span class="en" lang="en">Show screenshots</span></button
+      ><button type="button" data-q="oreadme">
+        <span class="pl" lang="pl">Gdzie jest README?</span
+        ><span class="en" lang="en">Where is the README?</span></button
       ><button type="button" data-q="mail">
         <span class="pl" lang="pl">Mam dla Ciebie temat</span
         ><span class="en" lang="en">I have something for you</span></button
