@@ -157,8 +157,8 @@
       keywords: "zrzuty zrzut ekranu ekrany screenshot screenshots galeria gallery obrazki zdjecia zdjęcia obrazy images pictures wyglada wygląda agentichire agentic",
       answer: [
         [
-          "Oto wszystkie 5 z README. Na ekranie dotykowym przesuwaj palcem, a na komputerze klikaj strzałki.",
-          "Here are all 5 from the README. Swipe on a touch screen, or click the arrows on a computer.",
+          "Na ekranie dotykowym przesuwaj palcem, a na komputerze klikaj strzałki.",
+          "Swipe on a touch screen, or click the arrows on a computer.",
         ],
       ],
       screenshots: [
@@ -179,8 +179,8 @@
       keywords: "readme dokumentacja documentation docs instrukcja agentichire agentic",
       answer: [
         [
-          "Jest w repozytorium. Opisuje użyte technologie, architekturę, strukturę projektu i uruchomienie w Dockerze.",
-          "It is in the repository. It covers the tech stack, the architecture, the project structure and running it in Docker.",
+          "Jasne. Zajrzyj, jeśli chcesz wiedzieć, jak to jest zbudowane albo jak to uruchomić w Dockerze.",
+          "Sure. Have a look if you want to know how it is built or how to run it in Docker.",
         ],
         {
           link: [

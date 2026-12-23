@@ -180,8 +180,8 @@
       keywords: "zrzuty zrzut ekranu ekrany screenshot screenshots galeria gallery obrazki zdjecia zdjęcia obrazy images pictures wyglada wygląda olibilo",
       answer: [
         [
-          "Oto wszystkie 6 z README. Na ekranie dotykowym przesuwaj palcem, a na komputerze klikaj strzałki.",
-          "Here are all 6 from the README. Swipe on a touch screen, or click the arrows on a computer.",
+          "Na ekranie dotykowym przesuwaj palcem, a na komputerze klikaj strzałki.",
+          "Swipe on a touch screen, or click the arrows on a computer.",
         ],
       ],
       screenshots: [
@@ -211,8 +211,8 @@
       keywords: "readme dokumentacja documentation docs instrukcja olibilo",
       answer: [
         [
-          "Jest w repozytorium. Opisuje, co robi aplikacja, jak szybko ją uruchomić bez klonowania repo, zmienne środowiskowe, instalację jako PWA i kopię zapasową.",
-          "It is in the repository. It covers what the app does, a quick start without cloning the repo, environment variables, installing as a PWA and backup.",
+          "Jasne. Zajrzyj, jeśli chcesz wiedzieć, co potrafi aplikacja albo jak ją szybko uruchomić u siebie.",
+          "Sure. Have a look if you want to know what the app can do or how to get it running quickly on your own machine.",
         ],
         {
           link: [

@@ -8,8 +8,8 @@
       keywords: "projekt aplikacja stworzyl zrobil portfolio project app made created",
       answer: [
         [
-          "Trzy projekty, każdy rozwiązuje inny problem. Który Cię ciekawi?",
-          "Three projects, each solving a different problem. Which one interests you?",
+          "Kilka projektów, każdy rozwiązuje inny problem. Który Cię ciekawi?",
+          "A few projects, each solving a different problem. Which one interests you?",
         ],
         { projectCards: true },
       ],
@@ -20,7 +20,7 @@
       keywords: "ty kim czlowiek developer programista inzynier engineer mariusz doswiadczenie experience",
       answer: [
         [
-          "Nazywam się Mariusz. Przez ponad 10 lat tworzyłem duże systemy, głównie w Javie. Teraz buduję aplikacje z AI w Pythonie i mocno mnie to wciągnęło.",
+          "Mam na imię Mariusz. Przez ponad 10 lat tworzyłem duże systemy, głównie w Javie. Teraz buduję aplikacje z AI w Pythonie i mocno mnie to wciągnęło.",
           "I am Mariusz. I spent over 10 years building large systems, mostly in Java. Now I build AI applications in Python, and I am hooked.",
         ],
       ],
@@ -65,26 +65,22 @@
     {
       id: "career",
       text: ["Gdzie pracowałeś?", "Where have you worked?"],
-      keywords: "praca kariera firmy doswiadczenie wyksztalcenie studia career companies experience education unic vincit bosch orange sap",
+      keywords: "praca kariera firmy doswiadczenie career companies experience unic vincit bosch orange sap",
       answer: [
         [
           "Między innymi w Unic, Vincit, Boschu, Orange i SAP. Moje dwa języki to Java i Python: w Javie budowałem duże systemy, a w Pythonie buduję dziś aplikacje z AI.",
           "At Unic, Vincit, Bosch, Orange and SAP, among others. My two languages are Java and Python: I built large systems in Java, and today I build AI applications in Python.",
         ],
-        [
-          "Jestem magistrem inżynierem informatyki.",
-          "I hold a master’s degree in computer science.",
-        ],
       ],
     },
     {
       id: "certificates",
-      text: ["Masz jakieś certyfikaty?", "Do you have any certificates?"],
-      keywords: "certyfikat certyfikaty kursy szkolenia certificate certificates courses training 10xdevs devs coursera google sap",
+      text: ["Studia i certyfikaty?", "Degree and certificates?"],
+      keywords: "certyfikat certyfikaty kursy szkolenia certificate certificates courses training 10xdevs devs coursera google sap wyksztalcenie studia education magister",
       answer: [
         [
-          "Mam. Każdy link prowadzi do potwierdzenia:",
-          "I do. Each link leads to the proof:",
+          "Jestem magistrem inżynierem informatyki. Posiadam też kilka certyfikatów. Każdy link prowadzi do potwierdzenia:",
+          "I hold a master’s degree in computer science. I also have a few certificates. Each link leads to the proof:",
         ],
         {
           link: [
@@ -147,7 +143,7 @@
       keywords: "linkedin profil profile siec network",
       answer: [
         [
-          "Jestem, zapraszam:",
+          "Jestem. Zapraszam:",
           "I am, come say hi:",
         ],
         {
@@ -177,8 +173,8 @@
       keywords: "testy testowanie jakosc quality tdd e2e playwright",
       answer: [
         [
-          "Tak. W każdym z trzech projektów testy muszą pokrywać co najmniej 80% kodu backendu, inaczej nie przechodzą.",
-          "Yes. In all three projects the tests must cover at least 80% of the backend code, or they fail.",
+          "Tak. Kod sprawdzają testy, od jednostkowych po e2e w przeglądarce (Playwright), typów w Pythonie pilnuje <code>mypy</code>, a CI mierzy pokrycie testami.",
+          "Yes. Tests cover the code, from unit tests to e2e in the browser (Playwright), <code>mypy</code> checks the Python types, and CI measures test coverage.",
         ],
       ],
     },
@@ -211,8 +207,8 @@
       keywords: "praca etat zatrudnienie hire hiring freelance rekrutacja job available dostepny",
       answer: [
         [
-          "Powiedzmy, że dobry projekt z AI trudno mi zignorować. Napisz, co budujecie:",
-          "Let’s say a good AI project is hard for me to ignore. Tell me what you are building:",
+          "Dobry projekt z AI trudno mi zignorować. Napisz, co budujecie:",
+          "A good AI project is hard for me to ignore. Tell me what you are building:",
         ],
         { email: true },
       ],
@@ -223,8 +219,8 @@
       keywords: "bot czlowiek human real prawdziwy",
       answer: [
         [
-          "Nie. Po kliknięciu pytania dostajesz gotową odpowiedź, więc nie ma mowy o halucynacjach. A na Twoje własne pytanie odpiszę mailem.",
-          "No. You click a question and get a ready-made answer, so no hallucinations. If you type your own, I will reply by email.",
+          "Nie jestem. Po kliknięciu pytania dostajesz gotową odpowiedź, więc nie ma mowy o halucynacjach. A na Twoje własne pytanie odpiszę mailem.",
+          "No, I am not. You click a question and get a ready-made answer, so no hallucinations. If you type your own, I will reply by email.",
         ],
       ],
     },

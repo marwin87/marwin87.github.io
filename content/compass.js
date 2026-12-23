@@ -179,8 +179,8 @@
           "Yes. One Docker command (<code>docker compose up --build</code>) and it runs on your machine. You can also run it locally with <code>uv</code>.",
         ],
         [
-          "Możesz wczytać 54 przykładowe notatki i od razu jest co przeglądać. Aplikacja nie uruchomi się bez hasła i klucza sesji, więc nie zostanie bez zabezpieczenia.",
-          "There are 54 sample notes to load, so you have something to browse right away. The app will not start without a password and a session key, so it never runs unprotected.",
+          "Możesz wczytać przykładowe notatki i od razu jest co przeglądać. Aplikacja nie uruchomi się bez hasła i klucza sesji, więc nie zostanie bez zabezpieczenia.",
+          "You can load sample notes, so you have something to browse right away. The app will not start without a password and a session key, so it never runs unprotected.",
         ],
       ],
     },
@@ -226,7 +226,7 @@
       keywords: "etap status stan development rozwoj rozwój roadmap plan gotowy ready",
       answer: [
         [
-          "Działają już: czat ze źródłami, tryb nauki, import plików, kosz i eksport danych. Plan dalszych prac jest w repozytorium.",
+          "Działa już czat ze źródłami, tryb nauki, import plików, kosz i eksport danych. Plan dalszych prac jest w repozytorium.",
           "Already working: chat with sources, study mode, file import, the Trash and data export. The plan for what comes next is in the repository.",
         ],
       ],
@@ -237,8 +237,8 @@
       keywords: "zrzuty zrzut ekranu ekrany screenshot screenshots galeria gallery obrazki zdjecia zdjęcia obrazy images pictures wyglada wygląda compass",
       answer: [
         [
-          "Oto wszystkie 17 z README. Na ekranie dotykowym przesuwaj palcem, a na komputerze klikaj strzałki.",
-          "Here are all 17 from the README. Swipe on a touch screen, or click the arrows on a computer.",
+          "Na ekranie dotykowym przesuwaj palcem, a na komputerze klikaj strzałki.",
+          "Swipe on a touch screen, or click the arrows on a computer.",
         ],
       ],
       screenshots: [
@@ -299,8 +299,8 @@
       keywords: "readme dokumentacja documentation docs instrukcja compass",
       answer: [
         [
-          "Jest w repozytorium. Opisuje, jak działa AI (z diagramem), konfigurację, uruchomienie w Dockerze i testy.",
-          "It is in the repository. It covers how the AI works (with a diagram), configuration, running it in Docker and the tests.",
+          "Jasne. Zajrzyj, jeśli chcesz wiedzieć, jak działa w nim AI albo jak go uruchomić w Dockerze.",
+          "Sure. Have a look if you want to know how the AI works in it or how to run it in Docker.",
         ],
         {
           link: [
