@@ -239,6 +239,10 @@ header .avatar:not(.visitor-avatar) {
   padding: 0;
   cursor: pointer;
 }
+/* No accent gradient under the photo: it showed as a thin blue line around the edge. */
+.avatar.author-photo-button {
+  background: none;
+}
 #author-card {
   position: fixed;
   inset: auto;
