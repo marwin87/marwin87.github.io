@@ -334,7 +334,7 @@ document.addEventListener("click", (event) => {
 });
 
 const stopWords = new Set(
-  "co to do na z i a o u czy jak po za ma je sie nie ale bo ze od przez dla jest kto czemu the and for you are with what how does can why who have use this that from about your is it of in on at be my me or so if as by an we".split(
+  "co to do na z i a o u czy jak po za ma je sie nie ale bo ze od przez dla jest kto czemu the and for you are with what how does can why who have use this that from about your is it of in on at be my me or so if as by an we mi masz swoje jakie".split(
     " ",
   ),
 );
@@ -399,6 +399,19 @@ queryOne("form").addEventListener("submit", (event) => {
   matchResult.directMatchId
     ? showQuestion(matchResult.directMatchId, typedText)
     : showQuestion("no-match", typedText, matchResult.suggestedQuestionIds);
+});
+
+// Clicking any of the author's avatars opens a card with a larger photo next to it.
+const authorCard = queryOne("#author-card");
+document.addEventListener("click", (event) => {
+  const photoButton = event.target.closest(".author-photo-button");
+  if (!photoButton) return;
+  authorCard.showPopover();
+  const buttonBox = photoButton.getBoundingClientRect(),
+    gap = 8,
+    fitsBelow = buttonBox.bottom + gap + authorCard.offsetHeight <= window.innerHeight;
+  authorCard.style.top = Math.max(gap, fitsBelow ? buttonBox.bottom + gap : buttonBox.top - gap - authorCard.offsetHeight) + "px";
+  authorCard.style.left = Math.min(buttonBox.left, window.innerWidth - authorCard.offsetWidth - gap) + "px";
 });
 
 // Full-size screenshot dialog, animated from the thumbnail with a view transition where supported.

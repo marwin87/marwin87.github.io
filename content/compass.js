@@ -4,8 +4,8 @@
     name: "Compass",
     tagline: ["odpowiada z Twoich notatek", "answers from your notes"],
     fact: [
-      "Osobista baza wiedzy z AI, która trzyma wszystkie Twoje notatki w jednym miejscu",
-      "An AI-powered personal knowledge base that keeps all your notes in one place",
+      "Wszystkie Twoje notatki w jednym miejscu, z AI, które z nich odpowiada",
+      "All your notes in one place, with AI that answers from them",
     ],
     tags: ["Python", "FastAPI", "SQLite"],
     card: {
@@ -26,7 +26,7 @@
       keywords: "notatki notatnik notes",
       answer: [
         [
-          "Pytasz go normalnie, jak człowieka, a on odpowiada z Twoich notatek i pokazuje, z której to wziął.",
+          "Pytasz zwyczajnie, tak jak drugą osobę, a Compass odpowiada na podstawie Twoich notatek i pokazuje, z której skorzystał.",
           "Ask it the way you would ask a person. It answers from your notes and shows you which one it used.",
         ],
         {
@@ -51,15 +51,15 @@
       keywords: "halucynacje zmysla klamie hallucination accuracy zrodla sources",
       answer: [
         [
-          "Nie wierz mu na słowo. Ja też nie wierzę.",
-          "Do not take its word for it. I don’t.",
+          "Nie musisz wierzyć mu na słowo, łatwo to sprawdzić.",
+          "You do not have to take its word for it, it is easy to check.",
         ],
         [
-          "Odpowiada tylko z Twoich notatek, a gdy w nich nie ma odpowiedzi, mówi to zamiast zgadywać.",
+          "Odpowiada tylko na podstawie Twoich notatek, a gdy nie ma w nich odpowiedzi, mówi o tym, zamiast zgadywać.",
           "It answers only from your notes, and when the answer is not there, it says so instead of guessing.",
         ],
         [
-          "Przy odpowiedzi jest numer notatki, więc klikasz i sprawdzasz. Jeśli model powoła się na źródło, którego nie ma, serwer usuwa taki cytat.",
+          "Przy odpowiedzi jest numer notatki, więc wystarczy kliknąć i sprawdzić. Jeśli model powoła się na źródło, którego nie ma, serwer usuwa taki odnośnik.",
           "There is a note number next to the answer, so you can click and check. If the model cites a source that does not exist, the server removes that citation.",
         ],
       ],
@@ -78,32 +78,32 @@
     {
       id: "compass-how-it-works",
       text: [
-        "Jak działa pod spodem?",
+        "Jak to działa od środka?",
         "How does it work under the hood?",
       ],
       keywords: "architektura dziala rag embeddingi architecture",
       answer: [
         [
-          "Tnie notatki na kawałki i szuka na dwa sposoby: po znaczeniu i po słowach. Potem łączy obie listy i daje modelowi tylko najlepsze fragmenty.",
-          "It cuts notes into chunks and searches in two ways: by meaning and by words. Then it merges both lists and gives the model only the best excerpts.",
+          "Dzieli notatki na fragmenty i przeszukuje je na dwa sposoby: po znaczeniu i po słowach. Potem łączy wyniki i przekazuje modelowi tylko najlepsze fragmenty.",
+          "It splits notes into chunks and searches them in two ways: by meaning and by words. Then it merges the results and gives the model only the best excerpts.",
         ],
         [
-          "Bez osobnej bazy wektorowej i bez frameworka do RAG. Zwykły Python i SQLite.",
-          "No separate vector database and no RAG framework. Plain Python and SQLite.",
+          "Nie ma tu osobnej bazy wektorowej ani frameworka do RAG, wystarczą Python i SQLite.",
+          "There is no separate vector database or RAG framework, just Python and SQLite.",
         ],
       ],
     },
     {
       id: "compass-no-vector-database",
-      text: ["Czemu bez bazy wektorowej?", "Why no vector database?"],
+      text: ["Dlaczego bez bazy wektorowej?", "Why no vector database?"],
       keywords: "wektor wektorowa baza sqlite embeddings vector",
       answer: [
         [
-          "Bo tu nie jest potrzebna. Zwykłe porównanie pytania ze wszystkimi kawałkami wystarcza do około 50 000 kawałków, a to masa notatek jak na jedną osobę.",
-          "Because it is not needed here. Simply comparing the question with every chunk is fine up to about 50,000 chunks, and that is a lot of notes for one person.",
+          "Przy tej skali nie jest potrzebna. Porównanie pytania z każdym fragmentem wystarcza do około 50 000 fragmentów, a to mnóstwo notatek jak na jedną osobę.",
+          "It is not needed at this scale. Simply comparing the question with every chunk is fine up to about 50,000 chunks, and that is a lot of notes for one person.",
         ],
         [
-          "Wektory leżą w SQLite, obok notatek. Mniej klocków, mniej rzeczy do zepsucia.",
+          "Wektory są w SQLite, obok notatek. Im mniej elementów, tym mniej może się zepsuć.",
           "The vectors sit in SQLite, next to the notes. Fewer parts, fewer things to break.",
         ],
       ],
@@ -118,11 +118,11 @@
           "Only you. Compass is built for one person, and access to the notes needs a login.",
         ],
         [
-          "Stawiasz go u siebie. Z lokalnym modelem treść notatek nie wychodzi z Twojego komputera.",
+          "Uruchamiasz go u siebie. Z lokalnym modelem treść notatek nie opuszcza Twojego komputera.",
           "You host it yourself. With a local model, your note content never leaves your computer.",
         ],
         [
-          "Z modelem w chmurze pasujące fragmenty trafiają do dostawcy. Compass mówi o tym wprost w ustawieniach.",
+          "Z modelem w chmurze pasujące fragmenty trafiają do jego dostawcy. Compass mówi o tym wprost w ustawieniach.",
           "With a cloud model, the matching excerpts go to the provider. Compass says so plainly in its settings.",
         ],
       ],
@@ -140,7 +140,7 @@
       keywords: "funkcje features nauka study",
       answer: [
         [
-          "Przepyta Cię z Twoich własnych notatek. Zamieni PDF, Worda albo zdjęcie w notatki. Streści i przetłumaczy.",
+          "Potrafi przepytać Cię z Twoich notatek, zamienić PDF, plik Worda albo zdjęcie w notatki, a także je streścić i przetłumaczyć.",
           "It quizzes you on your own notes. It turns a PDF, a Word file or a photo into notes. It summarizes and translates.",
         ],
         [
@@ -179,7 +179,7 @@
           "Yes. One Docker command (<code>docker compose up --build</code>) and it runs on your machine. You can also run it locally with <code>uv</code>.",
         ],
         [
-          "Są 54 przykładowe notatki do wczytania, więc od razu masz co przeglądać. Aplikacja nie wystartuje bez hasła i klucza sesji, więc nie stoi otwarta.",
+          "Możesz wczytać 54 przykładowe notatki i od razu jest co przeglądać. Aplikacja nie uruchomi się bez hasła i klucza sesji, więc nie zostanie bez zabezpieczenia.",
           "There are 54 sample notes to load, so you have something to browse right away. The app will not start without a password and a session key, so it never runs unprotected.",
         ],
       ],
@@ -190,11 +190,11 @@
       keywords: "model modele llm openrouter ollama lm studio klucz key api lokalny local embedding",
       answer: [
         [
-          "Dowolnego, który mówi językiem API OpenAI: przez OpenRouter albo z własnego serwera, jak Ollama czy LM Studio. Osobno wybierasz model do tekstu, do szukania po znaczeniu i do obrazów.",
-          "Any model that speaks the OpenAI API: through OpenRouter or from your own server, like Ollama or LM Studio. You pick one model for text, one for search by meaning and one for images.",
+          "Dowolnego zgodnego z API OpenAI: przez OpenRouter albo z własnego serwera, np. Ollama czy LM Studio. Osobno wybierasz model do tekstu, do wyszukiwania po znaczeniu i do obrazów.",
+          "Any model compatible with the OpenAI API: through OpenRouter or from your own server, like Ollama or LM Studio. You pick one model for text, one for search by meaning and one for images.",
         ],
         [
-          "Klucz API jest tylko w środowisku serwera. Nie ma go w ustawieniach ani w odpowiedziach API.",
+          "Klucz API jest przechowywany tylko na serwerze. Nie widać go w ustawieniach ani w odpowiedziach API.",
           "The API key lives only in the server’s environment. It is not in the settings or in any API response.",
         ],
       ],
@@ -208,11 +208,11 @@
       keywords: "testy testowanie test tests coverage pokrycie ruff mypy playwright ci",
       answer: [
         [
-          "Testy mają próg 80% pokrycia kodu: poniżej niego CI nie przechodzi. Do tego <code>ruff</code> pilnuje stylu, a <code>mypy</code> typów.",
-          "The tests have an 80% coverage threshold: below it, CI fails. On top of that, <code>ruff</code> checks the style and <code>mypy</code> the types.",
+          "Testy muszą pokrywać co najmniej 80% kodu, inaczej CI nie przechodzi. Do tego <code>ruff</code> pilnuje stylu, a <code>mypy</code> typów.",
+          "Tests must cover at least 80% of the code, or CI fails. On top of that, <code>ruff</code> checks the style and <code>mypy</code> the types.",
         ],
         [
-          "Główne ścieżki sprawdzają też testy w przeglądarce (Playwright). Uruchamiam je lokalnie, nie w CI.",
+          "Najważniejsze funkcje sprawdzam też testami w przeglądarce (Playwright). Uruchamiam je lokalnie, nie w CI.",
           "The main flows also have browser tests (Playwright). I run them locally, not in CI.",
         ],
       ],
@@ -226,7 +226,7 @@
       keywords: "etap status stan development rozwoj rozwój roadmap plan gotowy ready",
       answer: [
         [
-          "Działa już czat ze źródłami, tryb nauki, import plików, kosz i eksport danych. Plan dalszych prac jest w repozytorium.",
+          "Działają już: czat ze źródłami, tryb nauki, import plików, kosz i eksport danych. Plan dalszych prac jest w repozytorium.",
           "Already working: chat with sources, study mode, file import, the Trash and data export. The plan for what comes next is in the repository.",
         ],
       ],
@@ -237,8 +237,8 @@
       keywords: "zrzuty zrzut ekranu ekrany screenshot screenshots galeria gallery obrazki zdjecia zdjęcia obrazy images pictures wyglada wygląda compass",
       answer: [
         [
-          "Wszystkie 17 z README. Przewijaj palcem, jeśli oglądasz na ekranie dotykowym, albo strzałkami.",
-          "All 17 from the README. Swipe if you are on a touch screen, or use the arrows.",
+          "Oto wszystkie 17 z README. Na ekranie dotykowym przesuwaj palcem, a na komputerze klikaj strzałki.",
+          "Here are all 17 from the README. Swipe on a touch screen, or click the arrows on a computer.",
         ],
       ],
       screenshots: [
@@ -299,8 +299,8 @@
       keywords: "readme dokumentacja documentation docs instrukcja compass",
       answer: [
         [
-          "W repozytorium. Znajdziesz tam, jak działa AI (z diagramem), konfigurację, uruchomienie w Dockerze i testy.",
-          "In the repository. It covers how the AI works (with a diagram), configuration, running it in Docker and the tests.",
+          "Jest w repozytorium. Opisuje, jak działa AI (z diagramem), konfigurację, uruchomienie w Dockerze i testy.",
+          "It is in the repository. It covers how the AI works (with a diagram), configuration, running it in Docker and the tests.",
         ],
         {
           link: [

@@ -224,6 +224,76 @@ header .avatar:not(.visitor-avatar) {
     0 0 0 2px var(--dock-background),
     0 0 0 4px color-mix(in srgb, var(--accent-color) 50%, transparent);
 }
+.avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+.author-photo-button {
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+#author-card {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: 260px;
+  padding: 20px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--page-background);
+  color: inherit;
+  text-align: center;
+  box-shadow: 0 16px 48px rgb(0 0 0 / 0.35);
+}
+#author-card img {
+  display: block;
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #author-card:popover-open {
+    animation: author-card-grow 0.25s ease-out;
+  }
+  /* The photo pops up, then its ring pulses. */
+  #author-card:popover-open img {
+    animation:
+      author-photo-pop 0.5s cubic-bezier(0.3, 1.8, 0.5, 1) both,
+      author-photo-pulse 1.6s 0.5s ease-out;
+  }
+  /* One pulse after the page loads, to show the header photo can be clicked. */
+  header .author-photo-button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: author-photo-pulse 1.6s 1s ease-out;
+  }
+}
+@keyframes author-photo-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+@keyframes author-photo-pulse {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-color) 60%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 18px transparent;
+  }
+}
+@keyframes author-card-grow {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
 .visitor-avatar svg {
   width: 100%;
   fill: #fff;

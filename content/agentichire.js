@@ -4,8 +4,8 @@
     name: "AgenticHire AI",
     tagline: ["agenci od ofert pracy", "agents that hunt for jobs"],
     fact: [
-      "Agenci szukają ofert i oceniają dopasowanie do CV w skali <b class=\"no-wrap\">0–100%</b>, a walidacja odrzuca wygasłe",
-      "Agents search for jobs and score the match to your CV from <b class=\"no-wrap\">0–100%</b>, while a validation step drops expired ones",
+      "Agenci szukają ofert i w skali <b class=\"no-wrap\">0–100%</b> oceniają, jak pasują do CV. Wygasłe odpadają",
+      "Agents search for jobs and score from <b class=\"no-wrap\">0–100%</b> how well they match your CV. Expired ones are dropped",
     ],
     tags: ["LangGraph", "FastAPI", "PostgreSQL"],
     card: {
@@ -27,12 +27,12 @@
       keywords: "agent agenci oferty praca job jobs scout",
       answer: [
         [
-          "To cały zespół agentów, który szuka ofert pracy.",
-          "It is a whole team of agents that hunts for jobs.",
+          "To zespół agentów AI, który szuka ofert pracy i sprawdza, czy pasują do Twojego CV.",
+          "It is a team of AI agents that looks for jobs and checks whether they match your CV.",
         ],
         [
-          "Scout szuka ofert, walidacja odrzuca wygasłe, Orchestrator ocenia dopasowanie do CV, a Tailor pisze krótkie podsumowanie każdej oferty.",
-          "Scout searches for jobs, a validation step throws out expired postings, the Orchestrator scores the match with your CV, and the Tailor writes a short summary of each job.",
+          "Każdy ma swoje zadanie: Scout szuka ofert, walidacja odrzuca wygasłe, Orchestrator ocenia dopasowanie, a Tailor krótko streszcza każdą ofertę.",
+          "Each has its own job: Scout searches, a validation step drops expired postings, the Orchestrator scores the match, and the Tailor sums up each job.",
         ],
         {
           link: [
@@ -72,34 +72,34 @@
       keywords: "oferta dopasowanie cv match",
       answer: [
         [
-          "Czyta Twoje CV, wyciąga z niego fragmenty ważne dla danej oferty i wystawia ocenę od 0 do 100% z uzasadnieniem.",
-          "It reads your CV, picks the parts that matter for a given job and gives a score from 0 to 100% with a reason.",
+          "Czyta Twoje CV, wybiera to, co ważne przy danej ofercie, i wystawia ocenę od 0 do 100% z uzasadnieniem.",
+          "It reads your CV, picks what matters for a given job and gives a score from 0 to 100% with a reason.",
         ],
         [
-          "Próg ustawiasz po swojemu. Wszystko poniżej odpada.",
-          "You set the threshold. Everything below it is out.",
+          "Minimalną ocenę ustawiasz po swojemu, a słabsze oferty odpadają.",
+          "You set the minimum score, and weaker jobs are dropped.",
         ],
       ],
     },
     {
       id: "agentichire-no-results",
-      text: ["A jak nic nie znajdzie?", "What if it finds nothing?"],
+      text: ["A co, jeśli nic nie znajdzie?", "What if it finds nothing?"],
       keywords: "nic petla",
       answer: [
         [
-          "Szuka dalej i pomija oferty, które już widział. Po kilku próbach kończy, żeby nie krążyć w kółko i nie palić Twoich pieniędzy na model.",
-          "It keeps looking and skips the jobs it has already seen. After a few attempts it stops, so it does not run in circles and burn your money on the model.",
+          "Szuka dalej i pomija oferty, które już sprawdził. Po kilku próbach kończy, żeby nie kręcić się w kółko i nie zwiększać kosztów korzystania z modelu.",
+          "It keeps looking and skips the jobs it has already checked. After a few attempts it stops, so it does not go in circles and run up model costs.",
         ],
       ],
     },
     {
       id: "agentichire-mistakes",
-      text: ["A jak się pomyli?", "What if it gets it wrong?"],
+      text: ["A co, jeśli się pomyli?", "What if it gets it wrong?"],
       keywords: "blad mylic pomyli error wrong",
       answer: [
         [
-          "Zdarza się, to dalej AI. Dlatego każda ocena ma uzasadnienie i link do ogłoszenia, a to, czy aplikować, i tak decydujesz Ty.",
-          "It happens, it is still AI. That is why every score comes with a reason and a link to the posting, and whether to apply is still your decision.",
+          "Może się zdarzyć, to w końcu AI. Dlatego każda ocena ma uzasadnienie i link do ogłoszenia, a decyzja o aplikowaniu należy do Ciebie.",
+          "It can happen, it is AI after all. That is why every score comes with a reason and a link to the posting, and you decide whether to apply.",
         ],
       ],
     },
@@ -109,12 +109,12 @@
       keywords: "cv resume zyciorys życiorys pdf docx word plik czyta czytanie wizja vision ocr wektory pgvector",
       answer: [
         [
-          "Nie wyciąga tekstu z PDF-a na siłę, bo to kruche. Zamienia strony na obrazy, a model wizyjny czyta je i oddaje czysty tekst. Potem tekst jest dzielony na fragmenty i zapisywany jako wektory w PostgreSQL (pgvector).",
-          "It does not pull text out of the PDF by force, because that is fragile. It turns the pages into images, and a vision model reads them and returns clean text. The text is then split into chunks and stored as vectors in PostgreSQL (pgvector).",
+          "Zwykłe wyciąganie tekstu z PDF-a łatwo zawodzi, dlatego strony są zamieniane na obrazy, a model AI odczytuje z nich tekst. Potem tekst jest dzielony na fragmenty i zapisywany jako wektory w PostgreSQL (pgvector).",
+          "Plain text extraction from a PDF breaks easily, so the pages are turned into images and an AI model reads the text from them. The text is then split into chunks and stored as vectors in PostgreSQL (pgvector).",
         ],
         [
-          "Działa też z plikami Word (<code>.docx</code>): tam tekst i nagłówki czyta wprost z dokumentu, bez kroku z obrazami. Starego formatu <code>.doc</code> nie obsługuje.",
-          "It also works with Word files (<code>.docx</code>): there it reads the text and headings straight from the document, with no image step. The old <code>.doc</code> format is not supported.",
+          "Czyta też pliki Word (<code>.docx</code>), prosto z dokumentu, bez zamiany na obrazy. Starszego formatu <code>.doc</code> nie obsługuje.",
+          "It reads Word files (<code>.docx</code>) too, straight from the document, without turning them into images. The older <code>.doc</code> format is not supported.",
         ],
       ],
     },
@@ -127,11 +127,11 @@
       keywords: "uruchomic uruchomić instalacja zainstalowac docker wymagania openrouter oriosearch klucz jwt install run requirements",
       answer: [
         [
-          "Trzy rzeczy: klucz do OpenRouter (dostęp do modeli), działający lokalnie OrioSearch na porcie 8000 (wyszukiwanie ofert) i sekret JWT do logowania.",
-          "Three things: an OpenRouter key (access to the models), OrioSearch running locally on port 8000 (job search) and a JWT secret for sign-in.",
+          "Trzy rzeczy: klucz do OpenRouter (dostęp do modeli AI), OrioSearch uruchomiony na Twoim komputerze na porcie 8000 (wyszukiwanie ofert) i sekret JWT do logowania.",
+          "Three things: an OpenRouter key (access to AI models), OrioSearch running on your computer on port 8000 (job search) and a JWT secret for sign-in.",
         ],
         [
-          "Resztę załatwia <code>docker compose up</code>: stawia bazę, API i interfejs, a aplikacja jest wtedy pod <code>localhost:3000</code>. Bez Dockera potrzebujesz Pythona 3.13, Node.js 20, PostgreSQL 17 z pgvector i <code>uv</code>.",
+          "Resztę załatwia <code>docker compose up</code>: uruchamia bazę, API i interfejs, a aplikacja działa pod <code>localhost:3000</code>. Bez Dockera potrzebujesz Pythona 3.13, Node.js 20, PostgreSQL 17 z pgvector i <code>uv</code>.",
           "The rest is handled by <code>docker compose up</code>: it starts the database, the API and the interface, and the app is then at <code>localhost:3000</code>. Without Docker you need Python 3.13, Node.js 20, PostgreSQL 17 with pgvector and <code>uv</code>.",
         ],
       ],
@@ -142,11 +142,11 @@
       keywords: "prywatnosc prywatność dane cv trafia openrouter model wysyla wysyła privacy data",
       answer: [
         [
-          "Do modeli przez OpenRouter. Strona CV w PDF-ie jest czytana modelem wizyjnym, więc trafia tam jako obraz, a przy ocenie ofert do modelu idą pasujące fragmenty CV.",
-          "To models through OpenRouter. A PDF CV is read by a vision model, so each page goes there as an image, and when jobs are scored the matching parts of the CV are sent to the model.",
+          "Do modeli AI przez OpenRouter. CV w PDF-ie trafia tam jako obrazy stron, a przy ocenie ofert wysyłane są pasujące fragmenty CV.",
+          "To AI models through OpenRouter. A PDF CV goes there as page images, and when jobs are scored the matching parts of the CV are sent too.",
         ],
         [
-          "Same pliki i wektory zostają w Twojej bazie PostgreSQL, bo aplikację stawiasz u siebie.",
+          "Same pliki i wektory zostają w Twojej bazie PostgreSQL, ponieważ aplikację uruchamiasz u siebie.",
           "The files and the vectors themselves stay in your PostgreSQL database, because you run the app yourself.",
         ],
       ],
@@ -157,8 +157,8 @@
       keywords: "zrzuty zrzut ekranu ekrany screenshot screenshots galeria gallery obrazki zdjecia zdjęcia obrazy images pictures wyglada wygląda agentichire agentic",
       answer: [
         [
-          "Wszystkie 5 z README. Przewijaj palcem, jeśli oglądasz na ekranie dotykowym, albo strzałkami.",
-          "All 5 from the README. Swipe if you are on a touch screen, or use the arrows.",
+          "Oto wszystkie 5 z README. Na ekranie dotykowym przesuwaj palcem, a na komputerze klikaj strzałki.",
+          "Here are all 5 from the README. Swipe on a touch screen, or click the arrows on a computer.",
         ],
       ],
       screenshots: [
@@ -179,8 +179,8 @@
       keywords: "readme dokumentacja documentation docs instrukcja agentichire agentic",
       answer: [
         [
-          "W repozytorium. Znajdziesz tam stack, architekturę, strukturę projektu i uruchomienie w Dockerze.",
-          "In the repository. It covers the stack, the architecture, the project structure and running it in Docker.",
+          "Jest w repozytorium. Opisuje użyte technologie, architekturę, strukturę projektu i uruchomienie w Dockerze.",
+          "It is in the repository. It covers the tech stack, the architecture, the project structure and running it in Docker.",
         ],
         {
           link: [

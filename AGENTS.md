@@ -16,7 +16,7 @@ Portfolio of Mariusz Winiarz, built as a chat: https://marwin87.github.io. Plain
 ## Decisions already made (do not re-propose)
 
 - The blue/indigo palette stays.
-- No photo of the author.
+- The author's avatar is a photo (`img/author.webp`).
 - No public CV link: recruiters ask for the CV personally.
 - The site must not be indexed by search engines: keep `<meta name="robots" content="noindex, noarchive, noimageindex">` in `index.html`. Do not add a `robots.txt` that disallows crawling: it hides the `noindex` tag from crawlers and stops LinkedIn from fetching the link preview.
 

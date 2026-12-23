@@ -4,8 +4,8 @@
     name: "Olibilo",
     tagline: ["pilnuje rachunków", "keeps track of bills"],
     fact: [
-      "Wpisujesz rachunek raz, kolejne miesiące tworzą się same",
-      "Enter a bill once, later months create themselves",
+      "Wpisujesz rachunek raz, a w kolejnych miesiącach pojawia się sam",
+      "Enter a bill once and it shows up in later months by itself",
     ],
     tags: ["Next.js", "FastAPI", "SQLite"],
     card: {
@@ -26,8 +26,8 @@
       keywords: "rachunki platnosci wydatki budzet calendar bills payments",
       answer: [
         [
-          "Pamięta o rachunkach za Ciebie. Wpisujesz rachunek raz, kolejne miesiące tworzą się same, a jeśli włączysz przypomnienia, o terminie przypomni Ci mail albo Telegram.",
-          "It remembers your bills for you. Enter a bill once, the next months create themselves, and if you switch reminders on, an email or Telegram message reminds you when it is due.",
+          "Pamięta o rachunkach za Ciebie. Wpisujesz rachunek raz, a w kolejnych miesiącach pojawia się sam. Po włączeniu przypomnień o terminie napisze mail albo Telegram.",
+          "It remembers your bills for you. Enter a bill once and it shows up in the following months by itself. Switch reminders on and an email or Telegram message tells you when it is due.",
         ],
         {
           link: [
@@ -48,18 +48,18 @@
       keywords: "arkusz spreadsheet",
       answer: [
         [
-          "Bo Excel sam Ci nie przypomni, że jutro mija termin. I nie dopisze sobie rachunków na kolejny miesiąc.",
-          "Because Excel will not remind you that a bill is due tomorrow. And it will not add next month’s bills by itself.",
+          "Excel sam Ci nie przypomni, że jutro mija termin. Nie dopisze też rachunków na kolejny miesiąc.",
+          "Excel will not remind you that a bill is due tomorrow. It will not add next month’s bills either.",
         ],
         [
-          "A jeśli i tak go kochasz, historię płatności wyeksportujesz do niego jednym kliknięciem, za miesiąc albo za cały rok.",
-          "And if you love it anyway, you can export your payment history to it with one click, for a month or a whole year.",
+          "A jeśli wolisz mieć dane w Excelu, historię płatności z miesiąca lub całego roku wyeksportujesz jednym kliknięciem.",
+          "And if you prefer to have the data in Excel, you can export a month or a whole year of payment history with one click.",
         ],
       ],
     },
     {
       id: "olibilo-installation",
-      text: ["Mogę to sobie zainstalować?", "Can I install it?"],
+      text: ["Mogę to zainstalować u siebie?", "Can I install it?"],
       keywords: "instalacja pobranie download ios android",
       answer: [
         [
@@ -67,7 +67,7 @@
           "Sure. You need Docker, two files, your own secret key in <code>.env</code> and one command. It is free for personal use, and commercial use needs my permission.",
         ],
         [
-          "Możesz też odpalić go z przykładowymi danymi, żeby zobaczyć, jak działa. Potem dodajesz Olibilo do ekranu telefonu i działa jak zwykła aplikacja (na serwerze potrzebny jest do tego HTTPS).",
+          "Możesz też uruchomić go z przykładowymi danymi, żeby zobaczyć, jak działa. Potem dodajesz Olibilo do ekranu telefonu i działa jak zwykła aplikacja (na serwerze potrzebny jest do tego HTTPS).",
           "You can also start it with sample data to see how it works. Then you add Olibilo to your phone’s home screen and it works like a regular app (on a server that needs HTTPS).",
         ],
         {
@@ -93,8 +93,8 @@
           "Only what you switch on goes out: reminders and summaries by email or Telegram.",
         ],
         [
-          "Każde konto jest odizolowane, więc każdy z rodziny rejestruje się osobno i widzi tylko swoje rachunki.",
-          "Each account is isolated, so every family member registers separately and sees only their own bills.",
+          "Każdy domownik zakłada własne konto i widzi tylko swoje rachunki.",
+          "Everyone at home creates their own account and sees only their own bills.",
         ],
       ],
     },
@@ -107,7 +107,7 @@
       keywords: "przypomnienia przypomnienie powiadomienia mail email telegram smtp reminders notifications",
       answer: [
         [
-          "Trzema drogami: mailem, Telegramem albo powiadomieniem w przeglądarce. Wszystkie są opcjonalne, a mail jest domyślnie wyłączony.",
+          "Na trzy sposoby: mailem, Telegramem albo powiadomieniem w przeglądarce. Wszystkie są opcjonalne, a mail jest domyślnie wyłączony.",
           "In three ways: by email, by Telegram or with a browser notification. All of them are optional, and email is off by default.",
         ],
         [
@@ -133,8 +133,8 @@
           "In the bill form you set the last payment month, so the bill ends by itself after its last installment.",
         ],
         [
-          "Możesz też dodać miesiąc powrotu i zrobić przerwę, na przykład stop po listopadzie i powrót w marcu. Historia płatności zostaje nietknięta, a miesiące pomiędzy są puste.",
-          "You can also add a return month and take a break, for example stop after November and come back in March. The payment history stays intact, and the months in between stay empty.",
+          "Możesz też zrobić przerwę i ustawić miesiąc powrotu, na przykład ostatnia płatność w listopadzie, a kolejna w marcu. Historia płatności zostaje, a w miesiącach przerwy rachunek się nie pojawia.",
+          "You can also take a break and set a return month, for example last payment in November and the next one in March. The payment history stays, and the bill does not show up during the break.",
         ],
       ],
     },
@@ -147,12 +147,12 @@
       keywords: "eksport import kopia zapasowa backup przywrocic przywrócić cofnac cofnąć excel xlsx pdf bak export restore undo",
       answer: [
         [
-          "Tak. Historię płatności pobierzesz jako Excel albo PDF (miesiąc lub cały rok), a całość jako plik kopii zapasowej, w którym wybierasz, co zapisać.",
-          "Yes. You can download the payment history as Excel or PDF (a month or a whole year), and everything as a backup file where you choose what to include.",
+          "Tak. Historię płatności pobierzesz jako Excel albo PDF (miesiąc lub cały rok). Możesz też zrobić kopię zapasową i wybrać, co ma w niej być.",
+          "Yes. You can download the payment history as Excel or PDF (a month or a whole year). You can also make a backup and choose what goes into it.",
         ],
         [
-          "Przed przywróceniem kopii widzisz porównanie z aktualnymi danymi i ostrzeżenie, jeśli kopia je zmniejszy. Serwer zapisuje też migawkę sprzed przywrócenia, więc pomyłkę da się cofnąć, domyślnie przez 7 dni.",
-          "Before a restore you see a comparison with your current data and a warning if the backup would shrink it. The server also saves a snapshot from just before the restore, so a mistake can be undone, by default for 7 days.",
+          "Przed przywróceniem kopii widzisz, czym różni się od obecnych danych, i dostajesz ostrzeżenie, jeśli ma ich mniej. Serwer zapisuje też stan sprzed przywrócenia, więc pomyłkę da się cofnąć, domyślnie przez 7 dni.",
+          "Before a restore you see how the backup differs from your current data, and you get a warning if it holds less. The server also saves the state from before the restore, so you can undo a mistake, by default for 7 days.",
         ],
       ],
     },
@@ -165,8 +165,8 @@
       keywords: "jezyk język jezyki języki motyw motywy wersja angielski niemiecki language languages theme themes",
       answer: [
         [
-          "W dziewięciu: angielskim, polskim, niemieckim, hiszpańskim, włoskim, francuskim, chińskim, niderlandzkim i portugalskim. Język zapisuje się przy koncie, a za nim idą eksport do Excela, maile i wiadomości z Telegrama.",
-          "In nine: English, Polish, German, Spanish, Italian, French, Chinese, Dutch and Portuguese. The language is saved per account, and the Excel export, emails and Telegram messages follow it.",
+          "W dziewięciu: angielskim, polskim, niemieckim, hiszpańskim, włoskim, francuskim, chińskim, niderlandzkim i portugalskim. Język zapisuje się przy koncie i w tym samym dostajesz eksport do Excela, maile i wiadomości na Telegramie.",
+          "In nine: English, Polish, German, Spanish, Italian, French, Chinese, Dutch and Portuguese. The language is saved per account, and your Excel export, emails and Telegram messages use it too.",
         ],
         [
           "Są też trzy motywy: jasny, ciemny i Vesperfall, czyli ciepły, złoto-skórzany ciemny.",
@@ -180,8 +180,8 @@
       keywords: "zrzuty zrzut ekranu ekrany screenshot screenshots galeria gallery obrazki zdjecia zdjęcia obrazy images pictures wyglada wygląda olibilo",
       answer: [
         [
-          "Wszystkie 6 z README. Przewijaj palcem, jeśli oglądasz na ekranie dotykowym, albo strzałkami.",
-          "All 6 from the README. Swipe if you are on a touch screen, or use the arrows.",
+          "Oto wszystkie 6 z README. Na ekranie dotykowym przesuwaj palcem, a na komputerze klikaj strzałki.",
+          "Here are all 6 from the README. Swipe on a touch screen, or click the arrows on a computer.",
         ],
       ],
       screenshots: [
@@ -211,8 +211,8 @@
       keywords: "readme dokumentacja documentation docs instrukcja olibilo",
       answer: [
         [
-          "W repozytorium. Znajdziesz tam, co robi aplikacja, szybki start bez klonowania, zmienne środowiskowe, instalację jako PWA i kopię zapasową.",
-          "In the repository. It covers what the app does, a quick start without cloning, environment variables, installing as a PWA and backup.",
+          "Jest w repozytorium. Opisuje, co robi aplikacja, jak szybko ją uruchomić bez klonowania repo, zmienne środowiskowe, instalację jako PWA i kopię zapasową.",
+          "It is in the repository. It covers what the app does, a quick start without cloning the repo, environment variables, installing as a PWA and backup.",
         ],
         {
           link: [

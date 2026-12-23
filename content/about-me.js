@@ -8,8 +8,8 @@
       keywords: "projekt aplikacja stworzyl zrobil portfolio project app made created",
       answer: [
         [
-          "Trzy rzeczy, każda na inny ból głowy. Wybierz, która Cię ciekawi:",
-          "Three things, each for a different headache. Pick the one you like:",
+          "Trzy projekty, każdy rozwiązuje inny problem. Który Cię ciekawi?",
+          "Three projects, each solving a different problem. Which one interests you?",
         ],
         { projectCards: true },
       ],
@@ -20,8 +20,8 @@
       keywords: "ty kim czlowiek developer programista inzynier engineer mariusz doswiadczenie experience",
       answer: [
         [
-          "Mariusz. Ponad 10 lat robiłem duże systemy, głównie w Javie. Teraz buduję aplikacje z AI w Pythonie i widać, że mnie wciągnęło.",
-          "Mariusz. I spent over 10 years on large systems, mostly in Java. Now I build AI applications in Python, and as you can see, I am hooked.",
+          "Nazywam się Mariusz. Przez ponad 10 lat tworzyłem duże systemy, głównie w Javie. Teraz buduję aplikacje z AI w Pythonie i mocno mnie to wciągnęło.",
+          "I am Mariusz. I spent over 10 years building large systems, mostly in Java. Now I build AI applications in Python, and I am hooked.",
         ],
       ],
     },
@@ -31,8 +31,8 @@
       keywords: "technologia technologie jezyk framework typescript python react narzedzia tech tools language",
       answer: [
         [
-          "Backend: Python i FastAPI. Agenci (AgenticHire): LangGraph. Interfejs: Next.js i TypeScript w AgenticHire i Olibilo, zwykły JavaScript w Compass. Baza: SQLite w Compass i Olibilo, PostgreSQL z pgvector w AgenticHire. Wszystko odpalasz Dockerem.",
-          "Backend: Python and FastAPI. Agents (AgenticHire): LangGraph. Interface: Next.js and TypeScript in AgenticHire and Olibilo, plain JavaScript in Compass. Database: SQLite in Compass and Olibilo, PostgreSQL with pgvector in AgenticHire. It all runs with Docker.",
+          "Backend piszę w Pythonie i FastAPI, a agentów w AgenticHire w LangGraph. Interfejs w AgenticHire i Olibilo to Next.js i TypeScript, a w Compass zwykły JavaScript. Dane trzymam w SQLite (Compass i Olibilo) oraz w PostgreSQL z pgvector (AgenticHire). Wszystko uruchomisz w Dockerze.",
+          "I write the backend in Python and FastAPI, and the agents in AgenticHire with LangGraph. The interface is Next.js and TypeScript in AgenticHire and Olibilo, and plain JavaScript in Compass. Data lives in SQLite (Compass and Olibilo) and in PostgreSQL with pgvector (AgenticHire). It all runs in Docker.",
         ],
         {
           link: [
@@ -44,13 +44,141 @@
       ],
     },
     {
+      id: "skills",
+      text: ["Co umiesz?", "What are your skills?"],
+      keywords: "umiejetnosci skille skills kompetencje jave javy javie rag mcp langchain langfuse java spring docker sap",
+      answer: [
+        [
+          "Najbliżej mi teraz do AI: systemy wieloagentowe, RAG, context engineering, function calling i MCP. Na co dzień sięgam po LangGraph, LangChain, Langfuse i FastAPI.",
+          "These days I am mostly into AI: multi-agent systems, RAG, context engineering, function calling and MCP. My usual tools are LangGraph, LangChain, Langfuse and FastAPI.",
+        ],
+        [
+          "Programuję w Pythonie i Javie (ze Springiem), znam też JavaScript, HTML i CSS.",
+          "I code in Python and Java (with Spring), and I also know JavaScript, HTML and CSS.",
+        ],
+        [
+          "Do tego mikroserwisy, integracje systemów, SAP Commerce Cloud, bazy danych (PostgreSQL, Oracle, MySQL) i Docker.",
+          "On top of that: microservices, system integrations, SAP Commerce Cloud, databases (PostgreSQL, Oracle, MySQL) and Docker.",
+        ],
+      ],
+    },
+    {
+      id: "career",
+      text: ["Gdzie pracowałeś?", "Where have you worked?"],
+      keywords: "praca kariera firmy doswiadczenie wyksztalcenie studia career companies experience education unic vincit bosch orange sap",
+      answer: [
+        [
+          "Między innymi w Unic, Vincit, Boschu, Orange i SAP. Moje dwa języki to Java i Python: w Javie budowałem duże systemy, a w Pythonie buduję dziś aplikacje z AI.",
+          "At Unic, Vincit, Bosch, Orange and SAP, among others. My two languages are Java and Python: I built large systems in Java, and today I build AI applications in Python.",
+        ],
+        [
+          "Jestem magistrem inżynierem informatyki.",
+          "I hold a master’s degree in computer science.",
+        ],
+      ],
+    },
+    {
+      id: "certificates",
+      text: ["Masz jakieś certyfikaty?", "Do you have any certificates?"],
+      keywords: "certyfikat certyfikaty kursy szkolenia certificate certificates courses training 10xdevs devs coursera google sap",
+      answer: [
+        [
+          "Mam. Każdy link prowadzi do potwierdzenia:",
+          "I do. Each link leads to the proof:",
+        ],
+        {
+          link: [
+            "https://credsverse.com/credentials/4277af19-5c28-4bfe-b029-d773101e6b28",
+            "10xDevs 3.0",
+            "10xDevs 3.0",
+          ],
+        },
+        {
+          link: [
+            "https://credsverse.com/credentials/e2172506-edff-4e38-8e77-d2634c12f38f",
+            "AI_DEVS 4 Builders",
+            "AI_DEVS 4 Builders",
+          ],
+        },
+        {
+          link: [
+            "https://www.coursera.org/account/accomplishments/verify/H2AQVPZ47JA0",
+            "Agentic AI with LangChain and LangGraph (Coursera)",
+            "Agentic AI with LangChain and LangGraph (Coursera)",
+          ],
+        },
+        {
+          link: [
+            "https://www.coursera.org/account/accomplishments/verify/SAS3HUV6CNRL",
+            "Generative AI with Python (Coursera)",
+            "Generative AI with Python (Coursera)",
+          ],
+        },
+        {
+          link: [
+            "https://www.coursera.org/account/accomplishments/certificate/GHX16RCFTGSG",
+            "Python for Data Science, AI &amp; Development (Coursera)",
+            "Python for Data Science, AI &amp; Development (Coursera)",
+          ],
+        },
+        {
+          link: [
+            "https://www.coursera.org/account/accomplishments/specialization/certificate/FQQV6LQIF3UH",
+            "Google AI (Coursera)",
+            "Google AI (Coursera)",
+          ],
+        },
+        {
+          link: [
+            "https://www.credly.com/badges/792b8236-183b-425e-963c-ae9503d67f16",
+            "SAP Certified Development Professional, SAP Commerce Cloud Developer",
+            "SAP Certified Development Professional, SAP Commerce Cloud Developer",
+          ],
+        },
+        [
+          "Do tego szkolenie Spring Core 4.2 (Pivotal).",
+          "Plus Spring Core 4.2 training (Pivotal).",
+        ],
+      ],
+    },
+    {
+      id: "linkedin",
+      text: ["Jesteś na LinkedInie?", "Are you on LinkedIn?"],
+      keywords: "linkedin profil profile siec network",
+      answer: [
+        [
+          "Jestem, zapraszam:",
+          "I am, come say hi:",
+        ],
+        {
+          link: [
+            "https://www.linkedin.com/in/mariusz-w-13aa8b8b",
+            "Mój profil na LinkedInie",
+            "My LinkedIn profile",
+          ],
+        },
+      ],
+    },
+    {
+      id: "cv",
+      text: ["Mogę dostać CV?", "Can I get your CV?"],
+      keywords: "cv resume zyciorys send wyslij przeslij podeslij",
+      answer: [
+        [
+          "Jasne, podeślę mailem. Napisz do mnie:",
+          "Sure, I will send it by email. Write to me:",
+        ],
+        { email: true },
+      ],
+    },
+    {
       id: "tests",
       text: ["Testujesz to, co piszesz?", "Do you test what you write?"],
       keywords: "testy testowanie jakosc quality tdd e2e playwright",
       answer: [
         [
-          "Tak, i to nie na słowo honoru. W każdym z trzech projektów testy muszą pokryć co najmniej 80% kodu backendu. Inaczej nie przechodzą.",
-          "Yes, and you don’t have to take my word for it. In all three projects the tests must cover at least 80% of the backend code. Otherwise they fail.",
+          "Tak. W każdym z trzech projektów testy muszą pokrywać co najmniej 80% kodu backendu, inaczej nie przechodzą.",
+          "Yes. In all three projects the tests must cover at least 80% of the backend code, or they fail.",
         ],
       ],
     },
@@ -60,19 +188,19 @@
       keywords: "ai sztuczna inteligencja copilot cursor claude llm chatgpt model",
       answer: [
         [
-          "Tak, i nie robię z tego tajemnicy. W każdym repo leży plik AGENTS.md z zasadami, których AI ma się trzymać.",
+          "Tak, i nie robię z tego tajemnicy. W każdym repozytorium jest plik AGENTS.md z zasadami, których AI ma się trzymać.",
           "Yes, and I make no secret of it. Every repo has an AGENTS.md file with the rules the AI has to follow.",
         ],
       ],
     },
     {
       id: "mail",
-      text: ["Mam dla Ciebie temat", "I have something for you"],
+      text: ["Mam dla Ciebie propozycję", "I have something for you"],
       keywords: "kontakt mail email wspolpraca zlecenie contact collaboration offer",
       answer: [
         [
-          "Lubię takie wiadomości. Pisz:",
-          "My favourite kind of message. Write to me:",
+          "Chętnie posłucham. Napisz do mnie:",
+          "I would love to hear it. Write to me:",
         ],
         { email: true },
       ],
@@ -83,8 +211,8 @@
       keywords: "praca etat zatrudnienie hire hiring freelance rekrutacja job available dostepny",
       answer: [
         [
-          "Tak. Najchętniej przy AI, które rozwiązuje czyjś prawdziwy problem. Napisz, co budujecie:",
-          "Yes. Ideally on AI that solves somebody’s real problem. Tell me what you are building:",
+          "Powiedzmy, że dobry projekt z AI trudno mi zignorować. Napisz, co budujecie:",
+          "Let’s say a good AI project is hard for me to ignore. Tell me what you are building:",
         ],
         { email: true },
       ],
@@ -95,7 +223,7 @@
       keywords: "bot czlowiek human real prawdziwy",
       answer: [
         [
-          "Nie. Klikasz pytanie i dostajesz gotową odpowiedź, więc żadnych halucynacji. A gdy wpiszesz własne, odpiszę Ci mailem.",
+          "Nie. Po kliknięciu pytania dostajesz gotową odpowiedź, więc nie ma mowy o halucynacjach. A na Twoje własne pytanie odpiszę mailem.",
           "No. You click a question and get a ready-made answer, so no hallucinations. If you type your own, I will reply by email.",
         ],
       ],
@@ -103,14 +231,14 @@
     {
       id: "why",
       text: [
-        "Czemu czat, a nie portfolio?",
-        "Why a chat, not a portfolio?",
+        "Dlaczego czat, a nie zwykłe portfolio?",
+        "Why a chat and not a regular portfolio?",
       ],
       keywords: "czat chat portfolio strona website",
       answer: [
         [
-          "Bo portfolio się przewija, a z czatem się rozmawia. Tu wybierasz to, co Cię ciekawi, a resztę pomijasz.",
-          "Because people scroll through portfolios but talk to a chat. Here you pick what interests you and skip the rest.",
+          "Ponieważ Twój czas jest cenny. Zamiast przekopywać się przez całą stronę, pytasz o to, co Cię ciekawi, a resztę pomijasz.",
+          "Because your time matters. Instead of digging through a whole page, you ask about what interests you and skip the rest.",
         ],
       ],
     },
