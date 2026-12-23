@@ -59,11 +59,6 @@ li {
 .screenshot-button img {
   width: 100%;
 }
-.language-toggle {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  padding: 0.6em 0;
-}
 dialog {
   border: 0;
   padding: 0;
@@ -185,7 +180,7 @@ header b small {
   line-height: 1.2;
   color: var(--muted-text-color);
 }
-/* Below ~410px the one-line role no longer fits next to the three header buttons, so the two roles stack. */
+/* Below ~410px the one-line role no longer fits next to the three captioned header buttons, so the two roles stack. */
 @media (max-width: 410px) {
   header b small .role-title {
     display: block;
@@ -380,6 +375,50 @@ header .avatar:not(.visitor-avatar) {
 }
 :root[data-theme="dark"] .theme-icon-sun {
   display: block;
+}
+/* Header buttons carry a caption, because visitors did not know what the bare icons do. */
+header .header-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 48px;
+  min-width: 48px;
+  padding: 0 4px;
+  border-radius: 14px;
+  line-height: 1.2;
+}
+.header-button-label {
+  display: block;
+  font-size: 0.75rem;
+}
+.language-code {
+  display: block;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.theme-label-light,
+:root[data-theme="dark"] .theme-label-dark {
+  display: none;
+}
+:root[data-theme="dark"] .theme-label-light {
+  display: block;
+}
+/* The narrowest phones have no room for the captions. */
+@media (max-width: 359px) {
+  :root header .header-button .header-button-label {
+    display: none;
+  }
+  header .content-column {
+    gap: 2px;
+  }
+  header .header-button {
+    min-width: 40px;
+  }
+  header b {
+    font-size: 0.9375rem;
+  }
 }
 .icon-button:disabled {
   opacity: 0.3;
