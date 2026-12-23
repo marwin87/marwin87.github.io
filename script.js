@@ -192,9 +192,9 @@ function setQuestionsPanelOpen(isOpen) {
   (isOpen ? questionsPanelList.firstElementChild : queryOne(".all-questions-button"))?.focus({ preventScroll: true });
 }
 
-// Reveals an answer word by word. Paragraphs with links or buttons fade in whole, after the last word.
-function streamAnswerWords(turn) {
-  const paragraphs = queryAll(".bubble-stack .bubble > p", turn),
+// Reveals one bubble word by word and returns how long that takes. Paragraphs with links or buttons fade in whole, after the last word.
+function streamBubbleWords(bubble) {
+  const paragraphs = queryAll(":scope > p", bubble),
     activeLanguageSpans = paragraphs.map((paragraph) =>
       paragraph.querySelector("a,button") ? null : queryOne(`:scope > [lang=${rootElement.lang}]`, paragraph),
     ),
@@ -213,18 +213,19 @@ function streamAnswerWords(turn) {
       }),
     );
   });
-  const endDelay = wordIndex * delayPerWordMs + "ms";
+  const durationMs = wordIndex * delayPerWordMs;
   paragraphs.forEach(
     (paragraph, paragraphIndex) =>
-      activeLanguageSpans[paragraphIndex] ||
-      (paragraph.classList.add("streamed-word"), (paragraph.style.animationDelay = endDelay)),
+      activeLanguageSpans[paragraphIndex] || fadeInAfter(paragraph, durationMs),
   );
-  queryAll(".bubble-stack .gallery", turn).forEach((gallery) => (gallery.style.animationDelay = endDelay));
-  queryAll(".tour-button", turn).forEach((tourButton) => {
-    tourButton.classList.add("streamed-word");
-    tourButton.style.animationDelay = endDelay;
-  });
+  return durationMs;
 }
+function fadeInAfter(element, delayMs) {
+  element.classList.add("streamed-word");
+  element.style.animationDelay = delayMs + "ms";
+}
+// Shows at once whatever the previous answer has not revealed yet, so it cannot grow above a newer question.
+let finishPendingAnswer = () => {};
 function syncMainHeight() {
   rootElement.style.setProperty("--main-height", mainElement.clientHeight + "px");
 }
@@ -232,6 +233,7 @@ function syncMainHeight() {
 // Appends a question and its answer to the conversation.
 // questionId "no-match" is the fallback answer for a typed question nothing matched.
 function showQuestion(questionId, typedText, suggestedQuestionIds = [], elementAfterAnswer) {
+  finishPendingAnswer();
   const restartCountAtStart = restartCount,
     turn = queryOne("#turn-template").content.firstElementChild.cloneNode(true),
     bubbleStack = queryOne(".bubble-stack", turn),
@@ -267,15 +269,33 @@ function showQuestion(questionId, typedText, suggestedQuestionIds = [], elementA
       leadParagraph.after(suggestionsParagraph);
     }
   }
-  const revealAnswer = () => {
+  // Bubbles arrive one after another, so nothing takes up space before it can be seen.
+  const waitingBubbles = [...answerBubbles];
+  let revealTimer,
+    isAnimated = !prefersReducedMotion;
+  const revealNextBubble = () => {
     if (restartCountAtStart !== restartCount) return;
-    bubbleStack.replaceChildren(...answerBubbles);
-    if (elementAfterAnswer) turn.append(elementAfterAnswer);
+    queryOne(".typing-dots", turn)?.remove();
+    const bubble = waitingBubbles.shift();
+    bubbleStack.append(bubble);
     applyTranslatedAttributes(turn);
-    if (!prefersReducedMotion) streamAnswerWords(turn);
-    queryAll(".gallery-strip", turn).forEach((strip) =>
+    queryAll(".gallery-strip", bubble).forEach((strip) =>
       strip.addEventListener("scroll", () => updateGalleryCounter(strip.parentElement), { passive: true }),
     );
+    const durationMs = isAnimated ? streamBubbleWords(bubble) : 0;
+    if (waitingBubbles.length) {
+      if (isAnimated) revealTimer = setTimeout(revealNextBubble, durationMs + 300);
+      else revealNextBubble();
+    } else if (elementAfterAnswer) {
+      turn.append(elementAfterAnswer);
+      applyTranslatedAttributes(turn);
+      if (isAnimated) fadeInAfter(elementAfterAnswer, durationMs);
+    }
+  };
+  finishPendingAnswer = () => {
+    clearTimeout(revealTimer);
+    isAnimated = false;
+    if (waitingBubbles.length) revealNextBubble();
   };
   if (!prefersReducedMotion) {
     const typingDots = document.createElement("div");
@@ -283,7 +303,7 @@ function showQuestion(questionId, typedText, suggestedQuestionIds = [], elementA
     typingDots.innerHTML = '<span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>';
     typingDots.setAttribute("aria-hidden", "true");
     bubbleStack.replaceChildren(typingDots);
-  }
+  } else bubbleStack.replaceChildren();
   conversationLog.append(turn);
   stopInviting();
   if (questionId !== "no-match") askedQuestionIds.add(questionId);
@@ -293,7 +313,8 @@ function showQuestion(questionId, typedText, suggestedQuestionIds = [], elementA
     top: turn.offsetTop - mainElement.offsetTop + 10,
     behavior: prefersReducedMotion ? "auto" : "smooth",
   });
-  prefersReducedMotion ? revealAnswer() : setTimeout(revealAnswer, 650);
+  if (prefersReducedMotion) revealNextBubble();
+  else revealTimer = setTimeout(revealNextBubble, 650);
 }
 
 // The guided tour: a handful of questions the visitor walks through with a "Next" button, at their own pace.

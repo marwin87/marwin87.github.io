@@ -734,9 +734,6 @@ h1.bubble {
 #conversation-log .from-author .bubble {
   animation: fade-in-up 0.32s cubic-bezier(0.2, 1.2, 0.4, 1) both;
 }
-#conversation-log .from-author .bubble:nth-child(2) {
-  animation-delay: 0.1s;
-}
 .streamed-word {
   opacity: 0;
   animation: word-fade-in 0.25s forwards;
