@@ -103,7 +103,7 @@
       <div class="bottom-dock">
         <div class="content-column">
           <p class="dock-label">
-            <span class="pl" lang="pl">Zapytaj mnie o</span><span class="en" lang="en">Ask me about</span>
+            <span class="pl" lang="pl">Wybierz temat</span><span class="en" lang="en">Pick a topic</span>
           </p>
           <div class="topic-tabs" role="group" aria-label="Temat rozmowy"></div>
           <div class="questions-panel" id="questions-panel">
@@ -132,6 +132,8 @@
               enterkeyhint="send"
               aria-label="Twoje pytanie"
               data-pl="Nie ma pytania? Wpisz je tutaj"
+              data-pl-short="Zadaj pytanie"
+              data-en-short="Ask a question"
               data-en="Not here? Type your question"
             /><button
               type="submit"
@@ -162,8 +164,8 @@
           <p class="bubble visitor-question"></p>
           <span class="avatar visitor-avatar" aria-hidden="true"
             ><svg viewBox="0 0 24 24">
-              <circle cx="12" cy="9" r="4.2" />
-              <path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.600 8.500 7.600z" /></svg
+              <circle cx="12" cy="9" r="3.6" />
+              <path d="M5 20c1-4 3.8-5.6 7-5.6s6 1.6 7 5.6" /></svg
           ></span>
         </div>
         <div class="message-group from-author">
@@ -192,10 +194,15 @@
     </template>
     <div id="author-card" popover>
       <img src="img/author.webp" alt="Mariusz Winiarz" width="310" height="310" />
-      <p>
-        <span class="pl" lang="pl">Hej! Miło, że zaglądasz. Skoro ciekawość wygrała, idź za ciosem: ciekawsze rzeczy są w czacie.</span
-        ><span class="en" lang="en">Hey! Nice of you to drop by. Since curiosity won, keep going: the good stuff is in the chat.</span>
+      <p class="author-card-greeting">
+        <span class="pl" lang="pl">Cześć, to ja! Skoro ciekawość wygrała, idź za ciosem: ciekawsze rzeczy są w czacie.</span
+        ><span class="en" lang="en">Hi, that’s me! Since curiosity won, keep going: the good stuff is in the chat.</span>
       </p>
+      <p class="author-card-followup">
+        <span class="pl" lang="pl">Nie wiesz, o co dalej zapytać? Podpowiem.</span
+        ><span class="en" lang="en">Not sure what to ask next? Here are some ideas.</span>
+      </p>
+      <div class="suggested-questions"></div>
     </div>
     <dialog id="zoom-dialog">
       <button type="button"><img alt="" /></button>

@@ -207,8 +207,13 @@ header b small {
   font-weight: 700;
   font-size: 1rem;
 }
+/* The visitor's avatar: an outline figure, with the same ring as the author's photo. */
 .visitor-avatar {
-  background: linear-gradient(135deg, #14b8a6, var(--accent-violet-color));
+  background: var(--bubble-background);
+  color: color-mix(in srgb, var(--accent-color) 70%, var(--text-color));
+  box-shadow:
+    0 0 0 2px var(--page-background),
+    0 0 0 4px color-mix(in srgb, var(--accent-color) 50%, transparent);
 }
 /* Mariusz's avatar: gradient and a ring. */
 .avatar:not(.visitor-avatar) {
@@ -246,6 +251,28 @@ header .avatar:not(.visitor-avatar) {
   color: inherit;
   text-align: center;
   box-shadow: 0 16px 48px rgb(0 0 0 / 0.35);
+  max-height: calc(100dvh - 16px);
+  overflow-y: auto;
+}
+#author-card .author-card-followup,
+#author-card.with-suggestions .author-card-greeting {
+  display: none;
+}
+#author-card.with-suggestions .author-card-followup {
+  display: block;
+}
+#author-card.with-suggestions img {
+  width: 110px;
+  height: 110px;
+}
+#author-card .suggested-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+#author-card .suggested-questions button {
+  font-size: 0.9375rem;
 }
 #author-card img {
   display: block;
@@ -274,6 +301,16 @@ header .avatar:not(.visitor-avatar) {
     animation: author-photo-pulse 1.6s 1s ease-out;
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .author-photo-button.inviting::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: author-photo-pulse 1.6s ease-out infinite;
+  }
+}
 @keyframes author-photo-pop {
   from {
     opacity: 0;
@@ -295,8 +332,12 @@ header .avatar:not(.visitor-avatar) {
   }
 }
 .visitor-avatar svg {
-  width: 100%;
-  fill: #fff;
+  width: 70%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .icon-button,
 .language-toggle {
@@ -382,6 +423,15 @@ h1.bubble {
   line-height: 1.15;
   letter-spacing: -0.008em;
   padding: 13px 20px 15px;
+}
+/* The avatar stands level with the last bubble: no margin under that bubble, and the avatar is lifted by the width of
+   its ring (4px), so the ring ends where the bubble ends. */
+.message-group > .bubble,
+.message-group > .bubble-stack > .bubble:last-child {
+  margin-bottom: 0;
+}
+.message-group > .avatar {
+  margin-bottom: 4px;
 }
 .from-visitor {
   justify-content: flex-end;
@@ -1081,7 +1131,8 @@ html:not(.js-enabled) :is(.bottom-dock form, .topic-tabs, .dock-label, .question
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding-bottom: 4px;
+  /* Room for the focus ring of the first and last question, which the scroll box would otherwise cut off. */
+  padding: 4px;
 }
 .questions-panel-list button {
   text-align: left;
@@ -1287,4 +1338,118 @@ html:not(.js-enabled) :is(.bottom-dock form, .topic-tabs, .dock-label, .question
   from {
     transform: scale(1.14);
   }
+}
+/* Wide screens: the dock becomes a sidebar with topics and questions, the question field sits under the conversation and
+   the footer links sit under the question field. The dock wrappers use display: contents so their children can be placed in the page grid. */
+@media (min-width: 1000px) and (min-height: 501px) {
+  html.js-enabled .app-shell {
+    grid-template-columns: 280px minmax(0, 1fr);
+    grid-template-rows: auto auto auto minmax(0, 1fr) auto auto;
+  }
+  html.js-enabled .app-shell::before {
+    content: "";
+    grid-area: 2 / 1 / 7 / 2;
+    background: var(--dock-background);
+    border-right: 1px solid var(--line-color);
+  }
+  html.js-enabled .app-shell > header {
+    grid-area: 1 / 1 / 2 / -1;
+  }
+  html.js-enabled .app-shell > header .content-column {
+    max-width: none;
+    padding-inline: 20px;
+  }
+  html.js-enabled .app-shell > main {
+    grid-area: 2 / 2 / 5 / 3;
+    min-height: 0;
+  }
+  html.js-enabled .bottom-dock,
+  html.js-enabled .bottom-dock .content-column {
+    display: contents;
+  }
+  html.js-enabled .bottom-dock .questions-panel {
+    display: none;
+  }
+  html.js-enabled .bottom-dock .dock-label {
+    display: flex;
+    grid-area: 2 / 1;
+    margin: 0;
+    padding: 14px 20px 8px;
+  }
+  html.js-enabled .bottom-dock .topic-tabs {
+    display: grid;
+    grid-area: 3 / 1;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    width: auto;
+    margin: 0 14px;
+    overflow: visible;
+    border-radius: 18px;
+  }
+  html.js-enabled .bottom-dock .topic-tabs button {
+    min-height: 34px;
+    padding: 6px;
+    font-size: 0.875rem;
+  }
+  html.js-enabled .bottom-dock .question-chips {
+    display: flex;
+    grid-area: 4 / 1 / 7 / 2;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 2px;
+    min-height: 0;
+    max-height: none;
+    padding: 12px 12px 8px;
+    overflow-y: auto;
+  }
+  html.js-enabled .question-chips::before {
+    content: "Pytania";
+    padding: 0 8px 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted-text-color);
+  }
+  html.js-enabled[lang="en"] .question-chips::before {
+    content: "Questions";
+  }
+  html.js-enabled .bottom-dock .question-chips button[data-question-id] {
+    display: block;
+    flex: none;
+    padding: 6px 8px;
+    border-radius: 10px;
+    background: transparent;
+    font-size: 0.875rem;
+    text-align: left;
+    white-space: normal;
+  }
+  html.js-enabled .bottom-dock .question-chips button[data-question-id]:hover {
+    background: var(--page-background);
+    color: var(--accent-color);
+  }
+  html.js-enabled .bottom-dock .question-chips .all-questions-button {
+    display: none;
+  }
+  html.js-enabled .bottom-dock form {
+    grid-area: 5 / 2;
+    justify-self: center;
+    width: min(784px, 100% - 32px);
+    margin-block: 8px 6px;
+  }
+  html.js-enabled .bottom-dock footer {
+    grid-area: 6 / 2;
+    justify-self: center;
+    justify-content: center;
+    width: min(784px, 100% - 32px);
+    margin: 0;
+    padding: 0 0 8px;
+  }
+  html.js-enabled .bottom-dock footer::before {
+    display: none;
+  }
+}
+/* Scrollbars in the accent color of the current theme; the property is inherited by every scrolling area. */
+:root {
+  scrollbar-color: color-mix(in srgb, var(--accent-color) 55%, transparent) transparent;
 }

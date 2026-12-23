@@ -98,11 +98,14 @@ function createAnswerBubbles(question) {
   return [...container.content.children];
 }
 
+// The question field is too narrow on small phones for the full placeholder.
+const narrowScreen = matchMedia("(max-width: 410px)");
+narrowScreen.addEventListener("change", () => applyTranslatedAttributes(document));
 // Elements with data-pl / data-en carry a translated aria-label (or placeholder for the input).
 function applyTranslatedAttributes(container) {
   queryAll("[data-pl]", container).forEach((element) => {
     const translatedText = element.dataset[rootElement.lang];
-    if (element === questionInput) element.placeholder = translatedText;
+    if (element === questionInput) element.placeholder = narrowScreen.matches ? element.dataset[rootElement.lang + "Short"] : translatedText;
     else {
       element.setAttribute("aria-label", translatedText);
       if (element.title) element.title = translatedText;
@@ -277,6 +280,7 @@ function showQuestion(questionId, typedText, suggestedQuestionIds = []) {
     bubbleStack.replaceChildren(typingDots);
   }
   conversationLog.append(turn);
+  stopInviting();
   if (questionId !== "no-match") askedQuestionIds.add(questionId);
   showChipsForTopic(topicOfQuestion(questionId) || currentTopic);
   syncMainHeight();
@@ -330,6 +334,7 @@ document.addEventListener("click", (event) => {
     showChipsForTopic("about-me");
     mainElement.scrollTo({ top: 0 });
     questionInput.value = "";
+    stopInviting();
   }
 });
 
@@ -403,16 +408,59 @@ queryOne("form").addEventListener("submit", (event) => {
 
 // Clicking any of the author's avatars opens a card with a larger photo next to it.
 const authorCard = queryOne("#author-card");
+// The photos in the conversation, and the header photo once the conversation has started, suggest three questions not asked yet: two from the current topic and one
+// that a recruiter is likely to want. Other topics fill the gaps.
+const recruiterQuestionIds = ["career", "skills", "cv"];
+function fillAuthorCard(photoButton) {
+  const hasSuggestions = conversationLog.children.length > 0 || Boolean(photoButton.closest("main"));
+  authorCard.classList.toggle("with-suggestions", hasSuggestions);
+  const notAsked = (questionIds) => questionIds.filter((questionId) => !askedQuestionIds.has(questionId));
+  const recruiterPick = notAsked(recruiterQuestionIds).slice(0, 1),
+    topicPicks = notAsked(questionIdsByTopic[currentTopic])
+      .filter((questionId) => !recruiterPick.includes(questionId))
+      .slice(0, 2);
+  const suggestedIds = hasSuggestions
+    ? [...new Set([...topicPicks, ...recruiterPick, ...notAsked(Object.keys(questionsById))])].slice(0, 3)
+    : [];
+  const chips = suggestedIds.map(createChip);
+  nameProjectOnDuplicateChips(chips, suggestedIds);
+  queryOne(".suggested-questions", authorCard).replaceChildren(...chips);
+}
+authorCard.addEventListener("click", (event) => {
+  if (event.target.closest("[data-question-id]")) authorCard.hidePopover();
+});
 document.addEventListener("click", (event) => {
   const photoButton = event.target.closest(".author-photo-button");
   if (!photoButton) return;
+  fillAuthorCard(photoButton);
   authorCard.showPopover();
   const buttonBox = photoButton.getBoundingClientRect(),
     gap = 8,
-    fitsBelow = buttonBox.bottom + gap + authorCard.offsetHeight <= window.innerHeight;
-  authorCard.style.top = Math.max(gap, fitsBelow ? buttonBox.bottom + gap : buttonBox.top - gap - authorCard.offsetHeight) + "px";
+    // A card opened from the header goes below the whole header, so it does not cover the name and role.
+    anchorBox = (photoButton.closest("header") || photoButton).getBoundingClientRect(),
+    fitsBelow = anchorBox.bottom + gap + authorCard.offsetHeight <= window.innerHeight;
+  authorCard.style.top = Math.max(gap, fitsBelow ? anchorBox.bottom + gap : buttonBox.top - gap - authorCard.offsetHeight) + "px";
   authorCard.style.left = Math.min(buttonBox.left, window.innerWidth - authorCard.offsetWidth - gap) + "px";
 });
+
+// 10 seconds after the last question or typing, the last photo in the conversation starts pulsing, to invite a click.
+// Moving the mouse and scrolling do not count, so someone who is just reading still gets the hint.
+// Once started, it pulses until the visitor asks the next question or starts typing one.
+const idleDelayMs = 10000;
+let idleTimer;
+function restartIdleTimer() {
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(() => {
+    if (authorCard.matches(":popover-open") || questionInput.value) return restartIdleTimer();
+    [...document.querySelectorAll("main .author-photo-button")].at(-1)?.classList.add("inviting");
+  }, idleDelayMs);
+}
+function stopInviting() {
+  queryOne(".author-photo-button.inviting")?.classList.remove("inviting");
+  restartIdleTimer();
+}
+questionInput.addEventListener("input", stopInviting);
+restartIdleTimer();
 
 // Full-size screenshot dialog, animated from the thumbnail with a view transition where supported.
 const zoomDialog = queryOne("#zoom-dialog"),
