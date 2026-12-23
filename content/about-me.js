@@ -219,8 +219,8 @@
       keywords: "bot czlowiek human real prawdziwy",
       answer: [
         [
-          "Nie jestem. Po kliknięciu pytania dostajesz gotową odpowiedź, więc nie ma mowy o halucynacjach. A na Twoje własne pytanie odpiszę mailem.",
-          "No, I am not. You click a question and get a ready-made answer, so no hallucinations. If you type your own, I will reply by email.",
+          "Nie jestem. Po kliknięciu pytania dostajesz gotową odpowiedź, więc nie ma mowy o halucynacjach. A własne pytanie możesz mi wysłać mailem.",
+          "No, I am not. You click a question and get a ready-made answer, so no hallucinations. You can also email me your own question.",
         ],
       ],
     },

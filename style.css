@@ -534,6 +534,13 @@ h1.bubble {
     transform: translateY(-2px);
   }
 }
+.tour-button {
+  display: block;
+  margin: 14px 0 0 54px;
+}
+.tour-invitation .tour-button {
+  margin: 10px 0 2px;
+}
 .project-cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

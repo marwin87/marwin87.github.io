@@ -220,6 +220,10 @@ function streamAnswerWords(turn) {
       (paragraph.classList.add("streamed-word"), (paragraph.style.animationDelay = endDelay)),
   );
   queryAll(".bubble-stack .gallery", turn).forEach((gallery) => (gallery.style.animationDelay = endDelay));
+  queryAll(".tour-button", turn).forEach((tourButton) => {
+    tourButton.classList.add("streamed-word");
+    tourButton.style.animationDelay = endDelay;
+  });
 }
 function syncMainHeight() {
   rootElement.style.setProperty("--main-height", mainElement.clientHeight + "px");
@@ -227,7 +231,7 @@ function syncMainHeight() {
 
 // Appends a question and its answer to the conversation.
 // questionId "no-match" is the fallback answer for a typed question nothing matched.
-function showQuestion(questionId, typedText, suggestedQuestionIds = []) {
+function showQuestion(questionId, typedText, suggestedQuestionIds = [], elementAfterAnswer) {
   const restartCountAtStart = restartCount,
     turn = queryOne("#turn-template").content.firstElementChild.cloneNode(true),
     bubbleStack = queryOne(".bubble-stack", turn),
@@ -266,6 +270,7 @@ function showQuestion(questionId, typedText, suggestedQuestionIds = []) {
   const revealAnswer = () => {
     if (restartCountAtStart !== restartCount) return;
     bubbleStack.replaceChildren(...answerBubbles);
+    if (elementAfterAnswer) turn.append(elementAfterAnswer);
     applyTranslatedAttributes(turn);
     if (!prefersReducedMotion) streamAnswerWords(turn);
     queryAll(".gallery-strip", turn).forEach((strip) =>
@@ -291,6 +296,21 @@ function showQuestion(questionId, typedText, suggestedQuestionIds = []) {
   prefersReducedMotion ? revealAnswer() : setTimeout(revealAnswer, 650);
 }
 
+// The guided tour: a handful of questions the visitor walks through with a "Next" button, at their own pace.
+const tourQuestionIds = ["who", "agentichire", "compass", "olibilo", "work"];
+function showTourStep(stepIndex) {
+  const questionId = tourQuestionIds[stepIndex],
+    nextStepIndex = stepIndex + 1;
+  if (nextStepIndex === tourQuestionIds.length) return showQuestion(questionId);
+  const nextButton = document.createElement("button");
+  nextButton.type = "button";
+  nextButton.className = "primary-button tour-button";
+  nextButton.dataset.tourStep = nextStepIndex;
+  const progress = `(${nextStepIndex + 1}/${tourQuestionIds.length})`;
+  nextButton.innerHTML = bilingual([`Dalej ${progress}`, `Next ${progress}`]);
+  showQuestion(questionId, undefined, [], nextButton);
+}
+
 // The glow that follows the pointer over a project card.
 document.addEventListener("pointermove", (event) => {
   const card = event.target.closest(".project-card");
@@ -305,6 +325,12 @@ document.addEventListener("click", (event) => {
   if (button.dataset.questionId) {
     setQuestionsPanelOpen(false);
     showQuestion(button.dataset.questionId);
+    mainElement.focus({ preventScroll: true });
+  } else if (button.dataset.tourStep) {
+    setQuestionsPanelOpen(false);
+    // A "Next" button is used up once clicked; the start button stays.
+    if (conversationLog.contains(button)) button.remove();
+    showTourStep(Number(button.dataset.tourStep));
     mainElement.focus({ preventScroll: true });
   } else if (button.dataset.topic) showChipsForTopic(button.dataset.topic);
   else if (button.matches(".all-questions-button")) setQuestionsPanelOpen(true);

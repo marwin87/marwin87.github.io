@@ -61,6 +61,11 @@
       <main tabindex="-1">
         <div class="content-column">
           <noscript>
+            <style>
+              .tour-invitation {
+                display: none;
+              }
+            </style>
             <div class="message-group">
               <span class="avatar" aria-hidden="true"><img src="img/author.webp" alt="" width="310" height="310" /></span>
               <div class="bubble-stack">
@@ -86,14 +91,15 @@
                   >Hi! This portfolio is a chat. Ask away and I will show you what I built.</span
                 >
               </h1>
-              <p class="bubble">
-                <span class="pl" lang="pl"
-                  >Klikaj, co Cię ciekawi. Nie ma Twojego pytania? Wpisz je na dole, a odpiszę Ci sam.</span
-                ><span class="en" lang="en"
-                  >Click whatever interests you. Your question is not here? Type it below and I will reply
-                  myself.</span
-                >
-              </p>
+              <div class="bubble tour-invitation">
+                <p>
+                  <span class="pl" lang="pl">Klikaj, co Cię ciekawi, albo wpisz własne pytanie. Nie wiesz, od czego zacząć?</span
+                  ><span class="en" lang="en">Click what interests you, or type your own question. Not sure where to start?</span>
+                </p>
+                <button type="button" class="primary-button tour-button" data-tour-step="0">
+                  <span class="pl" lang="pl">Oprowadź mnie</span><span class="en" lang="en">Show me around</span>
+                </button>
+              </div>
             </div>
           </div>
           <div class="project-cards"></div>
