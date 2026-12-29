@@ -627,6 +627,33 @@ h1.bubble {
     transform 0.18s ease,
     box-shadow 0.18s ease;
 }
+.project-card-tile {
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  background: var(--bubble-background);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+.project-card-tile .project-card {
+  flex: 1;
+}
+.project-page-link {
+  margin: 0 7px;
+  padding: 10px 8px;
+  border-top: 1px solid color-mix(in srgb, var(--muted-text-color) 30%, transparent);
+  text-align: center;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  color: var(--link-color);
+  text-decoration: none;
+}
+@media (max-height: 700px) {
+  .project-page-link {
+    padding-block: 5px;
+  }
+}
 .project-card::before {
   content: "";
   position: absolute;
@@ -643,12 +670,12 @@ h1.bubble {
   }
 }
 @media (hover: hover) {
-  .project-card:hover {
+  .project-card-tile:hover {
     box-shadow: 0 0 0 2.5px var(--accent-color);
   }
 }
 @media (hover: hover) {
-  .project-card:hover {
+  .project-card-tile:hover {
     transform: translateY(-3px);
     box-shadow:
       0 0 0 2.5px var(--accent-color),
@@ -879,6 +906,7 @@ h1.bubble {
   margin: 14px 0 4px;
   gap: 10px;
 }
+.compact .project-card-tile,
 .compact .project-card {
   background: var(--page-background);
 }
@@ -1088,7 +1116,7 @@ html:not(.js-enabled) :is(.bottom-dock form, .topic-tabs, .dock-label, .question
   .content-column > .project-cards::-webkit-scrollbar {
     display: none;
   }
-  .content-column > .project-cards .project-card {
+  .content-column > .project-cards .project-card-tile {
     flex: 0 0 66%;
     scroll-snap-align: start;
   }
@@ -1358,12 +1386,11 @@ html:not(.js-enabled) :is(.bottom-dock form, .topic-tabs, .dock-label, .question
     animation: fade-in-up 0.55s cubic-bezier(0.2, 1.2, 0.4, 1) backwards;
   }
   /* The three project cards ride in one after another, from further down, and each screenshot settles from a slight zoom. */
-  .content-column > .project-cards .project-card {
+  .content-column > .project-cards .project-card-tile {
     animation: card-ride-in 0.8s cubic-bezier(0.2, 0.9, 0.25, 1.1) backwards;
   }
   .content-column > .project-cards .project-card img {
     animation: card-image-settle 1.3s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
-    animation-delay: inherit;
   }
   main .content-column > .message-group > .avatar,
   main .content-column > .message-group h1.bubble {
@@ -1372,13 +1399,16 @@ html:not(.js-enabled) :is(.bottom-dock form, .topic-tabs, .dock-label, .question
   main .content-column > .message-group p.bubble {
     animation-delay: 0.65s;
   }
-  .content-column > .project-cards .project-card:nth-child(1) {
+  .content-column > .project-cards .project-card-tile:nth-child(1),
+  .content-column > .project-cards .project-card-tile:nth-child(1) img {
     animation-delay: 1s;
   }
-  .content-column > .project-cards .project-card:nth-child(2) {
+  .content-column > .project-cards .project-card-tile:nth-child(2),
+  .content-column > .project-cards .project-card-tile:nth-child(2) img {
     animation-delay: 1.2s;
   }
-  .content-column > .project-cards .project-card:nth-child(3) {
+  .content-column > .project-cards .project-card-tile:nth-child(3),
+  .content-column > .project-cards .project-card-tile:nth-child(3) img {
     animation-delay: 1.4s;
   }
 }

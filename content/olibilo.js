@@ -2,6 +2,7 @@
   id: "olibilo",
   project: {
     name: "Olibilo",
+    page: "https://marwin87.github.io/olibilo/",
     tagline: ["pilnuje rachunków", "keeps track of bills"],
     fact: [
       "Wpisujesz rachunek raz, a w kolejnych miesiącach pojawia się sam",

@@ -2,6 +2,7 @@
   id: "agentichire",
   project: {
     name: "AgenticHire AI",
+    page: "https://marwin87.github.io/agentic-hire-ai/",
     tagline: ["agenci od ofert pracy", "agents that hunt for jobs"],
     fact: [
       "Agenci szukają ofert i w skali <b class=\"no-wrap\">0–100%</b> oceniają, jak pasują do CV. Wygasłe odpadają",

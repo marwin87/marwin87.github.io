@@ -2,6 +2,7 @@
   id: "compass",
   project: {
     name: "Compass",
+    page: "https://marwin87.github.io/compass/",
     tagline: ["odpowiada z Twoich notatek", "answers from your notes"],
     fact: [
       "Wszystkie Twoje notatki w jednym miejscu, z AI, które z nich odpowiada",

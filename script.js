@@ -56,7 +56,9 @@ function projectCardMarkup(topic, { compact = false } = {}) {
       : `<span class="card-fact">${bilingual(fact)}</span><span class="card-tags">${tags
           .map((tag) => `<span class="card-tag">${tag}</span>`)
           .join("")}</span>`;
-  return `<button type="button" class="project-card" data-question-id="${topic.id}"><img src="${card.image}" width="${card.width}" height="${card.height}" alt=""><span><b>${name}</b>${bilingual(tagline)}${details}</span></button>`;
+  const button = `<button type="button" class="project-card" data-question-id="${topic.id}"><img src="${card.image}" width="${card.width}" height="${card.height}" alt=""><span><b>${name}</b>${bilingual(tagline)}${details}</span></button>`;
+  // The link sits next to the button, not inside it: a link inside a button is invalid and unreachable by keyboard.
+  return `<div class="project-card-tile">${button}<a class="project-page-link" href="${topic.project.page}" target="_blank" rel="noopener noreferrer">${bilingual(["Strona projektu", "Project page"])}</a></div>`;
 }
 
 function galleryMarkup(project, screenshots) {

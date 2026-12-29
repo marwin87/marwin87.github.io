@@ -33,6 +33,7 @@ topics.forEach((topic) => {
   if (project) {
     if (topic.tab) report(`${where}: a project topic takes its tab label from the project, remove "tab"`);
     if (!isText(project.name)) report(`${where}: project.name missing`);
+    if (!isText(project.page) || !project.page.startsWith("https://")) report(`${where}: project.page must be the https address of the project page`);
     if (!isTextPair(project.tagline)) report(`${where}: project.tagline must be [Polish, English]`);
     if (!isTextPair(project.fact)) report(`${where}: project.fact must be [Polish, English]`);
     if (!Array.isArray(project.tags) || !project.tags.length) report(`${where}: project.tags missing`);
