@@ -12,7 +12,7 @@
     card: {
       image: "img/cards/compass.webp",
       width: 420,
-      height: 282,
+      height: 220,
     },
     screenshots: {
       folder: "img/compass",

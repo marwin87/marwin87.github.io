@@ -12,7 +12,7 @@
     card: {
       image: "img/cards/agentichire.webp",
       width: 420,
-      height: 280,
+      height: 220,
     },
     shortName: "AgenticHire",
     screenshots: {

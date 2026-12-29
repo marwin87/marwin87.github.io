@@ -12,7 +12,7 @@
     card: {
       image: "img/cards/olibilo.webp",
       width: 420,
-      height: 281,
+      height: 220,
     },
     screenshots: {
       folder: "img/olibilo",

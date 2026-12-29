@@ -604,9 +604,8 @@ h1.bubble {
 .project-card img {
   border-radius: 12px;
   width: 100%;
-  aspect-ratio: 3/2;
+  aspect-ratio: 1200/627;
   object-fit: cover;
-  object-position: 0 0;
 }
 .project-card > span {
   padding: 10px 8px 7px;
@@ -891,11 +890,6 @@ h1.bubble {
   font-size: 0.78rem;
   font-weight: 600;
   text-decoration: none;
-}
-@media (min-height: 881px) {
-  .content-column > .project-cards .project-card img {
-    aspect-ratio: 4/3;
-  }
 }
 @media (max-height: 700px), (max-width: 640px) {
   .card-tags {
@@ -1280,9 +1274,6 @@ html:not(.js-enabled) :is(.bottom-dock form, .topic-tabs, .dock-label, .question
   h1.bubble br {
     display: none;
   }
-  .project-card img {
-    aspect-ratio: 2/1;
-  }
   .project-cards {
     margin-top: 10px;
   }
@@ -1290,9 +1281,6 @@ html:not(.js-enabled) :is(.bottom-dock form, .topic-tabs, .dock-label, .question
 @media (max-height: 760px) {
   .message-group:first-child p.bubble {
     padding-block: 10px;
-  }
-  .project-card img {
-    aspect-ratio: 5/2;
   }
   .bubble {
     margin-bottom: 6px;
@@ -1305,7 +1293,6 @@ html:not(.js-enabled) :is(.bottom-dock form, .topic-tabs, .dock-label, .question
   }
   .project-card img {
     width: 76px;
-    aspect-ratio: 3/2;
   }
   .project-card > span {
     font-size: 0.9375rem;

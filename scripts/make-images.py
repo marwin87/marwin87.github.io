@@ -8,13 +8,12 @@ SRC holds the originals from the project repos, one folder per project:
   SRC/agentichire/<name>.jpg  assets/ in marwin87/agentic-hire-ai
   SRC/olibilo/<name>.png      assets/ in marwin87/olibilo (local clone: pay-tracker)
 
-Also resizes three gallery images into the start-screen cards (img/cards/), see CARDS.
-The first five Compass shots were made by hand and
-are not reproduced here; the Compass card is resized from one of them, so it must exist in OUT.
+Also builds the start-screen cards (img/cards/) from assets/site.png in each project's local clone, see CARDS.
+The first five Compass shots were made by hand and are not reproduced here.
 """
 import argparse
 from pathlib import Path
-from PIL import Image, ImageOps
+from PIL import Image
 
 # (project, source file, output name, crop box (l, t, r, b), resize to or None)
 COMPASS = [  # 1280x1240 originals -> 1280x860 slice, only the top offset differs
@@ -54,11 +53,11 @@ JOBS += [
 # cut lower, so the e-mail reminder options are in the frame
 JOBS += [("olibilo", "notifications.png", "notifications.webp", (0, 600, 1208, 1412), None)]
 
-# start-screen cards: (project, gallery image) cropped from the top to 3:2 and resized to 840x560 (2x of the 420 px card)
+# start-screen cards: (project, repository folder in ~/Developer), its assets/site.png resized to 840x439 (2x of the 420 px card)
 CARDS = [
-    ("compass", "note-list-and-reader"),
-    ("agentichire", "results"),
-    ("olibilo", "dashboard"),
+    ("compass", "compass"),
+    ("agentichire", "agentic-hire-ai"),
+    ("olibilo", "pay-tracker"),
 ]
 
 ap = argparse.ArgumentParser()
@@ -77,10 +76,9 @@ for project, src, out, box, size in JOBS:
     dst.parent.mkdir(parents=True, exist_ok=True)
     im.save(dst, "WEBP", quality=82, method=6)
     print(dst)
-for project, name in CARDS:
+for project, repository in CARDS:
     dst = a.out / "cards" / f"{project}.webp"
     dst.parent.mkdir(parents=True, exist_ok=True)
-    ImageOps.fit(Image.open(a.out / project / f"{name}.webp").convert("RGB"), (840, 560), Image.LANCZOS, centering=(0.5, 0)).save(
-        dst, "WEBP", quality=82, method=6
-    )
+    site_image = Path.home() / "Developer" / repository / "assets" / "site.png"
+    Image.open(site_image).convert("RGB").resize((840, 439), Image.LANCZOS).save(dst, "WEBP", quality=82, method=6)
     print(dst)
