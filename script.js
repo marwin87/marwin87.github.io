@@ -77,13 +77,19 @@ function galleryMarkup(project, screenshots) {
   return `<div class="bubble gallery" data-captions="${escapeAttribute(JSON.stringify(captions))}"><div class="gallery-strip">${screenshotButtons.join("")}</div>${controls}</div>`;
 }
 
-// One answer block is a [Polish, English] paragraph, { link: [href, Polish, English] }, { email: true } or { projectCards: true }.
+// One answer block is a [Polish, English] paragraph, { link: [href, Polish, English] }, { email: true },
+// { video: [file, posterImage, width, height] } or { projectCards: true }.
 function answerBlockMarkup(block) {
   if (Array.isArray(block)) return `<p>${bilingual(block)}</p>`;
   if (block.email) return `<p><a class="email-link" href="mailto:${ownerEmail}">${ownerEmail}</a></p>`;
   if (block.link) {
     const [href, polishText, englishText] = block.link;
     return `<p><a class="repository-link" href="${href}" target="_blank" rel="noopener noreferrer">${bilingual([polishText, englishText])}</a></p>`;
+  }
+  if (block.video) {
+    const [source, poster, width, height] = block.video;
+    // preload="none": the file is fetched only after the visitor presses play.
+    return `<video class="answer-video" src="${source}" poster="${poster}" width="${width}" height="${height}" controls playsinline preload="none" data-pl="Nagranie demo" data-en="Demo recording" aria-label="Nagranie demo"></video>`;
   }
   if (block.projectCards)
     return `<div class="project-cards compact">${topicsWithProject.map((topic) => projectCardMarkup(topic, { compact: true })).join("")}</div>`;
@@ -235,7 +241,8 @@ function syncMainHeight() {
 function showQuestion(questionId, typedText, suggestedQuestionIds = [], elementAfterAnswer) {
   finishPendingAnswer();
   const restartCountAtStart = restartCount,
-    turn = queryOne("#turn-template").content.firstElementChild.cloneNode(true),
+    // importNode, not cloneNode: a <video> put into the template's inert document refuses to load its file.
+    turn = document.importNode(queryOne("#turn-template").content.firstElementChild, true),
     bubbleStack = queryOne(".bubble-stack", turn),
     visitorQuestion = queryOne(".visitor-question", turn),
     answerBubbles =

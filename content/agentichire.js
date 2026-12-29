@@ -16,8 +16,8 @@
     shortName: "AgenticHire",
     screenshots: {
       folder: "img/agentichire",
-      width: 1280,
-      height: 853,
+      width: 1208,
+      height: 1000,
     },
   },
   questions: [
@@ -31,8 +31,8 @@
           "It is a team of AI agents that looks for jobs and checks whether they match your CV.",
         ],
         [
-          "Każdy ma swoje zadanie: Scout szuka ofert, walidacja odrzuca wygasłe, Orchestrator ocenia dopasowanie, a Tailor krótko streszcza każdą ofertę.",
-          "Each has its own job: Scout searches, a validation step drops expired postings, the Orchestrator scores the match, and the Tailor sums up each job.",
+          "Każdy ma swoje zadanie: Scout szuka ofert, walidacja odrzuca wygasłe, Orchestrator ocenia dopasowanie, a Tailor krótko ocenia każdą ofertę, która przeszła próg.",
+          "Each has its own job: Scout searches, a validation step drops expired postings, the Orchestrator scores the match, and the Tailor briefly evaluates each job that passes the threshold.",
         ],
         {
           link: [
@@ -41,25 +41,46 @@
             "Look at the code",
           ],
         },
+        {
+          link: [
+            "https://marwin87.github.io/agentic-hire-ai/",
+            "Strona projektu",
+            "Project page",
+          ],
+        },
       ],
       screenshots: [
+        ["agents.webp", "agenci przy pracy", "agents at work"],
+        ["search.webp", "ekran szukania", "search screen"],
+      ],
+    },
+    {
+      id: "agentichire-demo",
+      text: ["Pokaż demo · AgenticHire", "Show the demo · AgenticHire"],
+      keywords: "demo video wideo film nagranie strona projektu project page recording agentichire agentic",
+      answer: [
         [
-          "agents-at-work.webp",
-          "agenci przy pracy",
-          "agents at work",
-          {
-            width: 1270,
-            height: 853,
-          },
+          "Krótkie nagranie pokazuje aplikację w działaniu. Więcej o tym, jak jest zbudowana, znajdziesz na stronie projektu.",
+          "A short recording shows the app in action. You will find more about how it is built on the project page.",
         ],
+        { video: ["video/agentic-hire-ai-demo.mp4", "img/agentichire/agents.webp", 1280, 1080] },
+        {
+          link: [
+            "https://marwin87.github.io/agentic-hire-ai/",
+            "Strona projektu",
+            "Project page",
+          ],
+        },
+      ],
+    },
+    {
+      id: "agentichire-search",
+      text: ["Jak wygląda szukanie?", "What is a search like?"],
+      keywords: "szukanie wyszukiwanie formularz kroki preferencje prog agent zatrzymac search form steps preferences stop",
+      answer: [
         [
-          "start-screen.webp",
-          "ekran startowy",
-          "start screen",
-          {
-            width: 1280,
-            height: 860,
-          },
+          "Formularz ma trzy kroki: CV, preferencje i próg dopasowania. Widać, który agent właśnie pracuje i nad czym, a wyszukiwanie można zatrzymać.",
+          "The form has three steps: your CV, your preferences and how selective to be. You can see which agent is working and on what, and you can stop the search.",
         ],
       ],
     },
@@ -74,6 +95,10 @@
         [
           "Czyta Twoje CV, wybiera to, co ważne przy danej ofercie, i wystawia ocenę od 0 do 100% z uzasadnieniem.",
           "It reads your CV, picks what matters for a given job and gives a score from 0 to 100% with a reason.",
+        ],
+        [
+          "W wynikach widać pasujące i brakujące umiejętności oraz werdykt, czy warto.",
+          "The results show the matching and missing skills and a verdict on whether it is worth it.",
         ],
         [
           "Minimalną ocenę ustawiasz po swojemu, a słabsze oferty odpadają.",
@@ -131,8 +156,8 @@
           "Three things: an OpenRouter key (access to AI models), OrioSearch running on your computer on port 8000 (job search) and a JWT secret for sign-in.",
         ],
         [
-          "Resztę załatwia <code>docker compose up</code>: uruchamia bazę, API i interfejs, a aplikacja działa pod <code>localhost:3000</code>. Bez Dockera potrzebujesz Pythona 3.13, Node.js 20, PostgreSQL 17 z pgvector i <code>uv</code>.",
-          "The rest is handled by <code>docker compose up</code>: it starts the database, the API and the interface, and the app is then at <code>localhost:3000</code>. Without Docker you need Python 3.13, Node.js 20, PostgreSQL 17 with pgvector and <code>uv</code>.",
+          "Resztę załatwia <code>docker compose up</code>: uruchamia bazę, API i interfejs, a aplikacja działa pod <code>localhost:3000</code>. Bez Dockera potrzebujesz Pythona 3.13, Node.js 24, PostgreSQL 17 z pgvector i <code>uv</code>.",
+          "The rest is handled by <code>docker compose up</code>: it starts the database, the API and the interface, and the app is then at <code>localhost:3000</code>. Without Docker you need Python 3.13, Node.js 24, PostgreSQL 17 with pgvector and <code>uv</code>.",
         ],
       ],
     },
@@ -162,15 +187,12 @@
         ],
       ],
       screenshots: [
-        [
-          "preview-start.webp",
-          "ekran startowy: CV i opis roli",
-          "start screen: CV and role description",
-        ],
-        ["preview-my-jobs.webp", "znalezione oferty", "discovered jobs"],
-        ["preview-results-cyber.webp", "wyniki w motywie cyber", "results in the cyber theme"],
-        ["preview-results-dark.webp", "wyniki w ciemnym motywie", "results in the dark theme"],
-        ["preview-results-light.webp", "wyniki w jasnym motywie", "results in the light theme"],
+        ["search.webp", "ekran szukania: zespół agentów i trzy kroki", "search screen: the agent team and the three steps"],
+        ["agents.webp", "szukanie w toku", "a search in progress"],
+        ["results.webp", "wyniki z oceną dopasowania", "results with match scores"],
+        ["jobs.webp", "historia ofert", "job history"],
+        ["theme-light.webp", "jasny motyw", "light theme"],
+        ["theme-dark.webp", "ciemny motyw", "dark theme"],
       ],
     },
     {

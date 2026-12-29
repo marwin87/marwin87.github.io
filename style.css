@@ -459,6 +459,13 @@ main .content-column {
 .bubble p + p {
   margin-top: 11px;
 }
+.answer-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-block: 11px;
+  border-radius: 12px;
+}
 h1.bubble {
   font-weight: 650;
   /* Grows with the window, but never so much that the project cards below are pushed out of a short screen. */

@@ -62,8 +62,9 @@ topics.forEach((topic) => {
         isTextPair(block) ||
         block.email === true ||
         block.projectCards === true ||
+        (block.video && block.video.length === 4 && block.video.slice(0, 2).every((file) => isText(file) && fs.existsSync(path.join(repositoryRoot, file)))) ||
         (block.link && block.link.length === 3 && block.link.every(isText) && block.link[0].startsWith("https://"));
-      if (!isKnownBlock) report(`${label}: answer block ${index + 1} is not a text pair, { link: [https url, Polish, English] }, { email: true } or { projectCards: true }`);
+      if (!isKnownBlock) report(`${label}: answer block ${index + 1} is not a text pair, { link: [https url, Polish, English] }, { email: true }, { video: [file, posterImage, width, height] } with existing files, or { projectCards: true }`);
     });
     if (question.screenshots) {
       if (!project) report(`${label}: screenshots need a topic with a project`);
