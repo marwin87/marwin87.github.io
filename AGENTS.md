@@ -53,7 +53,7 @@ One project at a time, one step at a time. Show the author the findings before e
 | Project | Repository | Last checked commit |
 | --- | --- | --- |
 | Compass | `compass` | `351016d` (2026-12-29) |
-| AgenticHire AI | `agentic-hire-ai` | `2c9c750` (2026-12-29) |
+| AgenticHire AI | `agentic-hire-ai` | `f6c4e42` (2026-12-29) |
 | Olibilo | `olibilo` (local clone: `pay-tracker`) | `21af645` (2026-12-29) |
 
 ## Images

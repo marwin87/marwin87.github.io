@@ -32,8 +32,8 @@
           "It is a team of AI agents that looks for jobs and checks whether they match your CV.",
         ],
         [
-          "Każdy ma swoje zadanie: Scout szuka ofert, walidacja odrzuca wygasłe, Orchestrator ocenia dopasowanie, a Tailor krótko ocenia każdą ofertę, która przeszła próg.",
-          "Each has its own job: Scout searches, a validation step drops expired postings, the Orchestrator scores the match, and the Tailor briefly evaluates each job that passes the threshold.",
+          "Każdy ma swoje zadanie: Scout szuka ofert, walidacja odrzuca wygasłe i te bez opisu, Orchestrator ocenia dopasowanie, a Tailor krótko ocenia każdą ofertę, która przeszła próg.",
+          "Each has its own job: Scout searches, a validation step drops expired postings and ones without a description, the Orchestrator scores the match, and the Tailor briefly evaluates each job that passes the threshold.",
         ],
         {
           link: [
@@ -108,13 +108,17 @@
       ],
     },
     {
-      id: "agentichire-no-results",
-      text: ["A co, jeśli nic nie znajdzie?", "What if it finds nothing?"],
-      keywords: "nic petla",
+      id: "agentichire-job-portals",
+      text: ["Gdzie szuka ofert?", "Where does it look for jobs?"],
+      keywords: "portale portal pracuj nofluffjobs justjoin zrodla skad oferty job boards sources",
       answer: [
         [
-          "Szuka dalej i pomija oferty, które już sprawdził. Po kilku próbach kończy, żeby nie kręcić się w kółko i nie zwiększać kosztów korzystania z modelu.",
-          "It keeps looking and skips the jobs it has already checked. After a few attempts it stops, so it does not go in circles and run up model costs.",
+          "Na pracuj.pl, NoFluffJobs i JustJoin. Z Twoich kryteriów i CV układa zapytanie i korzysta z filtrów każdego portalu.",
+          "On pracuj.pl, NoFluffJobs and JustJoin. It turns your criteria and CV into a search query and uses each portal’s own filters.",
+        ],
+        [
+          "Tytuł, firmę i opis czyta prosto ze strony oferty. Żaden model ich nie pisze.",
+          "The title, company and description are read straight from the offer page. No model writes them.",
         ],
       ],
     },
@@ -150,15 +154,15 @@
         "Co muszę mieć, żeby to uruchomić?",
         "What do I need to run it?",
       ],
-      keywords: "uruchomic uruchomić instalacja zainstalowac docker wymagania openrouter oriosearch klucz jwt install run requirements",
+      keywords: "uruchomic uruchomić instalacja zainstalowac docker wymagania openrouter klucz jwt install run requirements",
       answer: [
         [
-          "Trzy rzeczy: klucz do OpenRouter (dostęp do modeli AI), OrioSearch uruchomiony na Twoim komputerze na porcie 8000 (wyszukiwanie ofert) i sekret JWT do logowania.",
-          "Three things: an OpenRouter key (access to AI models), OrioSearch running on your computer on port 8000 (job search) and a JWT secret for sign-in.",
+          "Dwie rzeczy: klucz do OpenRouter (dostęp do modeli AI) i sekret JWT do logowania.",
+          "Two things: an OpenRouter key (access to AI models) and a JWT secret for sign-in.",
         ],
         [
-          "Resztę załatwia <code>docker compose up</code>: uruchamia bazę, API i interfejs, a aplikacja działa pod <code>localhost:3000</code>. Bez Dockera potrzebujesz Pythona 3.13, Node.js 24, PostgreSQL 17 z pgvector i <code>uv</code>.",
-          "The rest is handled by <code>docker compose up</code>: it starts the database, the API and the interface, and the app is then at <code>localhost:3000</code>. Without Docker you need Python 3.13, Node.js 24, PostgreSQL 17 with pgvector and <code>uv</code>.",
+          "Resztę załatwia <code>docker compose up</code>: uruchamia bazę, API i interfejs, a aplikacja działa pod <code>localhost:3000</code>. Bez Dockera potrzebujesz Pythona 3.13, Node.js 24, PostgreSQL 17 z pgvector, <code>uv</code> i przeglądarki Chromium z Playwrighta (dla pracuj.pl).",
+          "The rest is handled by <code>docker compose up</code>: it starts the database, the API and the interface, and the app is then at <code>localhost:3000</code>. Without Docker you need Python 3.13, Node.js 24, PostgreSQL 17 with pgvector, <code>uv</code> and Playwright’s Chromium browser (for pracuj.pl).",
         ],
       ],
     },
@@ -168,8 +172,8 @@
       keywords: "prywatnosc prywatność dane cv trafia openrouter model wysyla wysyła privacy data",
       answer: [
         [
-          "Do modeli AI przez OpenRouter. CV w PDF-ie trafia tam jako obrazy stron, a przy ocenie ofert wysyłane są pasujące fragmenty CV.",
-          "To AI models through OpenRouter. A PDF CV goes there as page images, and when jobs are scored the matching parts of the CV are sent too.",
+          "Do modeli AI przez OpenRouter. CV w PDF-ie trafia tam jako obrazy stron, a tekst z CV jest też wysyłany przy układaniu zapytania i ocenie ofert.",
+          "To AI models through OpenRouter. A PDF CV goes there as page images, and text from the CV is also sent when the search query is built and when jobs are scored.",
         ],
         [
           "Same pliki i wektory zostają w Twojej bazie PostgreSQL, ponieważ aplikację uruchamiasz u siebie.",
