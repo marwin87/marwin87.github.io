@@ -896,6 +896,16 @@ h1.bubble {
     display: none;
   }
 }
+/* Start-screen cards break out of the 820 px chat column: up to 980 px, never wider than the area around it.
+   Short screens keep the narrow row layout, or the cards would be pushed out of view. */
+@media (min-width: 641px) and (min-height: 701px) {
+  main {
+    container-type: inline-size;
+  }
+  .content-column > .project-cards {
+    margin-inline: calc(50% - min(490px, 50cqw - 18px));
+  }
+}
 .project-cards.compact {
   margin: 14px 0 4px;
   gap: 10px;
@@ -1111,7 +1121,7 @@ html:not(.js-enabled) :is(.bottom-dock form, .topic-tabs, .dock-label, .question
     display: none;
   }
   .content-column > .project-cards .project-card-tile {
-    flex: 0 0 66%;
+    flex: 0 0 82%;
     scroll-snap-align: start;
   }
   .content-column > .project-cards .project-card > span {
