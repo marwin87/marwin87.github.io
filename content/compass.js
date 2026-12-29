@@ -36,10 +36,36 @@
             "Look at the code",
           ],
         },
+        {
+          link: [
+            "https://marwin87.github.io/compass/",
+            "Strona projektu",
+            "Project page",
+          ],
+        },
       ],
       screenshots: [
         ["chat-with-your-notes.webp", "czat z notatkami", "chat with your notes"],
         ["note-list-and-reader.webp", "lista notatek i podgląd", "note list and reader"],
+      ],
+    },
+    {
+      id: "compass-demo",
+      text: ["Pokaż demo · Compass", "Show the demo · Compass"],
+      keywords: "demo video wideo film nagranie strona projektu project page recording compass",
+      answer: [
+        [
+          "Krótkie nagranie pokazuje aplikację w działaniu. Więcej o niej znajdziesz na stronie projektu.",
+          "A short recording shows the app in action. You will find more about it on the project page.",
+        ],
+        { video: ["video/compass-demo.mp4", "img/compass/demo-poster.webp", 1280, 800] },
+        {
+          link: [
+            "https://marwin87.github.io/compass/",
+            "Strona projektu",
+            "Project page",
+          ],
+        },
       ],
     },
     {

@@ -51,7 +51,7 @@ One project at a time, one step at a time. Show the author the findings before e
 
 | Project | Repository | Last checked commit |
 | --- | --- | --- |
-| Compass | `compass` | not recorded yet: compare the whole README |
+| Compass | `compass` | `351016d` (2026-12-29) |
 | AgenticHire AI | `agentic-hire-ai` | `2c9c750` (2026-12-29) |
 | Olibilo | `olibilo` | not recorded yet: compare the whole README |
 
