@@ -36,10 +36,36 @@
             "Look at the code",
           ],
         },
+        {
+          link: [
+            "https://marwin87.github.io/olibilo/",
+            "Strona projektu",
+            "Project page",
+          ],
+        },
       ],
       screenshots: [
-        ["monthly-overview.webp", "podsumowanie miesiąca", "monthly overview"],
-        ["calendar-and-payments.webp", "kalendarz i płatności", "calendar and payments"],
+        ["dashboard.webp", "podsumowanie miesiąca", "monthly overview"],
+        ["payments-light.webp", "kalendarz i płatności", "calendar and payments"],
+      ],
+    },
+    {
+      id: "olibilo-demo",
+      text: ["Pokaż demo · Olibilo", "Show the demo · Olibilo"],
+      keywords: "demo video wideo film nagranie strona projektu project page recording olibilo",
+      answer: [
+        [
+          "Krótkie nagranie pokazuje aplikację w działaniu. Więcej o niej znajdziesz na stronie projektu.",
+          "A short recording shows the app in action. You will find more about it on the project page.",
+        ],
+        { video: ["video/olibilo-demo.mp4", "img/olibilo/dashboard.webp", 1280, 800] },
+        {
+          link: [
+            "https://marwin87.github.io/olibilo/",
+            "Strona projektu",
+            "Project page",
+          ],
+        },
       ],
     },
     {
@@ -60,7 +86,7 @@
     {
       id: "olibilo-installation",
       text: ["Mogę to zainstalować u siebie?", "Can I install it?"],
-      keywords: "instalacja pobranie download ios android",
+      keywords: "instalacja pobranie download ios android mac macos docker",
       answer: [
         [
           "Jasne. Potrzebujesz Dockera, dwóch plików, własnego tajnego klucza w <code>.env</code> i jednego polecenia. Do użytku prywatnego jest za darmo, a do komercyjnego potrzebna jest moja zgoda.",
@@ -69,6 +95,10 @@
         [
           "Możesz też uruchomić go z przykładowymi danymi, żeby zobaczyć, jak działa. Potem dodajesz Olibilo do ekranu telefonu i działa jak zwykła aplikacja (na serwerze potrzebny jest do tego HTTPS).",
           "You can also start it with sample data to see how it works. Then you add Olibilo to your phone’s home screen and it works like a regular app (on a server that needs HTTPS).",
+        ],
+        [
+          "Na Macu z procesorem Apple Silicon (macOS 14 lub nowszy) Docker nie jest potrzebny, bo jest osobna aplikacja. Przypomina o rachunkach tylko wtedy, gdy komputer i Olibilo działają.",
+          "On a Mac with Apple Silicon (macOS 14 or newer) you do not need Docker, because there is a separate app. It sends reminders only while the computer is on and Olibilo is running.",
         ],
         {
           link: [
@@ -85,8 +115,8 @@
       keywords: "prywatnosc dane privacy",
       answer: [
         [
-          "Ja na pewno nie. Olibilo działa u Ciebie, a rachunki leżą w jednym pliku bazy na Twoim serwerze.",
-          "Not me, for sure. Olibilo runs on your side, and your bills sit in a single database file on your server.",
+          "Ja na pewno nie. Olibilo działa u Ciebie, a rachunki zostają na Twoim serwerze albo Macu.",
+          "Not me, for sure. Olibilo runs on your side, and your bills stay on your server or your Mac.",
         ],
         [
           "Na zewnątrz wychodzi tylko to, co włączysz: przypomnienia i podsumowania na maila albo Telegrama.",
@@ -118,6 +148,9 @@
           "Na koniec miesiąca może przyjść też podsumowanie: co zapłacone, a co pominięte.",
           "At the end of the month you can also get a summary: what was paid and what was missed.",
         ],
+      ],
+      screenshots: [
+        ["notifications.webp", "ustawienia przypomnień", "reminder settings"],
       ],
     },
     {
@@ -153,6 +186,10 @@
         [
           "Przed przywróceniem kopii widzisz, czym różni się od obecnych danych, i dostajesz ostrzeżenie, jeśli ma ich mniej. Serwer zapisuje też stan sprzed przywrócenia, więc pomyłkę da się cofnąć, domyślnie przez 7 dni.",
           "Before a restore you see how the backup differs from your current data, and you get a warning if it holds less. The server also saves the state from before the restore, so you can undo a mistake, by default for 7 days.",
+        ],
+        [
+          "Podsumowanie miesiąca możesz też wysłać mailem na dowolny adres, jeśli masz ustawiony serwer pocztowy.",
+          "You can also email a month’s summary to any address, once your mail server is set up.",
         ],
       ],
     },
@@ -192,6 +229,7 @@
         ],
         ["bills.webp", "rachunki: lista i edycja", "bills: list and editing"],
         ["settings.webp", "ustawienia", "settings"],
+        ["notifications.webp", "ustawienia przypomnień", "reminder settings"],
         [
           "payments-light.webp",
           "do zapłaty: kalendarz i płatności, jasny motyw",

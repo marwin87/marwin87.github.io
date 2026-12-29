@@ -6,10 +6,10 @@ Usage: python3 scripts/make-images.py SRC [--out img] [--only project]      (nee
 SRC holds the originals from the project repos, one folder per project:
   SRC/compass/<name>.png      docs/screenshots/ in marwin87/compass
   SRC/agentichire/<name>.jpg  assets/ in marwin87/agentic-hire-ai
-  SRC/olibilo/<name>.png      assets/ in marwin87/olibilo
+  SRC/olibilo/<name>.png      assets/ in marwin87/olibilo (local clone: pay-tracker)
 
 Also resizes three gallery images into the start-screen cards (img/cards/), see CARDS.
-The first five Compass shots and the older Olibilo crops were made by hand and
+The first five Compass shots were made by hand and
 are not reproduced here; the Compass card is resized from one of them, so it must exist in OUT.
 """
 import argparse
@@ -50,6 +50,9 @@ JOBS += [
         ("payments_vesperfall", "payments-vesperfall"),
     ]
 ]
+
+# cut lower, so the e-mail reminder options are in the frame
+JOBS += [("olibilo", "notifications.png", "notifications.webp", (0, 600, 1208, 1412), None)]
 
 # start-screen cards: (project, gallery image) cropped from the top to 3:2 and resized to 840x560 (2x of the 420 px card)
 CARDS = [
