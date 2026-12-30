@@ -154,11 +154,11 @@
         "Co muszę mieć, żeby to uruchomić?",
         "What do I need to run it?",
       ],
-      keywords: "uruchomic uruchomić instalacja zainstalowac docker wymagania openrouter klucz jwt install run requirements",
+      keywords: "uruchomic uruchomić instalacja zainstalowac docker wymagania ollama openrouter klucz jwt install run requirements",
       answer: [
         [
-          "Dwie rzeczy: klucz do OpenRouter (dostęp do modeli AI) i sekret JWT do logowania.",
-          "Two things: an OpenRouter key (access to AI models) and a JWT secret for sign-in.",
+          "Zainstalowane modele Ollama i sekret JWT do logowania. Klucz do OpenRouter przydaje się tylko wtedy, gdy wybierasz modele w chmurze.",
+          "Installed Ollama models and a JWT secret for sign-in. An OpenRouter key is only needed if you choose cloud models.",
         ],
         [
           "Resztę załatwia <code>docker compose up</code>: uruchamia bazę, API i interfejs, a aplikacja działa pod <code>localhost:3000</code>. Bez Dockera potrzebujesz Pythona 3.13, Node.js 24, PostgreSQL 17 z pgvector, <code>uv</code> i przeglądarki Chromium z Playwrighta (dla pracuj.pl).",
@@ -169,15 +169,15 @@
     {
       id: "agentichire-privacy",
       text: ["Dokąd trafia moje CV?", "Where does my CV go?"],
-      keywords: "prywatnosc prywatność dane cv trafia openrouter model wysyla wysyła privacy data",
+      keywords: "prywatnosc prywatność dane cv trafia openrouter ollama lokalnie local model wysyla wysyła privacy data bezpieczenstwo bezpieczne bezpiecznie security secure safe safety",
       answer: [
         [
-          "Do modeli AI przez OpenRouter. CV w PDF-ie trafia tam jako obrazy stron, a tekst z CV jest też wysyłany przy układaniu zapytania i ocenie ofert.",
-          "To AI models through OpenRouter. A PDF CV goes there as page images, and text from the CV is also sent when the search query is built and when jobs are scored.",
+          "Domyślnie zostaje u Ciebie: modele działają lokalnie przez Ollama, więc CV jest czytane i dopasowywane na Twoim sprzęcie. Portale z ofertami dostają tylko zapytanie (stanowisko, poziom, miasto, praca zdalna), nie CV.",
+          "By default it stays with you: the models run locally through Ollama, so your CV is read and matched on your own machine. The job portals only get the search query (job title, seniority, city, remote), not your CV.",
         ],
         [
-          "Same pliki i wektory zostają w Twojej bazie PostgreSQL, ponieważ aplikację uruchamiasz u siebie.",
-          "The files and the vectors themselves stay in your PostgreSQL database, because you run the app yourself.",
+          "OpenRouter to płatna opcja: wtedy CV i preferencje trafiają do zewnętrznych modeli, a aplikacja przed tym ostrzega.",
+          "OpenRouter is a paid option: then your CV and preferences go to external models, and the app warns you about it.",
         ],
       ],
     },
