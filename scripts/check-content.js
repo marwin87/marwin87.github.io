@@ -86,6 +86,18 @@ topics.flatMap((topic) => topic.questions).forEach((question) =>
     topics.filter((topic) => topic.project && !seenQuestionIds.has(`${topic.id}-${projectChoice}`))
       .forEach((topic) => report(`question "${question.id}": project "${topic.id}" has no question "${topic.id}-${projectChoice}"`))));
 
+// The "github" answer lists the repositories by hand: each project's, as linked from its README question.
+const questions = topics.flatMap((topic) => topic.questions);
+const repositoryOf = (link) => (link.match(/^https:\/\/github\.com\/[^/]+\/[^/]+/) || [])[0];
+const linkedRepositories = (questionId) =>
+  (questions.find((question) => question.id === questionId)?.answer || []).map((block) => block.link && repositoryOf(block.link[0])).filter(Boolean);
+topics.filter((topic) => topic.project).forEach((topic) => {
+  const [repository] = linkedRepositories(`${topic.id}-readme`);
+  if (!repository) report(`project "${topic.id}": question "${topic.id}-readme" needs a link to the repository`);
+  else if (!linkedRepositories("github").includes(repository))
+    report(`question "github": no link to ${repository} (project "${topic.id}")`);
+});
+
 if (problems.length) {
   console.error(problems.map((problem) => "✗ " + problem).join("\n"));
   process.exit(1);

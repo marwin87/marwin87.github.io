@@ -412,7 +412,8 @@ const toKeywordSet = (text) =>
       .replace(/[\u0300-\u036f]/g, "")
       .split(/[^a-z0-9]+/)
       .filter((word) => word.length > 1 && !stopWords.has(word))
-      .map((word) => word.slice(0, 5)),
+      // "company" and "companies" share their first 5 letters with "compass", so they keep 6.
+      .map((word) => word.slice(0, word.startsWith("compan") ? 6 : 5)),
   );
 // A project name in a typed question counts triple (keys are the first 5 letters, like the keywords).
 const projectNameWeights = Object.fromEntries(

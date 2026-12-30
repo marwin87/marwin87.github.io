@@ -33,7 +33,10 @@ All content lives in `content/`: one file per topic (`about-me.js`, `compass.js`
 - **An answer** is a list of blocks: a `[Polish, English]` paragraph (may contain inline HTML such as `<code>`), `{ link: [url, Polish, English] }` (external, opens in a new tab), `{ email: true }`, `{ video: [file, posterImage, width, height] }` (files live in `video/`, fetched only after the visitor presses play), `{ projectCards: true }` or `{ projectChoice: "demo" }` (project cards opening each project's `<name>-demo` question, so every project needs one; also `screenshots` and `readme`).
 - **Screenshots** are `[fileName, Polish caption, English caption]` (fileName is in the project's `screenshots.folder`). The size comes from `project.screenshots`; add `{ width, height }` as a fourth item only for an image of another size. One image gets no gallery controls.
 - **A project** is a new `content/<name>.js` with a `project` object (name, `page`: the project page address shown on the start-screen card, tagline, fact, tags, start-screen card image, screenshots folder and size) and its questions. The first question must have the same `id` as the topic: the start-screen card opens it. Add a `<script src="content/<name>.js">` line to `index.html`, before `script.js`; the tab order follows the order of those lines. Also add the project name and its GitHub link to the `<noscript>` list in `index.html` (what visitors without JavaScript see).
+- A new project also needs its repository link in the `github` question in `content/about-me.js`.
+- Run `node scripts/check-search.js` after changing `keywords` or the search code. Its list of examples shows which typed words lead to which answer; add a line for a new project. `scripts/search-map.md` lists every word and what typing it shows: regenerate it with `--map` after changing content or search code, and review its diff.
 - Run `node scripts/check-content.js` after any content change. It checks ids, text pairs, link and image paths, and that `index.html` loads every content file.
+- **After any change to question or answer texts,** finish by going through `scripts/search-map.md` with the author: regenerate it, show which words now lead somewhere else (or that none do), point out anything odd, and only then call the change done.
 
 ## Updating a project from its repository
 
@@ -73,7 +76,7 @@ One project at a time, one step at a time. Show the author the findings before e
 
 - Check desktop (about 1280 px wide) and phone (390 px), dark and light theme, Polish and English.
 - After editing `script.js` or `style.css`, hard-reload: browsers cache them for a few minutes.
-- Run `node --check script.js` after editing the script, and `node scripts/check-content.js` after editing anything in `content/`.
+- Run `node --check script.js` after editing the script, `node scripts/check-content.js` after editing anything in `content/`, and `node scripts/check-search.js` after either.
 
 ## Run locally
 

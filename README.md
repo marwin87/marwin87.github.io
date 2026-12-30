@@ -15,12 +15,13 @@ python3 -m http.server 8000   # http://localhost:8000
 - `index.html`, `style.css`, `script.js`: the page
 - `content/`: questions and answers, one file per topic
 - `img/`: screenshots, project cards, author photo, link preview
-- `scripts/`: content check, image and preview generators
+- `scripts/`: content and search checks, image and preview generators
 
 ## After changing content
 
 ```bash
 node scripts/check-content.js
+node scripts/check-search.js   # which typed words lead to which answer
 ```
 
 More rules (adding a question, images, style) are in [AGENTS.md](AGENTS.md).
