@@ -18,10 +18,43 @@
       id: "demos",
       onlyTyped: true,
       text: ["Pokaż dema projektów", "Show me the project demos"],
-      keywords: "demo dema demos video wideo film nagranie recording",
+      keywords: "demo dema demos video videos wideo film filmy nagranie nagrania recording",
       answer: [
         ["Który projekt chcesz zobaczyć?", "Which project would you like to see?"],
-        { projectDemos: true },
+        { projectChoice: "demo" },
+      ],
+    },
+    {
+      id: "screenshots",
+      onlyTyped: true,
+      text: ["Pokaż zrzuty ekranu projektów", "Show me the project screenshots"],
+      keywords: "screenshot screenshots zrzut zrzuty ekran ekranu galeria gallery",
+      answer: [
+        ["Który projekt chcesz zobaczyć?", "Which project would you like to see?"],
+        { projectChoice: "screenshots" },
+      ],
+    },
+    {
+      id: "readmes",
+      onlyTyped: true,
+      text: ["Pokaż README projektów", "Show me the project READMEs"],
+      keywords: "readme dokumentacja documentation",
+      answer: [
+        ["Który projekt chcesz zobaczyć?", "Which project would you like to see?"],
+        { projectChoice: "readme" },
+      ],
+    },
+    {
+      id: "github",
+      onlyTyped: true,
+      text: ["Gdzie jest kod?", "Where is the code?"],
+      keywords: "github git repo repos repozytorium repozytoria repository repositories kod code zrodla source",
+      answer: [
+        ["Cały kod jest na GitHubie:", "All the code is on GitHub:"],
+        { link: ["https://github.com/marwin87/compass", "Compass", "Compass"] },
+        { link: ["https://github.com/marwin87/agentic-hire-ai", "AgenticHire AI", "AgenticHire AI"] },
+        { link: ["https://github.com/marwin87/olibilo", "Olibilo", "Olibilo"] },
+        { link: ["https://github.com/marwin87/", "Mój profil na GitHubie", "My GitHub profile"] },
       ],
     },
     {

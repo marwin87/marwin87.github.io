@@ -247,7 +247,7 @@
     {
       id: "olibilo-readme",
       text: ["Pokaż README · Olibilo", "Show the README · Olibilo"],
-      keywords: "readme dokumentacja documentation docs instrukcja olibilo",
+      keywords: "readme dokumentacja documentation docs instrukcja olibilo github repo",
       answer: [
         [
           "Jasne. Zajrzyj, jeśli chcesz wiedzieć, co potrafi aplikacja albo jak ją szybko uruchomić u siebie.",

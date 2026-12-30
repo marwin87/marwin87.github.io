@@ -80,7 +80,7 @@ function galleryMarkup(project, screenshots) {
 }
 
 // One answer block is a [Polish, English] paragraph, { link: [href, Polish, English] }, { email: true },
-// { video: [file, posterImage, width, height] }, { projectCards: true } or { projectDemos: true }.
+// { video: [file, posterImage, width, height] }, { projectCards: true } or { projectChoice: "demo" }.
 function answerBlockMarkup(block) {
   if (Array.isArray(block)) return `<p>${bilingual(block)}</p>`;
   if (block.email) return `<p><a class="email-link" href="mailto:${ownerEmail}">${ownerEmail}</a></p>`;
@@ -95,9 +95,9 @@ function answerBlockMarkup(block) {
   }
   if (block.projectCards)
     return `<div class="project-cards compact">${topicsWithProject.map((topic) => projectCardMarkup(topic, { compact: true })).join("")}</div>`;
-  // Every project's demo question is "<project id>-demo".
-  if (block.projectDemos)
-    return `<div class="project-cards compact">${topicsWithProject.map((topic) => projectCardMarkup(topic, { compact: true, questionId: topic.id + "-demo" })).join("")}</div>`;
+  // Project cards that open each project's "<project id>-<suffix>" question.
+  if (block.projectChoice)
+    return `<div class="project-cards compact">${topicsWithProject.map((topic) => projectCardMarkup(topic, { compact: true, questionId: `${topic.id}-${block.projectChoice}` })).join("")}</div>`;
   throw new Error("Unknown answer block: " + JSON.stringify(block));
 }
 function createAnswerBubbles(question) {
@@ -418,16 +418,24 @@ const toKeywordSet = (text) =>
 const projectNameWeights = Object.fromEntries(
   topicsWithProject.map((topic) => [topic.project.name.split(" ")[0].toLowerCase().slice(0, 5), 3]),
 );
-// A typed question made only of these words asks for the demos of all projects, not of one.
-const generalDemoKeywords = toKeywordSet(
-  "demo dema demos video videos wideo film filmy nagranie nagrania pokaż show projekt projekty project projects",
-);
-const demoKeywords = toKeywordSet("demo dema demos video videos wideo film filmy nagranie nagrania");
+// Words that may accompany the keywords of an "onlyTyped" question without changing what is asked.
+const fillerKeywords = toKeywordSet("pokaż show projekt projekty project projects");
+// The "onlyTyped" question whose keywords, with filler words, cover everything that was typed.
+function findOnlyTypedQuestion(typedKeywords) {
+  return Object.values(questionsById).find((question) => {
+    if (!question.onlyTyped) return false;
+    const ownKeywords = toKeywordSet(question.keywords);
+    return (
+      [...typedKeywords].some((word) => ownKeywords.has(word)) &&
+      [...typedKeywords].every((word) => ownKeywords.has(word) || fillerKeywords.has(word))
+    );
+  });
+}
 let questionKeywordIndex;
 // Ranks questions by shared keywords. directMatchId is set only when one question clearly wins.
 function findMatchingQuestions(typedText) {
   // A question is found by its own text (Polish and English, joined as the chip text was) plus its extra keywords.
-  questionKeywordIndex ||= Object.values(questionsById).map((question) => ({
+  questionKeywordIndex ||= Object.values(questionsById).filter((question) => !question.onlyTyped).map((question) => ({
     questionId: question.id,
     keywords: toKeywordSet(question.text.join("") + " " + question.keywords),
   }));
@@ -451,10 +459,8 @@ function findMatchingQuestions(typedText) {
     rankedQuestions[0] &&
     rankedQuestions[0].matchScore > (rankedQuestions[1] ? rankedQuestions[1].matchScore : 0) &&
     (rankedQuestions[0].matchScore >= 2 || typedKeywords.size === 1);
-  const asksForAllDemos =
-    [...typedKeywords].some((word) => demoKeywords.has(word)) &&
-    [...typedKeywords].every((word) => generalDemoKeywords.has(word));
-  if (asksForAllDemos) return { directMatchId: "demos", suggestedQuestionIds: [] };
+  const onlyTypedQuestion = findOnlyTypedQuestion(typedKeywords);
+  if (onlyTypedQuestion) return { directMatchId: onlyTypedQuestion.id, suggestedQuestionIds: [] };
   return {
     directMatchId: hasClearWinner ? rankedQuestions[0].questionId : null,
     suggestedQuestionIds: rankedQuestions.slice(0, 3).map((question) => question.questionId),

@@ -203,7 +203,7 @@
     {
       id: "agentichire-readme",
       text: ["Pokaż README · AgenticHire", "Show the README · AgenticHire"],
-      keywords: "readme dokumentacja documentation docs instrukcja agentichire agentic",
+      keywords: "readme dokumentacja documentation docs instrukcja agentichire agentic github repo",
       answer: [
         [
           "Jasne. Zajrzyj, jeśli chcesz wiedzieć, jak to jest zbudowane albo jak to uruchomić w Dockerze.",

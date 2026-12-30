@@ -324,7 +324,7 @@
     {
       id: "compass-readme",
       text: ["Pokaż README · Compass", "Show the README · Compass"],
-      keywords: "readme dokumentacja documentation docs instrukcja compass",
+      keywords: "readme dokumentacja documentation docs instrukcja compass github repo",
       answer: [
         [
           "Jasne. Zajrzyj, jeśli chcesz wiedzieć, jak działa w nim AI albo jak go uruchomić w Dockerze.",
