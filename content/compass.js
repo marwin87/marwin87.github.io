@@ -59,7 +59,7 @@
           "Krótkie nagranie pokazuje aplikację w działaniu. Więcej o niej znajdziesz na stronie projektu.",
           "A short recording shows the app in action. You will find more about it on the project page.",
         ],
-        { video: ["video/compass-demo.mp4", "img/compass/demo-poster.webp", 1280, 800] },
+        { video: ["video/compass-demo.mp4", "img/compass/demo-poster.webp", 1728, 1200] },
         {
           link: [
             "https://marwin87.github.io/compass/",
@@ -217,8 +217,8 @@
       keywords: "model modele llm openrouter ollama lm studio klucz key api lokalny local embedding",
       answer: [
         [
-          "Dowolnego zgodnego z API OpenAI: przez OpenRouter albo z własnego serwera, np. Ollama czy LM Studio. Osobno wybierasz model do tekstu, do wyszukiwania po znaczeniu i do obrazów.",
-          "Any model compatible with the OpenAI API: through OpenRouter or from your own server, like Ollama or LM Studio. You pick one model for text, one for search by meaning and one for images.",
+          "Dowolnego zgodnego z API OpenAI: przez OpenRouter albo z własnego serwera, np. Ollama czy LM Studio. Osobno wybierasz model do tekstu, do wyszukiwania po znaczeniu i do obrazów. Przy modelu lokalnym można włączyć „myślenie” modelu, ale odpowiedzi są wtedy dużo wolniejsze.",
+          "Any model compatible with the OpenAI API: through OpenRouter or from your own server, like Ollama or LM Studio. You pick one model for text, one for search by meaning and one for images. With a local model you can switch model thinking on, but answers are then much slower.",
         ],
         [
           "Klucz API jest przechowywany tylko na serwerze. Nie widać go w ustawieniach ani w odpowiedziach API.",
@@ -279,6 +279,7 @@
           "the Trash, which AI never sees",
         ],
         ["summary-above-a-note.webp", "streszczenie nad notatką", "summary above a note"],
+        ["ai-import.webp", "notatki z pliku, do zatwierdzenia", "notes from a file, waiting for your approval"],
         [
           "study-overview.webp",
           "tryb nauki: przegląd kategorii",

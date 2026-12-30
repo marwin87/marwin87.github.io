@@ -4,12 +4,11 @@
 Usage: python3 scripts/make-images.py SRC [--out img] [--only project]      (needs: pip install pillow)
 
 SRC holds the originals from the project repos, one folder per project:
-  SRC/compass/<name>.png      docs/screenshots/ in marwin87/compass
+  SRC/compass/<name>.png      assets/ in marwin87/compass
   SRC/agentichire/<name>.jpg  assets/ in marwin87/agentic-hire-ai
   SRC/olibilo/<name>.png      assets/ in marwin87/olibilo (local clone: pay-tracker)
 
 Also builds the start-screen cards (img/cards/) from assets/site.png in each project's local clone, see CARDS.
-The first five Compass shots were made by hand and are not reproduced here.
 """
 import argparse
 from pathlib import Path
@@ -21,6 +20,7 @@ COMPASS = [  # 1280x1240 originals -> 1280x860 slice, only the top offset differ
     ("study-question", "study-question", 0),
     ("ai-translate", "translate-pl-en", 80),
     ("ai-settings", "ai-settings", 20),
+    ("ai-import", "ai-import", 0),
     ("trash", "trash", 0),
     ("search", "search-forgives-typos", 40),
     ("ai-chat-manage", "manage-conversations", 0),
@@ -32,6 +32,20 @@ COMPASS = [  # 1280x1240 originals -> 1280x860 slice, only the top offset differ
     ("study-overview", "study-overview", 0),
 ]
 JOBS = [("compass", f"{s}.png", f"{o}.webp", (0, y, 1280, y + 860), None) for s, o, y in COMPASS]
+JOBS += [
+    ("compass", f"{source}.png", f"{output}.webp", (0, 0, 1280, 860), None)
+    for source, output in [
+        ("ai-chat", "chat-with-your-notes"),
+        ("list", "note-list-and-reader"),
+        ("ai-summary", "summary-above-a-note"),
+        ("study-hint", "study-mode-with-an-ai-hint"),
+    ]
+]
+# close-up of the chat answer, and the video poster (kept whole, same ratio as the video)
+JOBS += [
+    ("compass", "ai-chat.png", "an-answer-with-numbered-sources.webp", (740, 126, 1244, 460), None),
+    ("compass", "demo-poster.png", "demo-poster.webp", (0, 0, 1728, 1200), (1280, 889)),
+]
 # 1208x1000 originals, kept whole
 JOBS += [
     ("agentichire", f"{name}.jpg", f"{name.replace('_', '-')}.webp", (0, 0, 1208, 1000), None)
