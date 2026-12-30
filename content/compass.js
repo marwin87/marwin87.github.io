@@ -199,7 +199,7 @@
     {
       id: "compass-self-hosting",
       text: ["Mogę to uruchomić u siebie?", "Can I run it myself?"],
-      keywords: "uruchomic uruchomić instalacja zainstalować docker install run self-host lokalnie uv demo",
+      keywords: "uruchomic uruchomić instalacja zainstalować docker install run self-host lokalnie uv",
       answer: [
         [
           "Tak. Jedno polecenie w Dockerze (<code>docker compose up --build</code>) i działa u Ciebie na komputerze. Możesz też uruchomić go lokalnie przez <code>uv</code>.",

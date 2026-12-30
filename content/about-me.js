@@ -71,7 +71,7 @@
     {
       id: "stack",
       text: ["W czym to piszesz?", "What do you build with?"],
-      keywords: "technologia technologie jezyk framework typescript python react narzedzia tech tools language",
+      keywords: "baza bazy baze bazie database technologia technologie jezyk framework typescript python react narzedzia tech tools language",
       answer: [
         [
           "Backend piszę w Pythonie i FastAPI, a agentów w AgenticHire w LangGraph. Interfejs w AgenticHire i Olibilo to Next.js i TypeScript, a w Compass zwykły JavaScript. Dane trzymam w SQLite (Compass i Olibilo) oraz w PostgreSQL z pgvector (AgenticHire). Wszystko uruchomisz w Dockerze.",

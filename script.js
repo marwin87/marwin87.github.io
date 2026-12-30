@@ -241,6 +241,28 @@ function syncMainHeight() {
   rootElement.style.setProperty("--main-height", mainElement.clientHeight + "px");
 }
 
+// "What do you mean?": one choice per context, the project name above the question.
+function createContextChoice(typedText, questionIds) {
+  const bubble = document.createElement("div"),
+    leadParagraph = document.createElement("p"),
+    choices = document.createElement("div"),
+    quotedText = typedText.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  bubble.className = "bubble";
+  choices.className = "suggested-questions context-choices";
+  leadParagraph.innerHTML = bilingual([`Co masz na myśli, pisząc „${quotedText}”?`, `What do you mean by “${quotedText}”?`]);
+  choices.append(
+    ...questionIds.map((questionId) => {
+      const chip = createChip(questionId),
+        context = contextOfQuestion(questionId);
+      const contextName = context ? shortProjectName(context) : bilingual(["Ogólnie", "General"]);
+      chip.innerHTML = `<small class="choice-context">${contextName}</small><span>${chip.innerHTML}</span>`;
+      return chip;
+    }),
+  );
+  bubble.append(leadParagraph, choices);
+  return bubble;
+}
+
 // Appends a question and its answer to the conversation.
 // questionId "no-match" is the fallback answer for a typed question nothing matched.
 function showQuestion(questionId, typedText, suggestedQuestionIds = [], elementAfterAnswer) {
@@ -253,7 +275,9 @@ function showQuestion(questionId, typedText, suggestedQuestionIds = [], elementA
     answerBubbles =
       questionId === "no-match"
         ? [queryOne("#no-match-answer-template").content.firstElementChild.cloneNode(true)]
-        : createAnswerBubbles(questionsById[questionId]);
+        : questionId === "which-context"
+          ? [createContextChoice(typedText, suggestedQuestionIds)]
+          : createAnswerBubbles(questionsById[questionId]);
   turn.dataset.questionId = questionId;
   bubbleStack.replaceChildren(...answerBubbles);
   if (typedText) visitorQuestion.textContent = typedText;
@@ -318,7 +342,7 @@ function showQuestion(questionId, typedText, suggestedQuestionIds = [], elementA
   } else bubbleStack.replaceChildren();
   conversationLog.append(turn);
   stopInviting();
-  if (questionId !== "no-match") askedQuestionIds.add(questionId);
+  if (questionsById[questionId]) askedQuestionIds.add(questionId);
   showChipsForTopic(topicOfQuestion(questionId) || currentTopic);
   syncMainHeight();
   mainElement.scrollTo({
@@ -398,7 +422,7 @@ document.addEventListener("click", (event) => {
 });
 
 const stopWords = new Set(
-  "co to do na z i a o u czy jak po za ma je sie nie ale bo ze od przez dla jest kto czemu the and for you are with what how does can why who have use this that from about your is it of in on at be my me or so if as by an we mi masz swoje jakie".split(
+  "co to do na z i a o u czy jak po za ma je sie nie ale bo ze od przez dla jest kto czemu albo bez ci ciebie czym gdzie jesli zwykle go which not know where get no take up like need show just something the and for you are with what how does can why who have use this that from about your is it of in on at be my me or so if as by an we mi masz swoje jakie".split(
     " ",
   ),
 );
@@ -432,13 +456,21 @@ function findOnlyTypedQuestion(typedKeywords) {
     );
   });
 }
+// The project a question belongs to, or "" for the questions about the author.
+const contextOfQuestion = (questionId) =>
+  topics.find((topic) => topic.project && topic.questions.some((question) => question.id === questionId))?.id || "";
 let questionKeywordIndex;
 // Ranks questions by shared keywords. directMatchId is set only when one question clearly wins.
 function findMatchingQuestions(typedText) {
   // A question is found by its own text (Polish and English, joined as the chip text was) plus its extra keywords.
   questionKeywordIndex ||= Object.values(questionsById).filter((question) => !question.onlyTyped).map((question) => ({
     questionId: question.id,
-    keywords: toKeywordSet(question.text.join("") + " " + question.keywords),
+    // Every question of a project is also found by the project name, so "compass baza" stays in Compass.
+    keywords: toKeywordSet(
+      `${question.text.join("")} ${question.keywords} ${contextOfQuestion(question.id)}`,
+    ),
+    textKeywords: toKeywordSet(question.text.join(" ")),
+    answerKeywords: toKeywordSet(question.answer.filter(Array.isArray).flat().join(" ").replace(/<[^>]+>/g, " ")),
   }));
   const typedKeywords = toKeywordSet(typedText),
     questionsPerKeyword = {};
@@ -462,6 +494,36 @@ function findMatchingQuestions(typedText) {
     (rankedQuestions[0].matchScore >= 2 || typedKeywords.size === 1);
   const onlyTypedQuestion = findOnlyTypedQuestion(typedKeywords);
   if (onlyTypedQuestion) return { directMatchId: onlyTypedQuestion.id, suggestedQuestionIds: [] };
+  // Equally good matches from different contexts (a project, or "about me") mean the visitor has to say which one.
+  // For a single word the answer texts count too: "python" is mentioned in more places than its keywords say.
+  const [onlyWord] = typedKeywords.size === 1 ? typedKeywords : [],
+    bestMatches = rankedQuestions.filter((question) => question.matchScore === rankedQuestions[0].matchScore),
+    // A word from the very text of one question about the author ("zbudowałeś") already says which one is meant.
+    namesOneQuestion =
+      bestMatches.length === 1 &&
+      !contextOfQuestion(bestMatches[0].questionId) &&
+      questionKeywordIndex.some(
+        (question) => question.questionId === bestMatches[0].questionId && question.textKeywords.has(onlyWord),
+      ),
+    mentioningQuestions = projectNameWeights[onlyWord] || namesOneQuestion
+      ? []
+      : questionKeywordIndex.filter((question) => question.answerKeywords.has(onlyWord));
+  const questionIdByContext = new Map();
+  [
+    ...bestMatches,
+    ...mentioningQuestions,
+  ].forEach(({ questionId }) => {
+    const context = contextOfQuestion(questionId);
+    if (!questionIdByContext.has(context)) questionIdByContext.set(context, questionId);
+  });
+  if (questionIdByContext.size > 1)
+    return {
+      directMatchId: null,
+      suggestedQuestionIds: topics
+        .map((topic) => questionIdByContext.get(topic.project ? topic.id : ""))
+        .filter((questionId, index, questionIds) => questionId && questionIds.indexOf(questionId) === index),
+      asksForContext: true,
+    };
   return {
     directMatchId: hasClearWinner ? rankedQuestions[0].questionId : null,
     suggestedQuestionIds: rankedQuestions.slice(0, 3).map((question) => question.questionId),
@@ -476,9 +538,8 @@ queryOne("form").addEventListener("submit", (event) => {
   }
   questionInput.value = "";
   const matchResult = findMatchingQuestions(typedText);
-  matchResult.directMatchId
-    ? showQuestion(matchResult.directMatchId, typedText)
-    : showQuestion("no-match", typedText, matchResult.suggestedQuestionIds);
+  if (matchResult.directMatchId) showQuestion(matchResult.directMatchId, typedText);
+  else showQuestion(matchResult.asksForContext ? "which-context" : "no-match", typedText, matchResult.suggestedQuestionIds);
 });
 
 // Clicking any of the author's avatars opens a card with a larger photo next to it.

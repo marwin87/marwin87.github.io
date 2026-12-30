@@ -5,7 +5,7 @@ const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 
-// [typed text, id of the question that must answer it]
+// [typed text, id of the question that must answer it, or a list: the choices of "what do you mean?"]
 const examples = [
   // Questions that exist only for typing ("onlyTyped" in content/about-me.js).
   ["demo", "demos"],
@@ -26,14 +26,22 @@ const examples = [
   ["github compass", "compass-readme"],
   // General questions.
   ["co zbudowałeś", "built"],
-  ["companies", "career"],
+  ["companies", ["career", "agentichire-job-portals"]],
+  ["zbudowałeś", "built"],
+  // One word, several contexts: the chat asks which one is meant (one question per context).
+  ["baza", ["stack", "compass-no-vector-database", "agentichire-cv-reading"]],
+  ["testy", ["tests", "compass-testing"]],
+  // The word is also looked for in the answers.
+  ["python", ["stack", "compass-how-it-works", "agentichire-requirements"]],
+  // A project name settles the context.
+  ["compass baza", "compass-no-vector-database"],
 ];
 
 const repositoryRoot = path.join(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(repositoryRoot, file), "utf8");
 const page = vm.createContext({ window: {} });
-fs.readdirSync(path.join(repositoryRoot, "content")).filter((name) => name.endsWith(".js"))
-  .forEach((name) => vm.runInContext(read("content/" + name), page));
+// In the order of index.html: the page lists the choices in that order.
+[...read("index.html").matchAll(/<script src="(content\/[^"]+)"/g)].forEach(([, file]) => vm.runInContext(read(file), page));
 
 // Runs the search code of script.js itself: everything from the stop words to the form handler.
 const script = read("script.js");
@@ -64,11 +72,11 @@ function buildSearchMap() {
   const textById = Object.fromEntries(page.questions.map((question) => [question.id, question.text[0]]));
   const describe = (questionId) => `${textById[questionId]} (\`${questionId}\`)`;
   const rows = Object.keys(spellingByWord).sort().map((word) => {
-    const { directMatchId, suggestedQuestionIds } = page.findMatchingQuestions(spellingByWord[word]);
+    const { directMatchId, suggestedQuestionIds, asksForContext } = page.findMatchingQuestions(spellingByWord[word]);
     const result = directMatchId
       ? describe(directMatchId)
       : suggestedQuestionIds.length
-        ? "podpowiedzi: " + suggestedQuestionIds.map(describe).join("; ")
+        ? (asksForContext ? "dopytuje: " : "podpowiedzi: ") + suggestedQuestionIds.map(describe).join("; ")
         : "brak odpowiedzi";
     return `| ${spellingByWord[word]} | ${result} |`;
   });
@@ -89,8 +97,9 @@ if (process.argv.includes("--map")) {
   console.log("written: scripts/search-map.md");
 } else {
   const failures = examples.flatMap(([typedText, expectedId]) => {
-    const { directMatchId, suggestedQuestionIds } = page.findMatchingQuestions(typedText);
-    if (directMatchId === expectedId) return [];
+    const { directMatchId, suggestedQuestionIds, asksForContext } = page.findMatchingQuestions(typedText);
+    const answer = asksForContext ? suggestedQuestionIds : directMatchId;
+    if (String(answer) === String(expectedId)) return [];
     return [`✗ "${typedText}" should answer "${expectedId}", got ${directMatchId || "suggestions: " + suggestedQuestionIds.join(", ")}`];
   });
   if (!fs.existsSync(mapFile) || fs.readFileSync(mapFile, "utf8") !== buildSearchMap())

@@ -136,7 +136,7 @@
     {
       id: "agentichire-cv-reading",
       text: ["Jak czyta moje CV?", "How does it read my CV?"],
-      keywords: "cv resume zyciorys życiorys pdf docx word plik czyta czytanie wizja vision ocr wektory pgvector",
+      keywords: "baza bazy baze bazie database cv resume zyciorys życiorys pdf docx word plik czyta czytanie wizja vision ocr wektory pgvector",
       answer: [
         [
           "Zwykłe wyciąganie tekstu z PDF-a łatwo zawodzi, dlatego strony są zamieniane na obrazy, a model AI odczytuje z nich tekst. Potem tekst jest dzielony na fragmenty i zapisywany jako wektory w PostgreSQL (pgvector).",
