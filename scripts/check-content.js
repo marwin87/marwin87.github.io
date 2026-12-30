@@ -44,6 +44,8 @@ topics.forEach((topic) => {
       report(`${where}: project.screenshots needs an existing folder plus the usual width and height`);
     if (!topic.questions.length || topic.questions[0].id !== topic.id)
       report(`${where}: the first question must have the id "${topic.id}" (the start-screen card opens it)`);
+    if (!topic.questions.some((question) => question.id === topic.id + "-demo"))
+      report(`${where}: needs a question with the id "${topic.id}-demo" (listed by { projectDemos: true })`);
   } else if (!isTextPair(topic.tab)) report(`${where}: a topic without a project needs tab: [Polish, English]`);
 
   const chipTexts = new Set();
@@ -63,9 +65,10 @@ topics.forEach((topic) => {
         isTextPair(block) ||
         block.email === true ||
         block.projectCards === true ||
+        block.projectDemos === true ||
         (block.video && block.video.length === 4 && block.video.slice(0, 2).every((file) => isText(file) && fs.existsSync(path.join(repositoryRoot, file)))) ||
         (block.link && block.link.length === 3 && block.link.every(isText) && block.link[0].startsWith("https://"));
-      if (!isKnownBlock) report(`${label}: answer block ${index + 1} is not a text pair, { link: [https url, Polish, English] }, { email: true }, { video: [file, posterImage, width, height] } with existing files, or { projectCards: true }`);
+      if (!isKnownBlock) report(`${label}: answer block ${index + 1} is not a text pair, { link: [https url, Polish, English] }, { email: true }, { video: [file, posterImage, width, height] } with existing files, { projectCards: true } or { projectDemos: true }`);
     });
     if (question.screenshots) {
       if (!project) report(`${label}: screenshots need a topic with a project`);

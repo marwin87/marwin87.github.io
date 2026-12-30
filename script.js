@@ -13,7 +13,7 @@ const topics = window.portfolioTopics,
   topicIdByQuestionId = {};
 topics.forEach((topic) => {
   topicsById[topic.id] = topic;
-  questionIdsByTopic[topic.id] = topic.questions.map((question) => question.id);
+  questionIdsByTopic[topic.id] = topic.questions.filter((question) => !question.onlyTyped).map((question) => question.id);
   topic.questions.forEach((question) => {
     questionsById[question.id] = question;
     topicIdByQuestionId[question.id] = topic.id;
@@ -49,14 +49,14 @@ const bilingual = ([polish, english]) =>
   `<span class="pl" lang="pl">${polish}</span><span class="en" lang="en">${english}</span>`;
 const escapeAttribute = (text) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 
-function projectCardMarkup(topic, { compact = false } = {}) {
+function projectCardMarkup(topic, { compact = false, questionId = topic.id } = {}) {
   const { name, tagline, fact, tags, card } = topic.project,
     details = compact
       ? ""
       : `<span class="card-fact">${bilingual(fact)}</span><span class="card-tags">${tags
           .map((tag) => `<span class="card-tag">${tag}</span>`)
           .join("")}</span>`;
-  const button = `<button type="button" class="project-card" data-question-id="${topic.id}"><img src="${card.image}" width="${card.width}" height="${card.height}" alt=""><span><b>${name}</b>${bilingual(tagline)}${details}</span></button>`;
+  const button = `<button type="button" class="project-card" data-question-id="${questionId}"><img src="${card.image}" width="${card.width}" height="${card.height}" alt=""><span><b>${name}</b>${bilingual(tagline)}${details}</span></button>`;
   // The link sits next to the button, not inside it: a link inside a button is invalid and unreachable by keyboard.
   return `<div class="project-card-tile">${button}<a class="project-page-link" href="${topic.project.page}" target="_blank" rel="noopener noreferrer">${bilingual(["Strona projektu", "Project page"])}</a></div>`;
 }
@@ -80,7 +80,7 @@ function galleryMarkup(project, screenshots) {
 }
 
 // One answer block is a [Polish, English] paragraph, { link: [href, Polish, English] }, { email: true },
-// { video: [file, posterImage, width, height] } or { projectCards: true }.
+// { video: [file, posterImage, width, height] }, { projectCards: true } or { projectDemos: true }.
 function answerBlockMarkup(block) {
   if (Array.isArray(block)) return `<p>${bilingual(block)}</p>`;
   if (block.email) return `<p><a class="email-link" href="mailto:${ownerEmail}">${ownerEmail}</a></p>`;
@@ -95,6 +95,9 @@ function answerBlockMarkup(block) {
   }
   if (block.projectCards)
     return `<div class="project-cards compact">${topicsWithProject.map((topic) => projectCardMarkup(topic, { compact: true })).join("")}</div>`;
+  // Every project's demo question is "<project id>-demo".
+  if (block.projectDemos)
+    return `<div class="project-cards compact">${topicsWithProject.map((topic) => projectCardMarkup(topic, { compact: true, questionId: topic.id + "-demo" })).join("")}</div>`;
   throw new Error("Unknown answer block: " + JSON.stringify(block));
 }
 function createAnswerBubbles(question) {
@@ -415,6 +418,11 @@ const toKeywordSet = (text) =>
 const projectNameWeights = Object.fromEntries(
   topicsWithProject.map((topic) => [topic.project.name.split(" ")[0].toLowerCase().slice(0, 5), 3]),
 );
+// A typed question made only of these words asks for the demos of all projects, not of one.
+const generalDemoKeywords = toKeywordSet(
+  "demo dema demos video videos wideo film filmy nagranie nagrania pokaż show projekt projekty project projects",
+);
+const demoKeywords = toKeywordSet("demo dema demos video videos wideo film filmy nagranie nagrania");
 let questionKeywordIndex;
 // Ranks questions by shared keywords. directMatchId is set only when one question clearly wins.
 function findMatchingQuestions(typedText) {
@@ -443,6 +451,10 @@ function findMatchingQuestions(typedText) {
     rankedQuestions[0] &&
     rankedQuestions[0].matchScore > (rankedQuestions[1] ? rankedQuestions[1].matchScore : 0) &&
     (rankedQuestions[0].matchScore >= 2 || typedKeywords.size === 1);
+  const asksForAllDemos =
+    [...typedKeywords].some((word) => demoKeywords.has(word)) &&
+    [...typedKeywords].every((word) => generalDemoKeywords.has(word));
+  if (asksForAllDemos) return { directMatchId: "demos", suggestedQuestionIds: [] };
   return {
     directMatchId: hasClearWinner ? rankedQuestions[0].questionId : null,
     suggestedQuestionIds: rankedQuestions.slice(0, 3).map((question) => question.questionId),

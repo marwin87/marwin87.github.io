@@ -15,6 +15,16 @@
       ],
     },
     {
+      id: "demos",
+      onlyTyped: true,
+      text: ["Pokaż dema projektów", "Show me the project demos"],
+      keywords: "demo dema demos video wideo film nagranie recording",
+      answer: [
+        ["Który projekt chcesz zobaczyć?", "Which project would you like to see?"],
+        { projectDemos: true },
+      ],
+    },
+    {
       id: "who",
       text: ["Kim jesteś?", "Who are you?"],
       keywords: "ty kim czlowiek developer programista inzynier engineer mariusz doswiadczenie experience",
