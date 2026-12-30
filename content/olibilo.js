@@ -98,9 +98,16 @@
           "You can also start it with sample data to see how it works. Then you add Olibilo to your phone’s home screen and it works like a regular app (on a server that needs HTTPS).",
         ],
         [
-          "Na Macu z procesorem Apple Silicon (macOS 14 lub nowszy) Docker nie jest potrzebny, bo jest osobna aplikacja. Przypomina o rachunkach tylko wtedy, gdy komputer i Olibilo działają.",
-          "On a Mac with Apple Silicon (macOS 14 or newer) you do not need Docker, because there is a separate app. It sends reminders only while the computer is on and Olibilo is running.",
+          "Na Macu z procesorem Apple Silicon (macOS 14 lub nowszy) Docker nie jest potrzebny, bo jest osobna aplikacja. Przypomina o rachunkach tylko wtedy, gdy komputer i Olibilo działają. Aplikacja nie jest podpisana, więc przy pierwszym uruchomieniu trzeba ją zatwierdzić w Ustawieniach systemowych przyciskiem <code>Open Anyway</code>.",
+          "On a Mac with Apple Silicon (macOS 14 or newer) you do not need Docker, because there is a separate app. It sends reminders only while the computer is on and Olibilo is running. The app is not signed, so on first launch you approve it in System Settings with the <code>Open Anyway</code> button.",
         ],
+        {
+          link: [
+            "https://github.com/marwin87/olibilo/releases/latest/download/Olibilo-macos-arm64.dmg",
+            "Pobierz Olibilo na Maca",
+            "Download Olibilo for macOS",
+          ],
+        },
         {
           link: [
             "https://github.com/marwin87/olibilo",

@@ -57,7 +57,7 @@ One project at a time, one step at a time. Show the author the findings before e
 | --- | --- | --- |
 | Compass | `compass` | `04e673f` (2026-12-30) |
 | AgenticHire AI | `agentic-hire-ai` | `2870e86` (2026-12-30) |
-| Olibilo | `olibilo` (local clone: `pay-tracker`) | `21af645` (2026-12-29) |
+| Olibilo | `olibilo` (local clone: `pay-tracker`) | `0127884` (2026-12-31) |
 
 ## Images
 
